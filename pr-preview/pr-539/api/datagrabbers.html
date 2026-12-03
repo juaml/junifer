@@ -225,7 +225,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../using/queueing.html">5.5. Queueing Jobs (HPC, HTC)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../using/configuring.html">5.6. Configuring Pipeline Behaviour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../using/dumping.html">5.7. Dumping Pipeline Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../using/masks.html">5.8.1. Masks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using/generate_yaml.html">5.8. Generating the YAML of a feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using/masks.html">5.9.1. Masks</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../builtin.html">6. Built-in Pipeline Components</a></li>
@@ -486,11 +487,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">types</span> <span class="pre">(junifer.datagrabber.base.DataType</span> <span class="pre">|</span> <span class="pre">list[junifer.datagrabber.base.DataType])</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.BaseDataGrabber.datadir">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">datadir</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.datagrabber.BaseDataGrabber.datadir" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.BaseDataGrabber.types">
@@ -498,8 +508,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -625,8 +640,13 @@ the same for all the tasks of a subject).</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.datagrabber.BaseDataGrabber.model_post_init">
 <span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.BaseDataGrabber.model_post_init" title="Link to this definition">¶</a></dt>
-<dd><p>Override this method to perform additional initialization after <cite>__init__</cite> and <cite>model_construct</cite>.
-This is useful if you want to do some validation that requires the entire model to be initialized.</p>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 </dl>
 </dd></dl>
@@ -1109,17 +1129,38 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DMCC13Benchmark.confounds_format">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">confounds_format</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#junifer.datagrabber.ConfoundsFormat" title="junifer.datagrabber.pattern.ConfoundsFormat"><span class="pre">ConfoundsFormat</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;ConfoundsFormat.FMRIPrep:</span> <span class="pre">'fmriprep'&gt;</span></em><a class="headerlink" href="#junifer.datagrabber.DMCC13Benchmark.confounds_format" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DMCC13Benchmark.native_t1w">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">native_t1w</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.datagrabber.DMCC13Benchmark.native_t1w" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DMCC13Benchmark.patterns">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">patterns</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'BOLD':</span> <span class="pre">{'confounds':</span> <span class="pre">{'format':</span> <span class="pre">'fmriprep',</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep-1.3.2/{subject}/{session}/func/{subject}_{session}_task-{task}_acq-mb4{phase_encoding}_run-{run}_desc-confounds_regressors.tsv'},</span> <span class="pre">'mask':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep-1.3.2/{subject}/{session}/func/{subject}_{session}_task-{task}_acq-mb4{phase_encoding}_run-{run}_space-MNI152NLin2009cAsym_desc-brain_mask.nii.gz',</span> <span class="pre">'space':</span> <span class="pre">'MNI152NLin2009cAsym'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep-1.3.2/{subject}/{session}/func/{subject}_{session}_task-{task}_acq-mb4{phase_encoding}_run-{run}_space-MNI152NLin2009cAsym_desc-preproc_bold.nii.gz',</span> <span class="pre">'space':</span> <span class="pre">'MNI152NLin2009cAsym'},</span> <span class="pre">'T1w':</span> <span class="pre">{'mask':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep-1.3.2/{subject}/anat/{subject}_space-MNI152NLin2009cAsym_desc-brain_mask.nii.gz',</span> <span class="pre">'space':</span> <span class="pre">'MNI152NLin2009cAsym'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep-1.3.2/{subject}/anat/{subject}_space-MNI152NLin2009cAsym_desc-preproc_T1w.nii.gz',</span> <span class="pre">'space':</span> <span class="pre">'MNI152NLin2009cAsym'},</span> <span class="pre">'VBM_CSF':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep-1.3.2/{subject}/anat/{subject}_space-MNI152NLin2009cAsym_label-CSF_probseg.nii.gz',</span> <span class="pre">'space':</span> <span class="pre">'MNI152NLin2009cAsym'},</span> <span class="pre">'VBM_GM':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep-1.3.2/{subject}/anat/{subject}_space-MNI152NLin2009cAsym_label-GM_probseg.nii.gz',</span> <span class="pre">'space':</span> <span class="pre">'MNI152NLin2009cAsym'},</span> <span class="pre">'VBM_WM':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep-1.3.2/{subject}/anat/{subject}_space-MNI152NLin2009cAsym_label-WM_probseg.nii.gz',</span> <span class="pre">'space':</span> <span class="pre">'MNI152NLin2009cAsym'}}</span></em><a class="headerlink" href="#junifer.datagrabber.DMCC13Benchmark.patterns" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DMCC13Benchmark.phase_encodings">
@@ -1127,8 +1168,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -1137,7 +1183,14 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DMCC13Benchmark.replacements">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">replacements</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['subject',</span> <span class="pre">'session',</span> <span class="pre">'task',</span> <span class="pre">'phase_encoding',</span> <span class="pre">'run']</span></em><a class="headerlink" href="#junifer.datagrabber.DMCC13Benchmark.replacements" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DMCC13Benchmark.runs">
@@ -1145,8 +1198,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -1158,8 +1216,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -1171,8 +1234,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -1184,8 +1252,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -1194,13 +1267,25 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DMCC13Benchmark.uri">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyUrl" title="(in Pydantic v0.0.0)"><span class="pre">AnyUrl</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">AnyUrl('https://github.com/OpenNeuroDatasets/ds003452.git')</span></em><a class="headerlink" href="#junifer.datagrabber.DMCC13Benchmark.uri" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.datagrabber.DMCC13Benchmark.model_post_init">
 <span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.DMCC13Benchmark.model_post_init" title="Link to this definition">¶</a></dt>
-<dd><p>Override this method to perform additional initialization after <cite>__init__</cite> and <cite>model_construct</cite>.
-This is useful if you want to do some validation that requires the entire model to be initialized.</p>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 </dl>
 </dd></dl>
@@ -1769,22 +1854,50 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICID1000.confounds_format">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">confounds_format</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#junifer.datagrabber.ConfoundsFormat" title="junifer.datagrabber.pattern.ConfoundsFormat"><span class="pre">ConfoundsFormat</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;ConfoundsFormat.FMRIPrep:</span> <span class="pre">'fmriprep'&gt;</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICID1000.confounds_format" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICID1000.patterns">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">patterns</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'BOLD':</span> <span class="pre">{'confounds':</span> <span class="pre">{'format':</span> <span class="pre">'fmriprep',</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-moviewatching_desc-confounds_regressors.tsv'},</span> <span class="pre">'mask':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-moviewatching_{sp_func_desc}desc-brain_mask.nii.gz'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-moviewatching_{sp_func_desc}desc-preproc_bold.nii.gz',</span> <span class="pre">'reference':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-moviewatching_{sp_func_desc}boldref.nii.gz'}},</span> <span class="pre">'DWI':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/dwipreproc/{subject}/dwi/{subject}_desc-preproc_dwi.nii.gz'},</span> <span class="pre">'FreeSurfer':</span> <span class="pre">{'aseg':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/mri/aseg.mg[z]'},</span> <span class="pre">'lh_pial':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/lh.pia[l]'},</span> <span class="pre">'lh_white':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/lh.whit[e]'},</span> <span class="pre">'norm':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/mri/norm.mg[z]'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/mri/T1.mg[z]',</span> <span class="pre">'rh_pial':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/rh.pia[l]'},</span> <span class="pre">'rh_white':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/rh.whit[e]'}},</span> <span class="pre">'T1w':</span> <span class="pre">{'mask':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}desc-brain_mask.nii.gz'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}desc-preproc_T1w.nii.gz'},</span> <span class="pre">'VBM_CSF':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}label-CSF_probseg.nii.gz'},</span> <span class="pre">'VBM_GM':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}label-GM_probseg.nii.gz'},</span> <span class="pre">'VBM_WM':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}label-WM_probseg.nii.gz'},</span> <span class="pre">'Warp':</span> <span class="pre">[{'dst':</span> <span class="pre">'native',</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5',</span> <span class="pre">'src':</span> <span class="pre">'MNI152NLin2009cAsym',</span> <span class="pre">'warper':</span> <span class="pre">'ants'},</span> <span class="pre">{'dst':</span> <span class="pre">'MNI152NLin2009cAsym',</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_from-T1w_to-MNI152NLin2009cAsym_mode-image_xfm.h5',</span> <span class="pre">'src':</span> <span class="pre">'native',</span> <span class="pre">'warper':</span> <span class="pre">'ants'}]}</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICID1000.patterns" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICID1000.replacements">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">replacements</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['subject']</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICID1000.replacements" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICID1000.space">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">space</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#junifer.datagrabber.AOMICSpace" title="junifer.datagrabber.aomic._types.AOMICSpace"><span class="pre">AOMICSpace</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">AOMICSpace.MNI152NLin2009cAsym</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICID1000.space" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICID1000.types">
@@ -1792,8 +1905,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -1802,13 +1920,25 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICID1000.uri">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyUrl" title="(in Pydantic v0.0.0)"><span class="pre">AnyUrl</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">AnyUrl('https://github.com/OpenNeuroDatasets/ds003097.git')</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICID1000.uri" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICID1000.model_post_init">
 <span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.DataladAOMICID1000.model_post_init" title="Link to this definition">¶</a></dt>
-<dd><p>Override this method to perform additional initialization after <cite>__init__</cite> and <cite>model_construct</cite>.
-This is useful if you want to do some validation that requires the entire model to be initialized.</p>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 </dl>
 </dd></dl>
@@ -2163,22 +2293,50 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP1.confounds_format">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">confounds_format</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#junifer.datagrabber.ConfoundsFormat" title="junifer.datagrabber.pattern.ConfoundsFormat"><span class="pre">ConfoundsFormat</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;ConfoundsFormat.FMRIPrep:</span> <span class="pre">'fmriprep'&gt;</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP1.confounds_format" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP1.patterns">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">patterns</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'BOLD':</span> <span class="pre">{'confounds':</span> <span class="pre">{'format':</span> <span class="pre">'fmriprep',</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-{task}_acq-*_desc-confounds_regressors.tsv'},</span> <span class="pre">'mask':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-{task}_acq-*_{sp_func_desc}desc-brain_mask.nii.gz'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-{task}_acq-*_{sp_func_desc}desc-preproc_bold.nii.gz',</span> <span class="pre">'reference':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-{task}_acq-*_{sp_func_desc}boldref.nii.gz'}},</span> <span class="pre">'DWI':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/dwipreproc/{subject}/dwi/{subject}_desc-preproc_dwi.nii.gz'},</span> <span class="pre">'FreeSurfer':</span> <span class="pre">{'aseg':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/mri/aseg.mg[z]'},</span> <span class="pre">'lh_pial':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/lh.pia[l]'},</span> <span class="pre">'lh_white':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/lh.whit[e]'},</span> <span class="pre">'norm':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/mri/norm.mg[z]'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/mri/T1.mg[z]',</span> <span class="pre">'rh_pial':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/rh.pia[l]'},</span> <span class="pre">'rh_white':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/rh.whit[e]'}},</span> <span class="pre">'T1w':</span> <span class="pre">{'mask':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}desc-brain_mask.nii.gz'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}desc-preproc_T1w.nii.gz'},</span> <span class="pre">'VBM_CSF':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}label-CSF_probseg.nii.gz'},</span> <span class="pre">'VBM_GM':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}label-GM_probseg.nii.gz'},</span> <span class="pre">'VBM_WM':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}label-WM_probseg.nii.gz'},</span> <span class="pre">'Warp':</span> <span class="pre">[{'dst':</span> <span class="pre">'native',</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5',</span> <span class="pre">'src':</span> <span class="pre">'MNI152NLin2009cAsym',</span> <span class="pre">'warper':</span> <span class="pre">'ants'},</span> <span class="pre">{'dst':</span> <span class="pre">'MNI152NLin2009cAsym',</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_from-T1w_to-MNI152NLin2009cAsym_mode-image_xfm.h5',</span> <span class="pre">'src':</span> <span class="pre">'native',</span> <span class="pre">'warper':</span> <span class="pre">'ants'}]}</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP1.patterns" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP1.replacements">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">replacements</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['subject',</span> <span class="pre">'task']</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP1.replacements" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP1.space">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">space</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#junifer.datagrabber.AOMICSpace" title="junifer.datagrabber.aomic._types.AOMICSpace"><span class="pre">AOMICSpace</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">AOMICSpace.MNI152NLin2009cAsym</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP1.space" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP1.tasks">
@@ -2186,8 +2344,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -2199,8 +2362,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -2209,13 +2377,25 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP1.uri">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyUrl" title="(in Pydantic v0.0.0)"><span class="pre">AnyUrl</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">AnyUrl('https://github.com/OpenNeuroDatasets/ds002785')</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP1.uri" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP1.model_post_init">
 <span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP1.model_post_init" title="Link to this definition">¶</a></dt>
-<dd><p>Override this method to perform additional initialization after <cite>__init__</cite> and <cite>model_construct</cite>.
-This is useful if you want to do some validation that requires the entire model to be initialized.</p>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 </dl>
 </dd></dl>
@@ -2564,22 +2744,50 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP2.confounds_format">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">confounds_format</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#junifer.datagrabber.ConfoundsFormat" title="junifer.datagrabber.pattern.ConfoundsFormat"><span class="pre">ConfoundsFormat</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">&lt;ConfoundsFormat.FMRIPrep:</span> <span class="pre">'fmriprep'&gt;</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP2.confounds_format" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP2.patterns">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">patterns</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'BOLD':</span> <span class="pre">{'confounds':</span> <span class="pre">{'format':</span> <span class="pre">'fmriprep',</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-{task}_acq-seq_desc-confounds_regressors.tsv'},</span> <span class="pre">'mask':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-{task}_acq-seq_{sp_func_desc}desc-brain_mask.nii.gz'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-{task}_acq-seq_{sp_func_desc}desc-preproc_bold.nii.gz',</span> <span class="pre">'reference':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/func/{subject}_task-{task}_acq-seq_{sp_func_desc}boldref.nii.gz'}},</span> <span class="pre">'DWI':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/dwipreproc/{subject}/dwi/{subject}_desc-preproc_dwi.nii.gz'},</span> <span class="pre">'FreeSurfer':</span> <span class="pre">{'aseg':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/mri/aseg.mg[z]'},</span> <span class="pre">'lh_pial':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/lh.pia[l]'},</span> <span class="pre">'lh_white':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/lh.whit[e]'},</span> <span class="pre">'norm':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/mri/norm.mg[z]'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/mri/T1.mg[z]',</span> <span class="pre">'rh_pial':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/rh.pia[l]'},</span> <span class="pre">'rh_white':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/freesurfer/[!f]{subject}/surf/rh.whit[e]'}},</span> <span class="pre">'T1w':</span> <span class="pre">{'mask':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}desc-brain_mask.nii.gz'},</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}desc-preproc_T1w.nii.gz'},</span> <span class="pre">'VBM_CSF':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}label-CSF_probseg.nii.gz'},</span> <span class="pre">'VBM_GM':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}label-GM_probseg.nii.gz'},</span> <span class="pre">'VBM_WM':</span> <span class="pre">{'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_{sp_anat_desc}label-WM_probseg.nii.gz'},</span> <span class="pre">'Warp':</span> <span class="pre">[{'dst':</span> <span class="pre">'native',</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_from-MNI152NLin2009cAsym_to-T1w_mode-image_xfm.h5',</span> <span class="pre">'src':</span> <span class="pre">'MNI152NLin2009cAsym',</span> <span class="pre">'warper':</span> <span class="pre">'ants'},</span> <span class="pre">{'dst':</span> <span class="pre">'MNI152NLin2009cAsym',</span> <span class="pre">'pattern':</span> <span class="pre">'derivatives/fmriprep/{subject}/anat/{subject}_from-T1w_to-MNI152NLin2009cAsym_mode-image_xfm.h5',</span> <span class="pre">'src':</span> <span class="pre">'native',</span> <span class="pre">'warper':</span> <span class="pre">'ants'}]}</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP2.patterns" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP2.replacements">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">replacements</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['subject',</span> <span class="pre">'task']</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP2.replacements" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP2.space">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">space</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#junifer.datagrabber.AOMICSpace" title="junifer.datagrabber.aomic._types.AOMICSpace"><span class="pre">AOMICSpace</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">AOMICSpace.MNI152NLin2009cAsym</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP2.space" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP2.tasks">
@@ -2587,8 +2795,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -2600,8 +2813,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -2610,13 +2828,25 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP2.uri">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyUrl" title="(in Pydantic v0.0.0)"><span class="pre">AnyUrl</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">AnyUrl('https://github.com/OpenNeuroDatasets/ds002790')</span></em><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP2.uri" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladAOMICPIOP2.model_post_init">
 <span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.DataladAOMICPIOP2.model_post_init" title="Link to this definition">¶</a></dt>
-<dd><p>Override this method to perform additional initialization after <cite>__init__</cite> and <cite>model_construct</cite>.
-This is useful if you want to do some validation that requires the entire model to be initialized.</p>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 </dl>
 </dd></dl>
@@ -2811,6 +3041,7 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Validated by<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">warn_existing_datalad_autodir</span></code></p></li>
 </ul>
 </dd>
@@ -2820,7 +3051,14 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladDataGrabber.datalad_commit_id">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">datalad_commit_id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.datagrabber.DataladDataGrabber.datalad_commit_id" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladDataGrabber.datalad_dirty">
@@ -2828,6 +3066,7 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Validated by<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">disable_tag</span></code></p></li>
 </ul>
 </dd>
@@ -2837,17 +3076,38 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladDataGrabber.datalad_id">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">datalad_id</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.datagrabber.DataladDataGrabber.datalad_id" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladDataGrabber.rootdir">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rootdir</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PosixPath('.')</span></em><a class="headerlink" href="#junifer.datagrabber.DataladDataGrabber.rootdir" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladDataGrabber.uri">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyUrl" title="(in Pydantic v0.0.0)"><span class="pre">AnyUrl</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.datagrabber.DataladDataGrabber.uri" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method pydantic_validator">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladDataGrabber.disable_tag">
@@ -2892,8 +3152,13 @@ validated to form a valid model.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladDataGrabber.model_post_init">
 <span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.DataladDataGrabber.model_post_init" title="Link to this definition">¶</a></dt>
-<dd><p>Override this method to perform additional initialization after <cite>__init__</cite> and <cite>model_construct</cite>.
-This is useful if you want to do some validation that requires the entire model to be initialized.</p>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 </dl>
 </dd></dl>
@@ -3240,7 +3505,14 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladHCP1200.rootdir">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">rootdir</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PosixPath('HCP1200')</span></em><a class="headerlink" href="#junifer.datagrabber.DataladHCP1200.rootdir" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladHCP1200.types">
@@ -3248,8 +3520,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -3258,7 +3535,14 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladHCP1200.uri">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">uri</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://pydantic.dev/docs/validation/latest/api/pydantic/networks/#pydantic.networks.AnyUrl" title="(in Pydantic v0.0.0)"><span class="pre">AnyUrl</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">AnyUrl('https://github.com/datalad-datasets/human-connectome-project-openaccess.git')</span></em><a class="headerlink" href="#junifer.datagrabber.DataladHCP1200.uri" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladHCP1200.get_elements">
@@ -3281,8 +3565,13 @@ phase encodings to grab, even if some of them have no data.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.datagrabber.DataladHCP1200.model_post_init">
 <span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.DataladHCP1200.model_post_init" title="Link to this definition">¶</a></dt>
-<dd><p>Override this method to perform additional initialization after <cite>__init__</cite> and <cite>model_construct</cite>.
-This is useful if you want to do some validation that requires the entire model to be initialized.</p>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 </dl>
 </dd></dl>
@@ -3569,16 +3858,32 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">types</span> <span class="pre">(Annotated[Literal[junifer.datagrabber.base.DataType.BOLD,</span> <span class="pre">junifer.datagrabber.base.DataType.T1w,</span> <span class="pre">junifer.datagrabber.base.DataType.Warp]</span> <span class="pre">|</span> <span class="pre">list[Literal[junifer.datagrabber.base.DataType.BOLD,</span> <span class="pre">junifer.datagrabber.base.DataType.T1w,</span> <span class="pre">junifer.datagrabber.base.DataType.Warp]],</span> <span class="pre">pydantic.functional_validators.BeforeValidator(func=junifer.utils.helpers.ensure_list,</span> <span class="pre">json_schema_input_type=PydanticUndefined)])</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.HCP1200.ica_fix">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">ica_fix</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.datagrabber.HCP1200.ica_fix" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.HCP1200.patterns">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">patterns</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'BOLD':</span> <span class="pre">{'pattern':</span> <span class="pre">'{subject}/MNINonLinear/Results/?fMRI_{task}_{phase_encoding}/?fMRI_{task}_{phase_encoding}{suffix}.nii.gz',</span> <span class="pre">'space':</span> <span class="pre">'MNI152NLin6Asym'},</span> <span class="pre">'T1w':</span> <span class="pre">{'pattern':</span> <span class="pre">'{subject}/T1w/T1w_acpc_dc_restore.nii.gz',</span> <span class="pre">'space':</span> <span class="pre">'native'},</span> <span class="pre">'Warp':</span> <span class="pre">[{'dst':</span> <span class="pre">'native',</span> <span class="pre">'pattern':</span> <span class="pre">'{subject}/MNINonLinear/xfms/standard2acpc_dc.nii.gz',</span> <span class="pre">'src':</span> <span class="pre">'MNI152NLin6Asym',</span> <span class="pre">'warper':</span> <span class="pre">'fsl'},</span> <span class="pre">{'dst':</span> <span class="pre">'MNI152NLin6Asym',</span> <span class="pre">'pattern':</span> <span class="pre">'{subject}/MNINonLinear/xfms/acpc_dc2standard.nii.gz',</span> <span class="pre">'src':</span> <span class="pre">'native',</span> <span class="pre">'warper':</span> <span class="pre">'fsl'}]}</span></em><a class="headerlink" href="#junifer.datagrabber.HCP1200.patterns" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.HCP1200.phase_encodings">
@@ -3586,8 +3891,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -3596,7 +3906,14 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.HCP1200.replacements">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">replacements</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">['subject',</span> <span class="pre">'task',</span> <span class="pre">'phase_encoding']</span></em><a class="headerlink" href="#junifer.datagrabber.HCP1200.replacements" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.HCP1200.tasks">
@@ -3604,8 +3921,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -3617,10 +3939,29 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
 </ul>
 </dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.datagrabber.HCP1200.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.HCP1200.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -4118,16 +4459,32 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">types</span> <span class="pre">(Annotated[junifer.datagrabber.base.DataType</span> <span class="pre">|</span> <span class="pre">list[junifer.datagrabber.base.DataType],</span> <span class="pre">pydantic.functional_validators.BeforeValidator(func=junifer.utils.helpers.ensure_list,</span> <span class="pre">json_schema_input_type=PydanticUndefined)])</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.MultipleDataGrabber.datadir">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">datadir</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">PosixPath('.')</span></em><a class="headerlink" href="#junifer.datagrabber.MultipleDataGrabber.datadir" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.MultipleDataGrabber.datagrabbers">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">datagrabbers</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#type" title="(in Python v3.15)"><span class="pre">type</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#junifer.datagrabber.BaseDataGrabber" title="junifer.datagrabber.BaseDataGrabber"><span class="pre">BaseDataGrabber</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#junifer.datagrabber.PatternDataGrabber" title="junifer.datagrabber.pattern.PatternDataGrabber"><span class="pre">PatternDataGrabber</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#junifer.datagrabber.PatternDataladDataGrabber" title="junifer.datagrabber.pattern_datalad.PatternDataladDataGrabber"><span class="pre">PatternDataladDataGrabber</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.datagrabber.MultipleDataGrabber.datagrabbers" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.MultipleDataGrabber.types">
@@ -4135,8 +4492,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -4235,6 +4597,20 @@ and the one grabbing only its nested data types).</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.datagrabber.MultipleDataGrabber.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.MultipleDataGrabber.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -4459,26 +4835,56 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">replacements</span> <span class="pre">(list[str]</span> <span class="pre">|</span> <span class="pre">dict[str,</span> <span class="pre">list[str]</span> <span class="pre">|</span> <span class="pre">None])</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.PatternDataGrabber.confounds_format">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">confounds_format</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="#junifer.datagrabber.ConfoundsFormat" title="junifer.datagrabber.pattern.ConfoundsFormat"><span class="pre">ConfoundsFormat</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.datagrabber.PatternDataGrabber.confounds_format" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.PatternDataGrabber.partial_pattern_ok">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">partial_pattern_ok</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.datagrabber.PatternDataGrabber.partial_pattern_ok" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.PatternDataGrabber.patterns">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">patterns</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.datagrabber.PatternDataGrabber.patterns" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.datagrabber.PatternDataGrabber.replacements">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">replacements</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.datagrabber.PatternDataGrabber.replacements" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.datagrabber.PatternDataGrabber.get_element_keys">
@@ -4575,6 +4981,20 @@ nested ones), in the order of <code class="docutils literal notranslate"><span c
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.datagrabber.PatternDataGrabber.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.PatternDataGrabber.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -4858,8 +5278,13 @@ sub-datasets (e.g., with one sub-dataset per subject).</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.datagrabber.PatternDataladDataGrabber.model_post_init">
 <span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datagrabber.PatternDataladDataGrabber.model_post_init" title="Link to this definition">¶</a></dt>
-<dd><p>Override this method to perform additional initialization after <cite>__init__</cite> and <cite>model_construct</cite>.
-This is useful if you want to do some validation that requires the entire model to be initialized.</p>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 </dl>
 </dd></dl>
@@ -5176,6 +5601,7 @@ available when it is called (default None).</p>
 <li><a class="reference internal" href="#junifer.datagrabber.HCP1200.replacements"><code class="docutils literal notranslate"><span class="pre">HCP1200.replacements</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datagrabber.HCP1200.tasks"><code class="docutils literal notranslate"><span class="pre">HCP1200.tasks</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datagrabber.HCP1200.types"><code class="docutils literal notranslate"><span class="pre">HCP1200.types</span></code></a></li>
+<li><a class="reference internal" href="#junifer.datagrabber.HCP1200.model_post_init"><code class="docutils literal notranslate"><span class="pre">HCP1200.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datagrabber.HCP1200.validate_datagrabber_params"><code class="docutils literal notranslate"><span class="pre">HCP1200.validate_datagrabber_params()</span></code></a></li>
 </ul>
 </li>
@@ -5205,6 +5631,7 @@ available when it is called (default None).</p>
 <li><a class="reference internal" href="#junifer.datagrabber.MultipleDataGrabber.get_item"><code class="docutils literal notranslate"><span class="pre">MultipleDataGrabber.get_item()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datagrabber.MultipleDataGrabber.get_type_element_keys"><code class="docutils literal notranslate"><span class="pre">MultipleDataGrabber.get_type_element_keys()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datagrabber.MultipleDataGrabber.get_types"><code class="docutils literal notranslate"><span class="pre">MultipleDataGrabber.get_types()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.datagrabber.MultipleDataGrabber.model_post_init"><code class="docutils literal notranslate"><span class="pre">MultipleDataGrabber.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datagrabber.MultipleDataGrabber.validate_datagrabber_params"><code class="docutils literal notranslate"><span class="pre">MultipleDataGrabber.validate_datagrabber_params()</span></code></a></li>
 </ul>
 </li>
@@ -5219,6 +5646,7 @@ available when it is called (default None).</p>
 <li><a class="reference internal" href="#junifer.datagrabber.PatternDataGrabber.get_item"><code class="docutils literal notranslate"><span class="pre">PatternDataGrabber.get_item()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datagrabber.PatternDataGrabber.get_replacement_values"><code class="docutils literal notranslate"><span class="pre">PatternDataGrabber.get_replacement_values()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datagrabber.PatternDataGrabber.get_type_element_keys"><code class="docutils literal notranslate"><span class="pre">PatternDataGrabber.get_type_element_keys()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.datagrabber.PatternDataGrabber.model_post_init"><code class="docutils literal notranslate"><span class="pre">PatternDataGrabber.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datagrabber.PatternDataGrabber.validate_datagrabber_params"><code class="docutils literal notranslate"><span class="pre">PatternDataGrabber.validate_datagrabber_params()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datagrabber.PatternDataGrabber.skip_file_check"><code class="docutils literal notranslate"><span class="pre">PatternDataGrabber.skip_file_check</span></code></a></li>
 </ul>
@@ -5246,7 +5674,7 @@ available when it is called (default None).</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d3089465"></script>
+</div><script src="../_static/documentation_options.js?v=e151d1d6"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

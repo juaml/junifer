@@ -225,7 +225,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../using/queueing.html">5.5. Queueing Jobs (HPC, HTC)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../using/configuring.html">5.6. Configuring Pipeline Behaviour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../using/dumping.html">5.7. Dumping Pipeline Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../using/masks.html">5.8.1. Masks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using/generate_yaml.html">5.8. Generating the YAML of a feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using/masks.html">5.9.1. Masks</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../builtin.html">6. Built-in Pipeline Components</a></li>
@@ -563,11 +564,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">maps</span> <span class="pre">(str)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ALFFMaps.maps">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">maps</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.ALFFMaps.maps" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.ALFFMaps.compute">
@@ -604,6 +614,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.ALFFMaps.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.ALFFMaps.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -833,6 +857,8 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">parcellation</span> <span class="pre">(str</span> <span class="pre">|</span> <span class="pre">list[str])</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ALFFParcels.parcellation">
@@ -840,8 +866,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -882,6 +913,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.ALFFParcels.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.ALFFParcels.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -1133,21 +1178,44 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">radius</span> <span class="pre">(Literal[0]</span> <span class="pre">|</span> <span class="pre">float</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ALFFSpheres.allow_overlap">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">allow_overlap</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.ALFFSpheres.allow_overlap" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ALFFSpheres.coords">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coords</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.ALFFSpheres.coords" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ALFFSpheres.radius">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">radius</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Annotated" title="(in Python v3.15)"><span class="pre">Annotated</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.ALFFSpheres.radius" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.ALFFSpheres.compute">
@@ -1184,6 +1252,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.ALFFSpheres.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.ALFFSpheres.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -1301,11 +1383,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">on</span> <span class="pre">(junifer.datagrabber.base.DataType</span> <span class="pre">|</span> <span class="pre">list[junifer.datagrabber.base.DataType]</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.BaseMarker.name">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">name</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.BaseMarker.name" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.BaseMarker.on">
@@ -1313,8 +1404,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x793c81e79940&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x7efc85b81940&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -1351,8 +1447,13 @@ with this as a parameter.</p>
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.BaseMarker.model_post_init">
 <span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.BaseMarker.model_post_init" title="Link to this definition">¶</a></dt>
-<dd><p>Override this method to perform additional initialization after <cite>__init__</cite> and <cite>model_construct</cite>.
-This is useful if you want to do some validation that requires the entire model to be initialized.</p>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 </dl>
 </dd></dl>
@@ -1615,26 +1716,56 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">use_cholmod</span> <span class="pre">(bool)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.BrainPrint.asymmetry">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">asymmetry</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.BrainPrint.asymmetry" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.BrainPrint.asymmetry_distance">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">asymmetry_distance</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'euc'</span></em><a class="headerlink" href="#junifer.markers.BrainPrint.asymmetry_distance" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.BrainPrint.keep_eigenvectors">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">keep_eigenvectors</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.BrainPrint.keep_eigenvectors" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.BrainPrint.norm">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">norm</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'none'</span></em><a class="headerlink" href="#junifer.markers.BrainPrint.norm" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.BrainPrint.num">
@@ -1645,23 +1776,49 @@ validated to form a valid model.</p>
 <li><p><strong>gt</strong> = 0</p></li>
 </ul>
 </dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
 </dl>
 </dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.BrainPrint.reweight">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reweight</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.BrainPrint.reweight" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.BrainPrint.skip_cortex">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">skip_cortex</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.BrainPrint.skip_cortex" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.BrainPrint.use_cholmod">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">use_cholmod</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.BrainPrint.use_cholmod" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.BrainPrint.compute">
@@ -1744,8 +1901,13 @@ Computer-Aided Design, Volume 38, Issue 4, Pages 342-366.
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.BrainPrint.model_post_init">
 <span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.BrainPrint.model_post_init" title="Link to this definition">¶</a></dt>
-<dd><p>Override this method to perform additional initialization after <cite>__init__</cite> and <cite>model_construct</cite>.
-This is useful if you want to do some validation that requires the entire model to be initialized.</p>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
 <dl class="field-list simple">
 </dl>
 </dd></dl>
@@ -1932,21 +2094,44 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">parcellation_two</span> <span class="pre">(str)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.CrossParcellationFC.agg_method">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">agg_method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mean'</span></em><a class="headerlink" href="#junifer.markers.CrossParcellationFC.agg_method" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.CrossParcellationFC.agg_method_params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">agg_method_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.CrossParcellationFC.agg_method_params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.CrossParcellationFC.corr_method">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">corr_method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'pearson'</span></em><a class="headerlink" href="#junifer.markers.CrossParcellationFC.corr_method" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.CrossParcellationFC.masks">
@@ -1954,8 +2139,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x793c81e79940&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x7efc85b81940&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -1964,12 +2154,26 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.CrossParcellationFC.parcellation_one">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">parcellation_one</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.CrossParcellationFC.parcellation_one" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.CrossParcellationFC.parcellation_two">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">parcellation_two</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.CrossParcellationFC.parcellation_two" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.CrossParcellationFC.compute">
@@ -2017,6 +2221,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.CrossParcellationFC.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.CrossParcellationFC.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -2221,11 +2439,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">maps</span> <span class="pre">(str)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.EdgeCentricFCMaps.maps">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">maps</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.EdgeCentricFCMaps.maps" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.EdgeCentricFCMaps.aggregate">
@@ -2262,6 +2489,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.EdgeCentricFCMaps.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.EdgeCentricFCMaps.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -2475,6 +2716,8 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">parcellation</span> <span class="pre">(Annotated[str</span> <span class="pre">|</span> <span class="pre">list[str],</span> <span class="pre">pydantic.functional_validators.BeforeValidator(func=junifer.utils.helpers.ensure_list,</span> <span class="pre">json_schema_input_type=PydanticUndefined)])</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.EdgeCentricFCParcels.parcellation">
@@ -2482,8 +2725,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -2524,6 +2772,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.EdgeCentricFCParcels.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.EdgeCentricFCParcels.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -2759,21 +3021,44 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">radius</span> <span class="pre">(Literal[0]</span> <span class="pre">|</span> <span class="pre">Annotated[float,</span> <span class="pre">annotated_types.Gt(gt=0)]</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.EdgeCentricFCSpheres.allow_overlap">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">allow_overlap</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.EdgeCentricFCSpheres.allow_overlap" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.EdgeCentricFCSpheres.coords">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coords</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.EdgeCentricFCSpheres.coords" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.EdgeCentricFCSpheres.radius">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">radius</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Annotated" title="(in Python v3.15)"><span class="pre">Annotated</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.EdgeCentricFCSpheres.radius" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.EdgeCentricFCSpheres.aggregate">
@@ -2810,6 +3095,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.EdgeCentricFCSpheres.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.EdgeCentricFCSpheres.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -2997,11 +3296,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">maps</span> <span class="pre">(str)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.FunctionalConnectivityMaps.maps">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">maps</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.FunctionalConnectivityMaps.maps" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.FunctionalConnectivityMaps.aggregate">
@@ -3038,6 +3346,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.FunctionalConnectivityMaps.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.FunctionalConnectivityMaps.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -3242,6 +3564,8 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">parcellation</span> <span class="pre">(Annotated[str</span> <span class="pre">|</span> <span class="pre">list[str],</span> <span class="pre">pydantic.functional_validators.BeforeValidator(func=junifer.utils.helpers.ensure_list,</span> <span class="pre">json_schema_input_type=PydanticUndefined)])</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.FunctionalConnectivityParcels.parcellation">
@@ -3249,8 +3573,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -3291,6 +3620,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.FunctionalConnectivityParcels.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.FunctionalConnectivityParcels.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -3517,21 +3860,44 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">radius</span> <span class="pre">(Literal[0]</span> <span class="pre">|</span> <span class="pre">Annotated[float,</span> <span class="pre">annotated_types.Gt(gt=0)]</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.FunctionalConnectivitySpheres.allow_overlap">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">allow_overlap</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.FunctionalConnectivitySpheres.allow_overlap" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.FunctionalConnectivitySpheres.coords">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coords</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.FunctionalConnectivitySpheres.coords" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.FunctionalConnectivitySpheres.radius">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">radius</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Annotated" title="(in Python v3.15)"><span class="pre">Annotated</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.FunctionalConnectivitySpheres.radius" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.FunctionalConnectivitySpheres.aggregate">
@@ -3568,6 +3934,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.FunctionalConnectivitySpheres.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.FunctionalConnectivitySpheres.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -3755,11 +4135,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">time_method_params</span> <span class="pre">(dict[str,</span> <span class="pre">Any]</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.MapsAggregation.maps">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">maps</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.MapsAggregation.maps" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.MapsAggregation.masks">
@@ -3767,8 +4156,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x793c81e79940&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x7efc85b81940&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -3780,8 +4174,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x793c81e79940&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x7efc85b81940&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -3790,12 +4189,26 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.MapsAggregation.time_method">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">time_method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.MapsAggregation.time_method" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.MapsAggregation.time_method_params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">time_method_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.MapsAggregation.time_method_params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.MapsAggregation.compute">
@@ -3838,6 +4251,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.MapsAggregation.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.MapsAggregation.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -4070,6 +4497,8 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">time_method_params</span> <span class="pre">(dict[str,</span> <span class="pre">Any]</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ParcelAggregation.masks">
@@ -4077,8 +4506,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x793c81e79940&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x7efc85b81940&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -4087,12 +4521,26 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ParcelAggregation.method">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mean'</span></em><a class="headerlink" href="#junifer.markers.ParcelAggregation.method" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ParcelAggregation.method_params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">method_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.ParcelAggregation.method_params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ParcelAggregation.on">
@@ -4100,8 +4548,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x793c81e79940&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x7efc85b81940&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -4113,8 +4566,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -4123,12 +4581,26 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ParcelAggregation.time_method">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">time_method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.ParcelAggregation.time_method" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ParcelAggregation.time_method_params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">time_method_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.ParcelAggregation.time_method_params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.ParcelAggregation.compute">
@@ -4171,6 +4643,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.ParcelAggregation.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.ParcelAggregation.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -4357,16 +4843,32 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">parcellation</span> <span class="pre">(Annotated[str</span> <span class="pre">|</span> <span class="pre">list[str],</span> <span class="pre">pydantic.functional_validators.BeforeValidator(func=junifer.utils.helpers.ensure_list,</span> <span class="pre">json_schema_input_type=PydanticUndefined)])</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.RSSETSMarker.agg_method">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">agg_method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mean'</span></em><a class="headerlink" href="#junifer.markers.RSSETSMarker.agg_method" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.RSSETSMarker.agg_method_params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">agg_method_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.RSSETSMarker.agg_method_params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.RSSETSMarker.masks">
@@ -4374,8 +4876,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x793c81e79940&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x7efc85b81940&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -4387,8 +4894,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -4433,6 +4945,20 @@ functional connectivity
 doi: 10.1073/pnas.2005531117</p>
 </div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.RSSETSMarker.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.RSSETSMarker.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
 </dd></dl>
 
 </dd></dl>
@@ -4716,11 +5242,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">maps</span> <span class="pre">(str)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ReHoMaps.maps">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">maps</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.ReHoMaps.maps" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.ReHoMaps.compute">
@@ -4751,6 +5286,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.ReHoMaps.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.ReHoMaps.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -5026,6 +5575,8 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">parcellation</span> <span class="pre">(Annotated[str</span> <span class="pre">|</span> <span class="pre">list[str],</span> <span class="pre">pydantic.functional_validators.BeforeValidator(func=junifer.utils.helpers.ensure_list,</span> <span class="pre">json_schema_input_type=PydanticUndefined)])</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ReHoParcels.parcellation">
@@ -5033,8 +5584,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -5069,6 +5625,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.ReHoParcels.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.ReHoParcels.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -5366,21 +5936,44 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">radius</span> <span class="pre">(Literal[0]</span> <span class="pre">|</span> <span class="pre">Annotated[float,</span> <span class="pre">annotated_types.Gt(gt=0)]</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ReHoSpheres.allow_overlap">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">allow_overlap</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.ReHoSpheres.allow_overlap" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ReHoSpheres.coords">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coords</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.ReHoSpheres.coords" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.ReHoSpheres.radius">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">radius</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Annotated" title="(in Python v3.15)"><span class="pre">Annotated</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.ReHoSpheres.radius" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.ReHoSpheres.compute">
@@ -5411,6 +6004,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.ReHoSpheres.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.ReHoSpheres.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -5657,16 +6264,32 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">time_method_params</span> <span class="pre">(dict[str,</span> <span class="pre">Any]</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.SphereAggregation.allow_overlap">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">allow_overlap</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.SphereAggregation.allow_overlap" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.SphereAggregation.coords">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coords</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.SphereAggregation.coords" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.SphereAggregation.masks">
@@ -5674,8 +6297,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x793c81e79940&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x7efc85b81940&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -5684,12 +6312,26 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.SphereAggregation.method">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'mean'</span></em><a class="headerlink" href="#junifer.markers.SphereAggregation.method" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.SphereAggregation.method_params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">method_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.SphereAggregation.method_params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.SphereAggregation.on">
@@ -5697,8 +6339,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x793c81e79940&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list_or_none at 0x7efc85b81940&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -5707,17 +6354,38 @@ validated to form a valid model.</p>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.SphereAggregation.radius">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">radius</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Annotated" title="(in Python v3.15)"><span class="pre">Annotated</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.SphereAggregation.radius" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.SphereAggregation.time_method">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">time_method</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.SphereAggregation.time_method" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.SphereAggregation.time_method_params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">time_method_params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.SphereAggregation.time_method_params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.SphereAggregation.compute">
@@ -5760,6 +6428,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.SphereAggregation.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.SphereAggregation.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -5926,11 +6608,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">maps</span> <span class="pre">(str)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.TemporalSNRMaps.maps">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">maps</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.TemporalSNRMaps.maps" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.TemporalSNRMaps.aggregate">
@@ -5967,6 +6658,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.TemporalSNRMaps.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.TemporalSNRMaps.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -6142,6 +6847,8 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">parcellation</span> <span class="pre">(Annotated[str</span> <span class="pre">|</span> <span class="pre">list[str],</span> <span class="pre">pydantic.functional_validators.BeforeValidator(func=junifer.utils.helpers.ensure_list,</span> <span class="pre">json_schema_input_type=PydanticUndefined)])</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.TemporalSNRParcels.parcellation">
@@ -6149,8 +6856,13 @@ validated to form a valid model.</p>
 <dd><dl class="field-list simple">
 <dt class="field-odd">Constraints<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>func</strong> = &lt;function ensure_list at 0x793c81e798a0&gt;</p></li>
+<li><p><strong>func</strong> = &lt;function ensure_list at 0x7efc85b818a0&gt;</p></li>
 <li><p><strong>json_schema_input_type</strong> = PydanticUndefined</p></li>
+</ul>
+</dd>
+<dt class="field-even">Validated by<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
 </ul>
 </dd>
 </dl>
@@ -6191,6 +6903,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.TemporalSNRParcels.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.TemporalSNRParcels.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -6388,21 +7114,44 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">radius</span> <span class="pre">(Literal[0]</span> <span class="pre">|</span> <span class="pre">Annotated[float,</span> <span class="pre">annotated_types.Gt(gt=0)]</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.TemporalSNRSpheres.allow_overlap">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">allow_overlap</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><span class="pre">bool</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">False</span></em><a class="headerlink" href="#junifer.markers.TemporalSNRSpheres.allow_overlap" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.TemporalSNRSpheres.coords">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">coords</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></em><em class="property"> <span class="pre">[Required]</span></em><a class="headerlink" href="#junifer.markers.TemporalSNRSpheres.coords" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.TemporalSNRSpheres.radius">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">radius</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Literal" title="(in Python v3.15)"><span class="pre">Literal</span></a><span class="p"><span class="pre">[</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Annotated" title="(in Python v3.15)"><span class="pre">Annotated</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">Gt</span><span class="p"><span class="pre">(</span></span><span class="n"><span class="pre">gt</span></span><span class="o"><span class="pre">=</span></span><span class="m"><span class="pre">0</span></span><span class="p"><span class="pre">)</span></span><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.TemporalSNRSpheres.radius" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.TemporalSNRSpheres.aggregate">
@@ -6439,6 +7188,20 @@ with this as a parameter. The dictionary has the following keys:</p>
 </dd>
 </dl>
 </dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.TemporalSNRSpheres.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.TemporalSNRSpheres.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
 </dl>
 </dd></dl>
 
@@ -6641,11 +7404,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">params</span> <span class="pre">(dict</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.complexity.HurstExponent.params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.complexity.HurstExponent.params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.complexity.HurstExponent.compute_complexity">
@@ -6684,6 +7456,20 @@ nonstationary heartbeat time series.
 Chaos Interdiscip. J. Nonlinear Sci., 5, 82-87, 1995.</p>
 </div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.complexity.HurstExponent.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.complexity.HurstExponent.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -6892,11 +7678,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">params</span> <span class="pre">(dict</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.complexity.MultiscaleEntropyAUC.params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.complexity.MultiscaleEntropyAUC.params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.complexity.MultiscaleEntropyAUC.compute_complexity">
@@ -6934,6 +7729,20 @@ Multiscale entropy analysis of complex physiologic time series.
 Physical review letters, 89(6), 068102, 2002.</p>
 </div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.complexity.MultiscaleEntropyAUC.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.complexity.MultiscaleEntropyAUC.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -7140,11 +7949,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">params</span> <span class="pre">(dict</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.complexity.PermEntropy.params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.complexity.PermEntropy.params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.complexity.PermEntropy.compute_complexity">
@@ -7182,6 +8000,20 @@ series.
 Physical review letters, 88(17), 174102.</p>
 </div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.complexity.PermEntropy.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.complexity.PermEntropy.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -7389,11 +8221,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">params</span> <span class="pre">(dict</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.complexity.RangeEntropy.params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.complexity.RangeEntropy.params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.complexity.RangeEntropy.compute_complexity">
@@ -7431,6 +8272,20 @@ Self-Similarity.
 Entropy, vol. 20, no. 12, p. 962, 2018.</p>
 </div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.complexity.RangeEntropy.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.complexity.RangeEntropy.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -7638,11 +8493,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">params</span> <span class="pre">(dict</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.complexity.RangeEntropyAUC.params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.complexity.RangeEntropyAUC.params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.complexity.RangeEntropyAUC.compute_complexity">
@@ -7681,6 +8545,20 @@ Self-Similarity.
 Entropy, vol. 20, no. 12, p. 962, 2018.</p>
 </div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.complexity.RangeEntropyAUC.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.complexity.RangeEntropyAUC.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -7888,11 +8766,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">params</span> <span class="pre">(dict</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.complexity.SampleEntropy.params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.complexity.SampleEntropy.params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.complexity.SampleEntropy.compute_complexity">
@@ -7930,6 +8817,20 @@ Am. J. Physiol. Heart Circ. Physiol., 278 (6) (2000),
 pp. H2039-2049</p>
 </div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.complexity.SampleEntropy.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.complexity.SampleEntropy.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -8137,11 +9038,20 @@ validated to form a valid model.</p>
 <li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">params</span> <span class="pre">(dict</span> <span class="pre">|</span> <span class="pre">None)</span></code></p></li>
 </ul>
 </dd>
+<dt class="field-odd">Validators<span class="colon">:</span></dt>
+<dd class="field-odd"><p></p></dd>
 </dl>
 <dl class="py attribute pydantic_field">
 <dt class="sig sig-object py" id="junifer.markers.complexity.WeightedPermEntropy.params">
 <em class="property"><span class="pre">field</span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">params</span></span><em class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></em><em class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">None</span></em><a class="headerlink" href="#junifer.markers.complexity.WeightedPermEntropy.params" title="Link to this definition">¶</a></dt>
-<dd></dd></dl>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Validated by<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code></p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
 
 <dl class="py method">
 <dt class="sig sig-object py" id="junifer.markers.complexity.WeightedPermEntropy.compute_complexity">
@@ -8179,6 +9089,20 @@ time series incorporating amplitude information.
 Physical Review E, 87(2), 022911.</p>
 </div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.markers.complexity.WeightedPermEntropy.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.markers.complexity.WeightedPermEntropy.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -8258,11 +9182,13 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.ALFFMaps"><code class="docutils literal notranslate"><span class="pre">ALFFMaps</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.ALFFMaps.maps"><code class="docutils literal notranslate"><span class="pre">ALFFMaps.maps</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ALFFMaps.compute"><code class="docutils literal notranslate"><span class="pre">ALFFMaps.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.ALFFMaps.model_post_init"><code class="docutils literal notranslate"><span class="pre">ALFFMaps.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.ALFFParcels"><code class="docutils literal notranslate"><span class="pre">ALFFParcels</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.ALFFParcels.parcellation"><code class="docutils literal notranslate"><span class="pre">ALFFParcels.parcellation</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ALFFParcels.compute"><code class="docutils literal notranslate"><span class="pre">ALFFParcels.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.ALFFParcels.model_post_init"><code class="docutils literal notranslate"><span class="pre">ALFFParcels.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.ALFFSpheres"><code class="docutils literal notranslate"><span class="pre">ALFFSpheres</span></code></a><ul>
@@ -8270,6 +9196,7 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.ALFFSpheres.coords"><code class="docutils literal notranslate"><span class="pre">ALFFSpheres.coords</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ALFFSpheres.radius"><code class="docutils literal notranslate"><span class="pre">ALFFSpheres.radius</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ALFFSpheres.compute"><code class="docutils literal notranslate"><span class="pre">ALFFSpheres.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.ALFFSpheres.model_post_init"><code class="docutils literal notranslate"><span class="pre">ALFFSpheres.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.BaseMarker"><code class="docutils literal notranslate"><span class="pre">BaseMarker</span></code></a><ul>
@@ -8305,17 +9232,20 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.CrossParcellationFC.parcellation_one"><code class="docutils literal notranslate"><span class="pre">CrossParcellationFC.parcellation_one</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.CrossParcellationFC.parcellation_two"><code class="docutils literal notranslate"><span class="pre">CrossParcellationFC.parcellation_two</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.CrossParcellationFC.compute"><code class="docutils literal notranslate"><span class="pre">CrossParcellationFC.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.CrossParcellationFC.model_post_init"><code class="docutils literal notranslate"><span class="pre">CrossParcellationFC.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.CrossParcellationFC.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">CrossParcellationFC.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.EdgeCentricFCMaps"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCMaps</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.EdgeCentricFCMaps.maps"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCMaps.maps</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.EdgeCentricFCMaps.aggregate"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCMaps.aggregate()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.EdgeCentricFCMaps.model_post_init"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCMaps.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.EdgeCentricFCParcels"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCParcels</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.EdgeCentricFCParcels.parcellation"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCParcels.parcellation</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.EdgeCentricFCParcels.aggregate"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCParcels.aggregate()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.EdgeCentricFCParcels.model_post_init"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCParcels.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.EdgeCentricFCSpheres"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCSpheres</span></code></a><ul>
@@ -8323,16 +9253,19 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.EdgeCentricFCSpheres.coords"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCSpheres.coords</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.EdgeCentricFCSpheres.radius"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCSpheres.radius</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.EdgeCentricFCSpheres.aggregate"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCSpheres.aggregate()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.EdgeCentricFCSpheres.model_post_init"><code class="docutils literal notranslate"><span class="pre">EdgeCentricFCSpheres.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.FunctionalConnectivityMaps"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivityMaps</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.FunctionalConnectivityMaps.maps"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivityMaps.maps</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.FunctionalConnectivityMaps.aggregate"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivityMaps.aggregate()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.FunctionalConnectivityMaps.model_post_init"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivityMaps.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.FunctionalConnectivityParcels"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivityParcels</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.FunctionalConnectivityParcels.parcellation"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivityParcels.parcellation</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.FunctionalConnectivityParcels.aggregate"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivityParcels.aggregate()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.FunctionalConnectivityParcels.model_post_init"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivityParcels.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.FunctionalConnectivitySpheres"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivitySpheres</span></code></a><ul>
@@ -8340,6 +9273,7 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.FunctionalConnectivitySpheres.coords"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivitySpheres.coords</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.FunctionalConnectivitySpheres.radius"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivitySpheres.radius</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.FunctionalConnectivitySpheres.aggregate"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivitySpheres.aggregate()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.FunctionalConnectivitySpheres.model_post_init"><code class="docutils literal notranslate"><span class="pre">FunctionalConnectivitySpheres.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.MapsAggregation"><code class="docutils literal notranslate"><span class="pre">MapsAggregation</span></code></a><ul>
@@ -8349,6 +9283,7 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.MapsAggregation.time_method"><code class="docutils literal notranslate"><span class="pre">MapsAggregation.time_method</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.MapsAggregation.time_method_params"><code class="docutils literal notranslate"><span class="pre">MapsAggregation.time_method_params</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.MapsAggregation.compute"><code class="docutils literal notranslate"><span class="pre">MapsAggregation.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.MapsAggregation.model_post_init"><code class="docutils literal notranslate"><span class="pre">MapsAggregation.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.MapsAggregation.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">MapsAggregation.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
@@ -8361,6 +9296,7 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.ParcelAggregation.time_method"><code class="docutils literal notranslate"><span class="pre">ParcelAggregation.time_method</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ParcelAggregation.time_method_params"><code class="docutils literal notranslate"><span class="pre">ParcelAggregation.time_method_params</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ParcelAggregation.compute"><code class="docutils literal notranslate"><span class="pre">ParcelAggregation.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.ParcelAggregation.model_post_init"><code class="docutils literal notranslate"><span class="pre">ParcelAggregation.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ParcelAggregation.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">ParcelAggregation.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
@@ -8370,6 +9306,7 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.RSSETSMarker.masks"><code class="docutils literal notranslate"><span class="pre">RSSETSMarker.masks</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.RSSETSMarker.parcellation"><code class="docutils literal notranslate"><span class="pre">RSSETSMarker.parcellation</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.RSSETSMarker.compute"><code class="docutils literal notranslate"><span class="pre">RSSETSMarker.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.RSSETSMarker.model_post_init"><code class="docutils literal notranslate"><span class="pre">RSSETSMarker.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.ReHoImpl"><code class="docutils literal notranslate"><span class="pre">ReHoImpl</span></code></a><ul>
@@ -8380,11 +9317,13 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.ReHoMaps"><code class="docutils literal notranslate"><span class="pre">ReHoMaps</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.ReHoMaps.maps"><code class="docutils literal notranslate"><span class="pre">ReHoMaps.maps</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ReHoMaps.compute"><code class="docutils literal notranslate"><span class="pre">ReHoMaps.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.ReHoMaps.model_post_init"><code class="docutils literal notranslate"><span class="pre">ReHoMaps.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.ReHoParcels"><code class="docutils literal notranslate"><span class="pre">ReHoParcels</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.ReHoParcels.parcellation"><code class="docutils literal notranslate"><span class="pre">ReHoParcels.parcellation</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ReHoParcels.compute"><code class="docutils literal notranslate"><span class="pre">ReHoParcels.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.ReHoParcels.model_post_init"><code class="docutils literal notranslate"><span class="pre">ReHoParcels.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.ReHoSpheres"><code class="docutils literal notranslate"><span class="pre">ReHoSpheres</span></code></a><ul>
@@ -8392,6 +9331,7 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.ReHoSpheres.coords"><code class="docutils literal notranslate"><span class="pre">ReHoSpheres.coords</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ReHoSpheres.radius"><code class="docutils literal notranslate"><span class="pre">ReHoSpheres.radius</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.ReHoSpheres.compute"><code class="docutils literal notranslate"><span class="pre">ReHoSpheres.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.ReHoSpheres.model_post_init"><code class="docutils literal notranslate"><span class="pre">ReHoSpheres.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.SphereAggregation"><code class="docutils literal notranslate"><span class="pre">SphereAggregation</span></code></a><ul>
@@ -8405,17 +9345,20 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.SphereAggregation.time_method"><code class="docutils literal notranslate"><span class="pre">SphereAggregation.time_method</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.SphereAggregation.time_method_params"><code class="docutils literal notranslate"><span class="pre">SphereAggregation.time_method_params</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.SphereAggregation.compute"><code class="docutils literal notranslate"><span class="pre">SphereAggregation.compute()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.SphereAggregation.model_post_init"><code class="docutils literal notranslate"><span class="pre">SphereAggregation.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.SphereAggregation.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">SphereAggregation.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.TemporalSNRMaps"><code class="docutils literal notranslate"><span class="pre">TemporalSNRMaps</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.TemporalSNRMaps.maps"><code class="docutils literal notranslate"><span class="pre">TemporalSNRMaps.maps</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.TemporalSNRMaps.aggregate"><code class="docutils literal notranslate"><span class="pre">TemporalSNRMaps.aggregate()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.TemporalSNRMaps.model_post_init"><code class="docutils literal notranslate"><span class="pre">TemporalSNRMaps.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.TemporalSNRParcels"><code class="docutils literal notranslate"><span class="pre">TemporalSNRParcels</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.TemporalSNRParcels.parcellation"><code class="docutils literal notranslate"><span class="pre">TemporalSNRParcels.parcellation</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.TemporalSNRParcels.aggregate"><code class="docutils literal notranslate"><span class="pre">TemporalSNRParcels.aggregate()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.TemporalSNRParcels.model_post_init"><code class="docutils literal notranslate"><span class="pre">TemporalSNRParcels.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.TemporalSNRSpheres"><code class="docutils literal notranslate"><span class="pre">TemporalSNRSpheres</span></code></a><ul>
@@ -8423,48 +9366,56 @@ Physical Review E, 87(2), 022911.</p>
 <li><a class="reference internal" href="#junifer.markers.TemporalSNRSpheres.coords"><code class="docutils literal notranslate"><span class="pre">TemporalSNRSpheres.coords</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.TemporalSNRSpheres.radius"><code class="docutils literal notranslate"><span class="pre">TemporalSNRSpheres.radius</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.TemporalSNRSpheres.aggregate"><code class="docutils literal notranslate"><span class="pre">TemporalSNRSpheres.aggregate()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.TemporalSNRSpheres.model_post_init"><code class="docutils literal notranslate"><span class="pre">TemporalSNRSpheres.model_post_init()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#module-junifer.markers.complexity">Complexity</a><ul>
 <li><a class="reference internal" href="#junifer.markers.complexity.HurstExponent"><code class="docutils literal notranslate"><span class="pre">HurstExponent</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.complexity.HurstExponent.params"><code class="docutils literal notranslate"><span class="pre">HurstExponent.params</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.HurstExponent.compute_complexity"><code class="docutils literal notranslate"><span class="pre">HurstExponent.compute_complexity()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.complexity.HurstExponent.model_post_init"><code class="docutils literal notranslate"><span class="pre">HurstExponent.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.HurstExponent.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">HurstExponent.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.complexity.MultiscaleEntropyAUC"><code class="docutils literal notranslate"><span class="pre">MultiscaleEntropyAUC</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.complexity.MultiscaleEntropyAUC.params"><code class="docutils literal notranslate"><span class="pre">MultiscaleEntropyAUC.params</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.MultiscaleEntropyAUC.compute_complexity"><code class="docutils literal notranslate"><span class="pre">MultiscaleEntropyAUC.compute_complexity()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.complexity.MultiscaleEntropyAUC.model_post_init"><code class="docutils literal notranslate"><span class="pre">MultiscaleEntropyAUC.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.MultiscaleEntropyAUC.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">MultiscaleEntropyAUC.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.complexity.PermEntropy"><code class="docutils literal notranslate"><span class="pre">PermEntropy</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.complexity.PermEntropy.params"><code class="docutils literal notranslate"><span class="pre">PermEntropy.params</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.PermEntropy.compute_complexity"><code class="docutils literal notranslate"><span class="pre">PermEntropy.compute_complexity()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.complexity.PermEntropy.model_post_init"><code class="docutils literal notranslate"><span class="pre">PermEntropy.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.PermEntropy.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">PermEntropy.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.complexity.RangeEntropy"><code class="docutils literal notranslate"><span class="pre">RangeEntropy</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.complexity.RangeEntropy.params"><code class="docutils literal notranslate"><span class="pre">RangeEntropy.params</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.RangeEntropy.compute_complexity"><code class="docutils literal notranslate"><span class="pre">RangeEntropy.compute_complexity()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.complexity.RangeEntropy.model_post_init"><code class="docutils literal notranslate"><span class="pre">RangeEntropy.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.RangeEntropy.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">RangeEntropy.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.complexity.RangeEntropyAUC"><code class="docutils literal notranslate"><span class="pre">RangeEntropyAUC</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.complexity.RangeEntropyAUC.params"><code class="docutils literal notranslate"><span class="pre">RangeEntropyAUC.params</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.RangeEntropyAUC.compute_complexity"><code class="docutils literal notranslate"><span class="pre">RangeEntropyAUC.compute_complexity()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.complexity.RangeEntropyAUC.model_post_init"><code class="docutils literal notranslate"><span class="pre">RangeEntropyAUC.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.RangeEntropyAUC.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">RangeEntropyAUC.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.complexity.SampleEntropy"><code class="docutils literal notranslate"><span class="pre">SampleEntropy</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.complexity.SampleEntropy.params"><code class="docutils literal notranslate"><span class="pre">SampleEntropy.params</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.SampleEntropy.compute_complexity"><code class="docutils literal notranslate"><span class="pre">SampleEntropy.compute_complexity()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.complexity.SampleEntropy.model_post_init"><code class="docutils literal notranslate"><span class="pre">SampleEntropy.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.SampleEntropy.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">SampleEntropy.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
 <li><a class="reference internal" href="#junifer.markers.complexity.WeightedPermEntropy"><code class="docutils literal notranslate"><span class="pre">WeightedPermEntropy</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.markers.complexity.WeightedPermEntropy.params"><code class="docutils literal notranslate"><span class="pre">WeightedPermEntropy.params</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.WeightedPermEntropy.compute_complexity"><code class="docutils literal notranslate"><span class="pre">WeightedPermEntropy.compute_complexity()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.markers.complexity.WeightedPermEntropy.model_post_init"><code class="docutils literal notranslate"><span class="pre">WeightedPermEntropy.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.markers.complexity.WeightedPermEntropy.validate_marker_params"><code class="docutils literal notranslate"><span class="pre">WeightedPermEntropy.validate_marker_params()</span></code></a></li>
 </ul>
 </li>
@@ -8481,7 +9432,7 @@ Physical Review E, 87(2), 022911.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d3089465"></script>
+</div><script src="../_static/documentation_options.js?v=e151d1d6"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

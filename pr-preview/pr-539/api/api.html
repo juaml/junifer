@@ -225,7 +225,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../using/queueing.html">5.5. Queueing Jobs (HPC, HTC)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../using/configuring.html">5.6. Configuring Pipeline Behaviour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../using/dumping.html">5.7. Dumping Pipeline Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../using/masks.html">5.8.1. Masks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using/generate_yaml.html">5.8. Generating the YAML of a feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using/masks.html">5.9.1. Masks</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../builtin.html">6. Built-in Pipeline Components</a></li>
@@ -344,6 +345,52 @@ constructor.</p>
 </dd>
 <dt><strong>workdir</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pathlib.Path</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, optional</span></dt><dd><p>The working directory, as in <a class="reference internal" href="#junifer.api.functions.run" title="junifer.api.functions.run"><code class="xref py py-func docutils literal notranslate"><span class="pre">run()</span></code></a>. If None, the default of
 <a class="reference internal" href="pipeline.html#junifer.pipeline.WorkDirManager" title="junifer.pipeline.WorkDirManager"><code class="xref py py-class docutils literal notranslate"><span class="pre">WorkDirManager</span></code></a> is used (default None).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="junifer.api.functions.generate_yaml">
+<span class="sig-prename descclassname"><span class="pre">junifer.api.functions.</span></span><span class="sig-name descname"><span class="pre">generate_yaml</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">meta</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage_kind</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'HDF5FeatureStorage'</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.api.functions.generate_yaml" title="Link to this definition">¶</a></dt>
+<dd><p>Generate the YAML to compute a feature from its metadata.</p>
+<p>The YAML has the datagrabber, datareader, preprocessors and marker that
+computed the feature, with the parameters set to create them and the
+modules to load them with <code class="docutils literal notranslate"><span class="pre">with</span></code>. The modules of the components that
+are not loaded are imported, to check the components with their
+parameters. Computing the feature with this YAML gives the same
+feature (with the same MD5), as long as the data and the versions of the
+dependencies are the same.</p>
+<p>The working directory and the URI of the storage are not part of the
+metadata, so they must be set in the YAML. The notes and issues found
+are written as comments at the start of the YAML.</p>
+<p>The parameters set to create the components, the modules to load them and
+the name of the marker (without the name of the feature) are only in the
+metadata of the features computed with <code class="docutils literal notranslate"><span class="pre">junifer</span></code> &gt; 0.0.8, so the YAML
+cannot be generated for the features computed with previous versions.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>meta</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a></span></dt><dd><p>The metadata of the feature, e.g., from
+<a class="reference internal" href="storage.html#junifer.storage.BaseFeatureStorage.list_features" title="junifer.storage.BaseFeatureStorage.list_features"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BaseFeatureStorage.list_features()</span></code></a>.</p>
+</dd>
+<dt><strong>storage_kind</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, optional</span></dt><dd><p>The kind of storage for the YAML (default “HDF5FeatureStorage”).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">dict</span></code></a></dt><dd><p>The YAML (a <code class="docutils literal notranslate"><span class="pre">ruamel.yaml</span></code> <code class="docutils literal notranslate"><span class="pre">CommentedMap</span></code>, with the comments),
+which can be saved with <code class="docutils literal notranslate"><span class="pre">junifer.utils.yaml.dump</span></code>.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></dt><dd><p>If the feature was computed with a version of <code class="docutils literal notranslate"><span class="pre">junifer</span></code> that did not
+store the parameters set to create the components (<code class="docutils literal notranslate"><span class="pre">junifer</span></code> &lt;=
+0.0.8).</p>
 </dd>
 </dl>
 </dd>
@@ -1604,6 +1651,7 @@ validated to form a valid model.</p>
 <li><a class="reference internal" href="#">9.2.4. API Functions</a><ul>
 <li><a class="reference internal" href="#module-junifer.api.functions">Main Functions</a><ul>
 <li><a class="reference internal" href="#junifer.api.functions.collect"><code class="docutils literal notranslate"><span class="pre">collect()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.api.functions.generate_yaml"><code class="docutils literal notranslate"><span class="pre">generate_yaml()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.api.functions.list_elements"><code class="docutils literal notranslate"><span class="pre">list_elements()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.api.functions.parse_yaml"><code class="docutils literal notranslate"><span class="pre">parse_yaml()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.api.functions.queue"><code class="docutils literal notranslate"><span class="pre">queue()</span></code></a></li>
@@ -1706,7 +1754,7 @@ validated to form a valid model.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d3089465"></script>
+</div><script src="../_static/documentation_options.js?v=e151d1d6"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

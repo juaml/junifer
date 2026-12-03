@@ -225,7 +225,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../using/queueing.html">5.5. Queueing Jobs (HPC, HTC)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../using/configuring.html">5.6. Configuring Pipeline Behaviour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../using/dumping.html">5.7. Dumping Pipeline Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../using/masks.html">5.8.1. Masks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using/generate_yaml.html">5.8. Generating the YAML of a feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using/masks.html">5.9.1. Masks</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../builtin.html">6. Built-in Pipeline Components</a></li>
@@ -559,6 +560,64 @@ check that the storage can handle the markers’ output.</p>
 
 </dd></dl>
 
+<dl class="py class pydantic_model">
+<dt class="sig sig-object py" id="junifer.pipeline.PipelineComponentModel">
+<em class="property"><span class="pre">pydantic</span> <span class="pre">model</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">junifer.pipeline.</span></span><span class="sig-name descname"><span class="pre">PipelineComponentModel</span></span><a class="headerlink" href="#junifer.pipeline.PipelineComponentModel" title="Link to this definition">¶</a></dt>
+<dd><p>Base model of the pipeline components.</p>
+<p>The behaviour shared by the pydantic models of the pipeline components
+(e.g., the DataGrabbers, DataReaders, preprocessors and markers):</p>
+<ul class="simple">
+<li><p>The validation of their parameters: unknown parameters are not allowed
+(<code class="docutils literal notranslate"><span class="pre">extra=&quot;forbid&quot;</span></code>) and the enumerations are stored as their values
+(<code class="docutils literal notranslate"><span class="pre">use_enum_values=True</span></code>). Subclasses can change it with their own
+<code class="docutils literal notranslate"><span class="pre">model_config</span></code>.</p></li>
+<li><p>Their metadata (<a class="reference internal" href="#junifer.pipeline.UpdateMetaMixin.update_meta" title="junifer.pipeline.UpdateMetaMixin.update_meta"><code class="xref py py-meth docutils literal notranslate"><span class="pre">UpdateMetaMixin.update_meta()</span></code></a>), with the names of
+the parameters given when creating them (<code class="docutils literal notranslate"><span class="pre">_fields_set</span></code>), to generate
+the YAML that computes a feature again (<a class="reference internal" href="api.html#junifer.api.functions.generate_yaml" title="junifer.api.functions.generate_yaml"><code class="xref py py-func docutils literal notranslate"><span class="pre">generate_yaml()</span></code></a>).</p></li>
+</ul>
+<p>Create a new model by parsing and validating input data from keyword arguments.</p>
+<p>Raises [<cite>ValidationError</cite>][pydantic_core.ValidationError] if the input data cannot be
+validated to form a valid model.</p>
+<p><cite>self</cite> is explicitly positional-only to allow <cite>self</cite> as a field name.</p>
+<p><details  class="autodoc_pydantic_collapsable_json">
+<summary>Show JSON schema</summary><div class="highlight-json notranslate"><div class="highlight"><pre><span></span><span class="p">{</span>
+<span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"PipelineComponentModel"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Base model of the pipeline components.\n\nThe behaviour shared by the pydantic models of the pipeline components\n(e.g., the DataGrabbers, DataReaders, preprocessors and markers):\n\n* The validation of their parameters: unknown parameters are not allowed\n  (``extra=\"forbid\"``) and the enumerations are stored as their values\n  (``use_enum_values=True``). Subclasses can change it with their own\n  ``model_config``.\n* Their metadata (:meth:`.UpdateMetaMixin.update_meta`), with the names of\n  the parameters given when creating them (``_fields_set``), to generate\n  the YAML that computes a feature again (:func:`.generate_yaml`)."</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
+<span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">   </span><span class="nt">"additionalProperties"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</details></p><dl class="field-list simple">
+<dt class="field-odd">Config<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>extra</strong>: <em>str = forbid</em></p></li>
+<li><p><strong>use_enum_values</strong>: <em>bool = True</em></p></li>
+</ul>
+</dd>
+<dt class="field-even">Validators<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><code class="xref py py-obj docutils literal notranslate"><span class="pre">_store_fields_set</span></code> » <code class="xref py py-obj docutils literal notranslate"><span class="pre">all</span> <span class="pre">fields</span></code></p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.pipeline.PipelineComponentModel.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.pipeline.PipelineComponentModel.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+</dd></dl>
+
 <dl class="py class">
 <dt class="sig sig-object py" id="junifer.pipeline.PipelineComponentRegistry">
 <em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">junifer.pipeline.</span></span><span class="sig-name descname"><span class="pre">PipelineComponentRegistry</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.pipeline.PipelineComponentRegistry" title="Link to this definition">¶</a></dt>
@@ -663,6 +722,60 @@ base class <code class="docutils literal notranslate"><span class="pre">baseclas
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><dl class="simple">
 <dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></dt><dd><p>If the <code class="docutils literal notranslate"><span class="pre">step</span></code> or <code class="docutils literal notranslate"><span class="pre">name</span></code> is invalid.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.pipeline.PipelineComponentRegistry.get_registering_module">
+<span class="sig-name descname"><span class="pre">get_registering_module</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">klass</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.pipeline.PipelineComponentRegistry.get_registering_module" title="Link to this definition">¶</a></dt>
+<dd><p>Get the module that registered a component.</p>
+<p>It is the module to load with <code class="docutils literal notranslate"><span class="pre">with</span></code> in the YAML to use the
+component.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><strong>klass</strong><span class="classifier">class</span></dt><dd><p>The class of the component.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a></dt><dd><p>The name of the module (or the path of the file, if loaded from a
+file with <code class="docutils literal notranslate"><span class="pre">with</span></code> in the YAML), or None if the component is
+built-in (it does not need to be loaded) or the module is unknown.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.pipeline.PipelineComponentRegistry.is_builtin">
+<span class="sig-name descname"><span class="pre">is_builtin</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">step</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.pipeline.PipelineComponentRegistry.is_builtin" title="Link to this definition">¶</a></dt>
+<dd><p>Check whether a component is built-in.</p>
+<p>The built-in components are available without loading them with
+<code class="docutils literal notranslate"><span class="pre">with</span></code> in the YAML.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>step</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>Name of the pipeline step. For valid steps, check <a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry.steps" title="junifer.pipeline.PipelineComponentRegistry.steps"><code class="xref py py-meth docutils literal notranslate"><span class="pre">steps()</span></code></a>.</p>
+</dd>
+<dt><strong>name</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>Name of the component.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bltin-boolean-values" title="(in Python v3.15)"><span class="xref std std-ref">bool</span></a></dt><dd><p>Whether the component is built-in.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></dt><dd><p>If the <code class="docutils literal notranslate"><span class="pre">step</span></code> is invalid.</p>
 </dd>
 </dl>
 </dd>
@@ -1079,11 +1192,17 @@ like a preprocessor or marker.</p>
 <li><a class="reference internal" href="#junifer.pipeline.MarkerCollection.validate"><code class="docutils literal notranslate"><span class="pre">MarkerCollection.validate()</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#junifer.pipeline.PipelineComponentModel"><code class="docutils literal notranslate"><span class="pre">PipelineComponentModel</span></code></a><ul>
+<li><a class="reference internal" href="#junifer.pipeline.PipelineComponentModel.model_post_init"><code class="docutils literal notranslate"><span class="pre">PipelineComponentModel.model_post_init()</span></code></a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry"><code class="docutils literal notranslate"><span class="pre">PipelineComponentRegistry</span></code></a><ul>
 <li><a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry.build_component_instance"><code class="docutils literal notranslate"><span class="pre">PipelineComponentRegistry.build_component_instance()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry.components"><code class="docutils literal notranslate"><span class="pre">PipelineComponentRegistry.components</span></code></a></li>
 <li><a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry.deregister"><code class="docutils literal notranslate"><span class="pre">PipelineComponentRegistry.deregister()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry.get_class"><code class="docutils literal notranslate"><span class="pre">PipelineComponentRegistry.get_class()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry.get_registering_module"><code class="docutils literal notranslate"><span class="pre">PipelineComponentRegistry.get_registering_module()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry.is_builtin"><code class="docutils literal notranslate"><span class="pre">PipelineComponentRegistry.is_builtin()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry.register"><code class="docutils literal notranslate"><span class="pre">PipelineComponentRegistry.register()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry.step_components"><code class="docutils literal notranslate"><span class="pre">PipelineComponentRegistry.step_components()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.pipeline.PipelineComponentRegistry.steps"><code class="docutils literal notranslate"><span class="pre">PipelineComponentRegistry.steps</span></code></a></li>
@@ -1122,7 +1241,7 @@ like a preprocessor or marker.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=d3089465"></script>
+</div><script src="../_static/documentation_options.js?v=e151d1d6"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
