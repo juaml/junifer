@@ -10,6 +10,66 @@ What's new
 
 .. towncrier release notes start
 
+junifer 0.0.9 (2026-12-03)
+--------------------------
+
+Bugfixes
+^^^^^^^^
+
+- Fix :class:`.DMCC13Benchmark` adding ``Warp`` to the data types when it is
+  already one of them with ``native_t1w=True`` by `Fede Raimondo`_ (:gh:`535`)
+
+
+API Changes
+^^^^^^^^^^^
+
+- Store in the metadata of the pipeline components the names of the parameters
+  given when creating them (``_fields_set``) and, for the components that are
+  not built-in, the module that registered them (``_with``) and, for the
+  markers, their name without the name of the feature (``_name``), which are
+  not part of the MD5 of the features, and add
+  :class:`.PipelineComponentModel`, the base model of the DataGrabbers,
+  DataReaders, preprocessors and markers capturing them by `Fede Raimondo`_
+  (:gh:`535`)
+- Require Python 3.11.5 or later, needed by the releases of ``soupsieve``
+  fixing its security alerts by `Fede Raimondo`_ (:gh:`541`)
+
+
+Enhancements
+^^^^^^^^^^^^
+
+- Use the ``datareader`` section of the YAML configuration in ``junifer run``,
+  passing it to :func:`.run` as the new ``datareader`` parameter, so a
+  registered DataReader can be used instead of :class:`.DefaultDataReader` by
+  `Fede Raimondo`_ (:gh:`538`)
+- Add the ``companions`` parameter to :func:`.register_data_type`, a function
+  giving the other files needed to read the files of a data type (e.g., the
+  data file named in a header file), which the DataLad DataGrabbers get after
+  the files, once their sub-datasets are installed, by `Fede Raimondo`_
+  (:gh:`539`)
+
+
+Features
+^^^^^^^^
+
+- Add :func:`.generate_yaml` to generate the YAML that computes a feature again
+  (with the same MD5) from its metadata, e.g., from the storage, with the
+  DataGrabber, DataReader, preprocessors and marker that computed it, the
+  parameters given to create them and the modules to load them with ``with``,
+  and comments with the versions of the dependencies, what to set and the
+  issues found by `Fede Raimondo`_ and `Synchon Mandal`_ (:gh:`535`)
+
+
+Miscellaneous
+^^^^^^^^^^^^^
+
+- Update ``pillow`` to 13.0.0, ``virtualenv`` to 21.14.13, ``filelock`` to
+  4.2.4, ``setuptools`` to 84.2.1 and ``certifi`` to 2026.10.23 in ``uv.lock``,
+  fixing their security alerts by `Fede Raimondo`_ (:gh:`536`)
+- Update ``soupsieve`` to 4.1.4 in ``uv.lock``, fixing its security alerts by
+  `Fede Raimondo`_ (:gh:`541`)
+
+
 Junifer 0.0.8 (2026-10-19)
 --------------------------
 
