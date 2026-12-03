@@ -197,7 +197,8 @@
 <li class="toctree-l2"><a class="reference internal" href="using/queueing.html">5.5. Queueing Jobs (HPC, HTC)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using/configuring.html">5.6. Configuring Pipeline Behaviour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="using/dumping.html">5.7. Dumping Pipeline Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="using/masks.html">5.8.1. Masks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="using/generate_yaml.html">5.8. Generating the YAML of a feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="using/masks.html">5.9.1. Masks</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="builtin.html">6. Built-in Pipeline Components</a></li>
@@ -780,6 +781,8 @@
 </li>
 <li><a href="api/datagrabbers.html#junifer.datagrabber.DataType.GCOR">GCOR (junifer.datagrabber.DataType attribute)</a>
 </li>
+<li><a href="api/api.html#junifer.api.functions.generate_yaml">generate_yaml() (in module junifer.api.functions)</a>
+</li>
 <li><a href="api/data.html#junifer.data.BasePipelineDataRegistry.get">get() (junifer.data.BasePipelineDataRegistry method)</a>
 <ul>
 <li><a href="api/data.html#junifer.data.CoordinatesRegistry.get">(junifer.data.CoordinatesRegistry method)</a>
@@ -796,6 +799,8 @@
 <li><a href="api/stats.html#junifer.stats.get_aggfunc_by_name">get_aggfunc_by_name() (in module junifer.stats)</a>
 </li>
 <li><a href="api/pipeline.html#junifer.pipeline.PipelineComponentRegistry.get_class">get_class() (junifer.pipeline.PipelineComponentRegistry method)</a>
+</li>
+<li><a href="api/datagrabbers.html#junifer.datagrabber.DataTypeManager.get_companions">get_companions() (junifer.datagrabber.DataTypeManager method)</a>
 </li>
 <li><a href="api/data.html#junifer.data.get_data">get_data() (in module junifer.data)</a>
 </li>
@@ -864,6 +869,8 @@
 </ul></li>
 <li><a href="api/testing.html#junifer.testing.datagrabbers.UCLACNPVBMTestingDataGrabber.get_participants">get_participants() (junifer.testing.datagrabbers.UCLACNPVBMTestingDataGrabber method)</a>
 </li>
+<li><a href="api/pipeline.html#junifer.pipeline.PipelineComponentRegistry.get_registering_module">get_registering_module() (junifer.pipeline.PipelineComponentRegistry method)</a>
+</li>
 <li><a href="api/datagrabbers.html#junifer.datagrabber.PatternDataGrabber.get_replacement_values">get_replacement_values() (junifer.datagrabber.PatternDataGrabber method)</a>
 </li>
 <li><a href="api/pipeline.html#junifer.pipeline.WorkDirManager.get_tempdir">get_tempdir() (junifer.pipeline.WorkDirManager method)</a>
@@ -925,6 +932,8 @@
 <li><a href="api/nilearn.html#junifer.external.nilearn.JuniferNiftiSpheresMasker.inverse_transform">inverse_transform() (junifer.external.nilearn.JuniferNiftiSpheresMasker method)</a>
 </li>
 <li><a href="api/configs.html#junifer.configs.juseless.datagrabbers.IXISite.IOP">IOP (junifer.configs.juseless.datagrabbers.IXISite attribute)</a>
+</li>
+<li><a href="api/pipeline.html#junifer.pipeline.PipelineComponentRegistry.is_builtin">is_builtin() (junifer.pipeline.PipelineComponentRegistry method)</a>
 </li>
 </ul></td>
 </tr></table>
@@ -1225,6 +1234,8 @@
 </li>
 <li><a href="api/configs.html#junifer.configs.juseless.datagrabbers.JuselessDataladUKBVBM.model_post_init">(junifer.configs.juseless.datagrabbers.JuselessDataladUKBVBM method)</a>
 </li>
+<li><a href="api/configs.html#junifer.configs.juseless.datagrabbers.JuselessUCLA.model_post_init">(junifer.configs.juseless.datagrabbers.JuselessUCLA method)</a>
+</li>
 <li><a href="api/datagrabbers.html#junifer.datagrabber.BaseDataGrabber.model_post_init">(junifer.datagrabber.BaseDataGrabber method)</a>
 </li>
 <li><a href="api/datagrabbers.html#junifer.datagrabber.DataladAOMICID1000.model_post_init">(junifer.datagrabber.DataladAOMICID1000 method)</a>
@@ -1239,17 +1250,99 @@
 </li>
 <li><a href="api/datagrabbers.html#junifer.datagrabber.DMCC13Benchmark.model_post_init">(junifer.datagrabber.DMCC13Benchmark method)</a>
 </li>
+<li><a href="api/datagrabbers.html#junifer.datagrabber.HCP1200.model_post_init">(junifer.datagrabber.HCP1200 method)</a>
+</li>
+<li><a href="api/datagrabbers.html#junifer.datagrabber.MultipleDataGrabber.model_post_init">(junifer.datagrabber.MultipleDataGrabber method)</a>
+</li>
+<li><a href="api/datagrabbers.html#junifer.datagrabber.PatternDataGrabber.model_post_init">(junifer.datagrabber.PatternDataGrabber method)</a>
+</li>
 <li><a href="api/datagrabbers.html#junifer.datagrabber.PatternDataladDataGrabber.model_post_init">(junifer.datagrabber.PatternDataladDataGrabber method)</a>
+</li>
+<li><a href="api/datareaders.html#junifer.datareader.DefaultDataReader.model_post_init">(junifer.datareader.DefaultDataReader method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.ALFFMaps.model_post_init">(junifer.markers.ALFFMaps method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.ALFFParcels.model_post_init">(junifer.markers.ALFFParcels method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.ALFFSpheres.model_post_init">(junifer.markers.ALFFSpheres method)</a>
 </li>
 <li><a href="api/markers.html#junifer.markers.BaseMarker.model_post_init">(junifer.markers.BaseMarker method)</a>
 </li>
 <li><a href="api/markers.html#junifer.markers.BrainPrint.model_post_init">(junifer.markers.BrainPrint method)</a>
 </li>
+<li><a href="api/markers.html#junifer.markers.complexity.HurstExponent.model_post_init">(junifer.markers.complexity.HurstExponent method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.complexity.MultiscaleEntropyAUC.model_post_init">(junifer.markers.complexity.MultiscaleEntropyAUC method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.complexity.PermEntropy.model_post_init">(junifer.markers.complexity.PermEntropy method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.complexity.RangeEntropy.model_post_init">(junifer.markers.complexity.RangeEntropy method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.complexity.RangeEntropyAUC.model_post_init">(junifer.markers.complexity.RangeEntropyAUC method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.complexity.SampleEntropy.model_post_init">(junifer.markers.complexity.SampleEntropy method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.complexity.WeightedPermEntropy.model_post_init">(junifer.markers.complexity.WeightedPermEntropy method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.CrossParcellationFC.model_post_init">(junifer.markers.CrossParcellationFC method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.EdgeCentricFCMaps.model_post_init">(junifer.markers.EdgeCentricFCMaps method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.EdgeCentricFCParcels.model_post_init">(junifer.markers.EdgeCentricFCParcels method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.EdgeCentricFCSpheres.model_post_init">(junifer.markers.EdgeCentricFCSpheres method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.FunctionalConnectivityMaps.model_post_init">(junifer.markers.FunctionalConnectivityMaps method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.FunctionalConnectivityParcels.model_post_init">(junifer.markers.FunctionalConnectivityParcels method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.FunctionalConnectivitySpheres.model_post_init">(junifer.markers.FunctionalConnectivitySpheres method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.MapsAggregation.model_post_init">(junifer.markers.MapsAggregation method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.ParcelAggregation.model_post_init">(junifer.markers.ParcelAggregation method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.ReHoMaps.model_post_init">(junifer.markers.ReHoMaps method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.ReHoParcels.model_post_init">(junifer.markers.ReHoParcels method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.ReHoSpheres.model_post_init">(junifer.markers.ReHoSpheres method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.RSSETSMarker.model_post_init">(junifer.markers.RSSETSMarker method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.SphereAggregation.model_post_init">(junifer.markers.SphereAggregation method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.TemporalSNRMaps.model_post_init">(junifer.markers.TemporalSNRMaps method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.TemporalSNRParcels.model_post_init">(junifer.markers.TemporalSNRParcels method)</a>
+</li>
+<li><a href="api/markers.html#junifer.markers.TemporalSNRSpheres.model_post_init">(junifer.markers.TemporalSNRSpheres method)</a>
+</li>
+<li><a href="api/pipeline.html#junifer.pipeline.PipelineComponentModel.model_post_init">(junifer.pipeline.PipelineComponentModel method)</a>
+</li>
 <li><a href="api/preprocessing.html#junifer.preprocess.BasePreprocessor.model_post_init">(junifer.preprocess.BasePreprocessor method)</a>
+</li>
+<li><a href="api/preprocessing.html#junifer.preprocess.fMRIPrepConfoundRemover.model_post_init">(junifer.preprocess.fMRIPrepConfoundRemover method)</a>
+</li>
+<li><a href="api/preprocessing.html#junifer.preprocess.Smoothing.model_post_init">(junifer.preprocess.Smoothing method)</a>
+</li>
+<li><a href="api/preprocessing.html#junifer.preprocess.SpaceWarper.model_post_init">(junifer.preprocess.SpaceWarper method)</a>
+</li>
+<li><a href="api/preprocessing.html#junifer.preprocess.TemporalFilter.model_post_init">(junifer.preprocess.TemporalFilter method)</a>
+</li>
+<li><a href="api/preprocessing.html#junifer.preprocess.TemporalSlicer.model_post_init">(junifer.preprocess.TemporalSlicer method)</a>
 </li>
 <li><a href="api/storage.html#junifer.storage.BaseFeatureStorage.model_post_init">(junifer.storage.BaseFeatureStorage method)</a>
 </li>
+<li><a href="api/testing.html#junifer.testing.datagrabbers.ADHDTestingDataGrabber.model_post_init">(junifer.testing.datagrabbers.ADHDTestingDataGrabber method)</a>
+</li>
 <li><a href="api/testing.html#junifer.testing.datagrabbers.OasisVBMTestingDataGrabber.model_post_init">(junifer.testing.datagrabbers.OasisVBMTestingDataGrabber method)</a>
+</li>
+<li><a href="api/testing.html#junifer.testing.datagrabbers.PartlyCloudyTestingDataGrabber.model_post_init">(junifer.testing.datagrabbers.PartlyCloudyTestingDataGrabber method)</a>
+</li>
+<li><a href="api/testing.html#junifer.testing.datagrabbers.SPMAuditoryTestingDataGrabber.model_post_init">(junifer.testing.datagrabbers.SPMAuditoryTestingDataGrabber method)</a>
+</li>
+<li><a href="api/testing.html#junifer.testing.datagrabbers.UCLACNPVBMTestingDataGrabber.model_post_init">(junifer.testing.datagrabbers.UCLACNPVBMTestingDataGrabber method)</a>
 </li>
 </ul></li>
 </ul></td>
@@ -1697,6 +1790,8 @@
 <li><a href="api/datagrabbers.html#junifer.datagrabber.DMCC13Benchmark.sessions">sessions (junifer.datagrabber.DMCC13Benchmark attribute)</a>
 </li>
 <li><a href="api/utils.html#junifer.utils.ConfigManager.set">set() (junifer.utils.ConfigManager method)</a>
+</li>
+<li><a href="api/datagrabbers.html#junifer.datagrabber.DataTypeManager.set_companions">set_companions() (junifer.datagrabber.DataTypeManager method)</a>
 </li>
 <li><a href="api/nilearn.html#junifer.external.nilearn.JuniferNiftiSpheresMasker.set_fit_request">set_fit_request() (junifer.external.nilearn.JuniferNiftiSpheresMasker method)</a>
 </li>
@@ -2171,7 +2266,7 @@
 </div>
 </aside>
 </div>
-</div><script src="_static/documentation_options.js?v=3b1237a7"></script>
+</div><script src="_static/documentation_options.js?v=b9584f68"></script>
 <script src="_static/doctools.js?v=9bcbadda"></script>
 <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
 <script src="_static/scripts/furo.js?v=46bd48cc"></script>

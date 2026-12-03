@@ -199,7 +199,8 @@
 <li class="toctree-l2"><a class="reference internal" href="../using/queueing.html">5.5. Queueing Jobs (HPC, HTC)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../using/configuring.html">5.6. Configuring Pipeline Behaviour</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../using/dumping.html">5.7. Dumping Pipeline Data</a></li>
-<li class="toctree-l2"><a class="reference internal" href="../using/masks.html">5.8.1. Masks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using/generate_yaml.html">5.8. Generating the YAML of a feature</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../using/masks.html">5.9.1. Masks</a></li>
 </ul>
 </li>
 <li class="toctree-l1"><a class="reference internal" href="../builtin.html">6. Built-in Pipeline Components</a></li>
@@ -359,11 +360,35 @@ validated to form a valid model.</p>
 <span class="w">   </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DefaultDataReader"</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Concrete implementation for common data reading."</span><span class="p">,</span>
 <span class="w">   </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"object"</span><span class="p">,</span>
-<span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">   </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{},</span>
+<span class="w">   </span><span class="nt">"additionalProperties"</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span>
 <span class="p">}</span>
 </pre></div>
 </div>
-</details></p><dl class="py method">
+</details></p><dl class="field-list simple">
+<dt class="field-odd">Config<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>extra</strong>: <em>str = forbid</em></p></li>
+<li><p><strong>use_enum_values</strong>: <em>bool = True</em></p></li>
+</ul>
+</dd>
+<dt class="field-even">Validators<span class="colon">:</span></dt>
+<dd class="field-even"><p></p></dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="junifer.datareader.DefaultDataReader.model_post_init">
+<span class="sig-name descname"><span class="pre">model_post_init</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">context</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datareader.DefaultDataReader.model_post_init" title="Link to this definition">¶</a></dt>
+<dd><p>This function is meant to behave like a BaseModel method to initialize private attributes.</p>
+<p>It takes context as an argument since that’s what pydantic-core passes when calling it.</p>
+<dl class="simple">
+<dt>Args:</dt><dd><p>self: The BaseModel instance.
+context: The context.</p>
+</dd>
+</dl>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+<dl class="py method">
 <dt class="sig sig-object py" id="junifer.datareader.DefaultDataReader.validate_input">
 <span class="sig-name descname"><span class="pre">validate_input</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">input</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.datareader.DefaultDataReader.validate_input" title="Link to this definition">¶</a></dt>
 <dd><p>Validate input.</p>
@@ -441,6 +466,7 @@ pipeline step.</p>
 <ul>
 <li><a class="reference internal" href="#">9.1.2. DataReaders</a><ul>
 <li><a class="reference internal" href="#junifer.datareader.DefaultDataReader"><code class="docutils literal notranslate"><span class="pre">DefaultDataReader</span></code></a><ul>
+<li><a class="reference internal" href="#junifer.datareader.DefaultDataReader.model_post_init"><code class="docutils literal notranslate"><span class="pre">DefaultDataReader.model_post_init()</span></code></a></li>
 <li><a class="reference internal" href="#junifer.datareader.DefaultDataReader.validate_input"><code class="docutils literal notranslate"><span class="pre">DefaultDataReader.validate_input()</span></code></a></li>
 </ul>
 </li>
@@ -452,7 +478,7 @@ pipeline step.</p>
 </div>
 </aside>
 </div>
-</div><script src="../_static/documentation_options.js?v=3b1237a7"></script>
+</div><script src="../_static/documentation_options.js?v=b9584f68"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
 <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
