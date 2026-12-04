@@ -6,6 +6,7 @@
 
 from copy import deepcopy
 from pathlib import Path
+from typing import Any
 
 import h5py
 import numpy as np
@@ -15,6 +16,7 @@ from numpy.testing import assert_array_equal
 from pandas.testing import assert_frame_equal
 
 from junifer.storage import HDF5FeatureStorage
+from junifer.storage.hdf5 import _read_hdf5
 from junifer.storage.utils import (
     element_to_prefix,
     matrix_to_vector,
@@ -1313,3 +1315,56 @@ def test_collect_h5io_types(tmp_path: Path) -> None:
                 assert_array_equal(new, old)
         else:
             assert_array_equal(recollected["data"], feature["data"])
+
+
+def _assert_data_equal(new: Any, old: Any) -> None:
+    """Assert the data of two features (arrays or lists of arrays) is equal.
+
+    Parameters
+    ----------
+    new : numpy.ndarray or list of numpy.ndarray
+        The data.
+    old : numpy.ndarray or list of numpy.ndarray
+        The expected data.
+
+    """
+    if isinstance(old, list):
+        for new_item, old_item in zip(new, old, strict=True):
+            assert_array_equal(new_item, old_item)
+    else:
+        assert_array_equal(new, old)
+
+
+@pytest.mark.parametrize("file_kind", ["element", "collected", "h5io_fork"])
+def test_read_hdf5_keys(tmp_path: Path, file_kind: str) -> None:
+    """Test reading only some keys of the features.
+
+    Parameters
+    ----------
+    tmp_path : pathlib.Path
+        The path to the test directory.
+    file_kind : str
+        The kind of file to read: the file of an element, a collected file or
+        a file collected with junifer's fork of h5io.
+
+    """
+    if file_kind == "h5io_fork":
+        uri = Path(__file__).parent / "data" / "collected_h5io_fork.hdf5"
+    else:
+        collected = tmp_path / "out.hdf5"
+        _store_and_collect(collected, force_float32=False)
+        uri = (
+            collected
+            if file_kind == "collected"
+            else next(tmp_path.glob("element_*_out.hdf5"))
+        )
+    md5s = list(_read_hdf5(fname=str(uri), title="meta"))
+    assert md5s
+    for md5 in md5s:
+        full = _read_hdf5(fname=str(uri), title=md5)
+        partial = _read_hdf5(
+            fname=str(uri), title=md5, keys=("data", "element")
+        )
+        assert set(partial) == {"data", "element"}
+        assert partial["element"] == full["element"]
+        _assert_data_equal(partial["data"], full["data"])
