@@ -9,8 +9,7 @@ from typing import TYPE_CHECKING, Any
 import nibabel as nib
 import numpy as np
 
-from ...pipeline import WorkDirManager
-from ...pipeline.utils import ExtDep, record_ext_dependency
+from ...pipeline import ExtDep, WorkDirManager
 from ...utils import run_ext_cmd
 
 
@@ -75,7 +74,6 @@ class FSLMaskWarper:
             The transformed mask image.
 
         """
-        record_ext_dependency(ExtDep.FSL)
         # Imported here to avoid circular import
         from ._masks import logger
 
@@ -106,7 +104,7 @@ class FSLMaskWarper:
             f"-o {warped_mask_path.resolve()}",
         ]
         # Call applywarp
-        run_ext_cmd(name="applywarp", cmd=applywarp_cmd)
+        run_ext_cmd(name="applywarp", cmd=applywarp_cmd, dependency=ExtDep.FSL)
 
         # Load nifti
         return nib.load(warped_mask_path)

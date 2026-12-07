@@ -9,16 +9,15 @@ from pathlib import Path
 from typing import Any, ClassVar
 
 import pytest
-from pydantic import BaseModel
 
 from junifer.datagrabber import DataType
 from junifer.markers import BaseMarker
-from junifer.pipeline import ExtDep, UpdateMetaMixin
+from junifer.pipeline import ExtDep
 from junifer.pipeline import utils as pipeline_utils
 from junifer.pipeline.utils import (
     _EXT_DEPENDENCY_REGISTRY,
+    cache_with_ext_dependencies,
     check_ext_dependencies,
-    get_ext_dependencies,
     get_ext_dependency_version,
     record_ext_dependency,
     recording_ext_dependencies,
@@ -27,6 +26,7 @@ from junifer.pipeline.utils import (
 from junifer.preprocess import BasePreprocessor
 from junifer.storage import StorageType
 from junifer.storage.utils import get_dependency_version
+from junifer.utils import run_ext_cmd
 
 
 @pytest.fixture(autouse=True)
@@ -160,71 +160,6 @@ def test_get_ext_dependency_version_unknown(
     _mock_output(monkeypatch, {"afni -ver": "afni: command not found"})
     with pytest.warns(RuntimeWarning, match="version of afni"):
         assert get_ext_dependency_version("afni") == "unknown"
-
-
-class _AFNITool:
-    """A class using AFNI."""
-
-    _EXT_DEPENDENCIES: ClassVar = [
-        {"name": ExtDep.AFNI, "commands": ["3dReHo"]},
-    ]
-
-
-class _FSLTool:
-    """A class using FSL."""
-
-    _EXT_DEPENDENCIES: ClassVar = [
-        {"name": ExtDep.FSL, "commands": ["flirt"]},
-    ]
-
-
-class _Step(BaseModel, UpdateMetaMixin):
-    """A pipeline step with external dependencies."""
-
-    _EXT_DEPENDENCIES: ClassVar = [
-        {"name": ExtDep.ANTs, "commands": ["antsApplyTransforms"]},
-        {
-            "name": ExtDep.FreeSurfer,
-            "commands": ["mri_binarize"],
-            "optional": True,
-        },
-    ]
-    _CONDITIONAL_DEPENDENCIES: ClassVar = [
-        {"using": "afni", "depends_on": _AFNITool},
-        {"using": "fsl", "depends_on": [_FSLTool]},
-        {"using": "auto", "depends_on": [_AFNITool, _FSLTool]},
-        {"using": "junifer", "depends_on": []},
-    ]
-
-    using: str
-
-
-@pytest.mark.parametrize(
-    "using, expected",
-    [
-        ("afni", {"ants", "afni"}),
-        ("fsl", {"ants", "fsl"}),
-        ("auto", {"ants", "afni", "fsl"}),
-        ("junifer", {"ants"}),
-    ],
-)
-def test_get_ext_dependencies(using: str, expected: set[str]) -> None:
-    """Test the external dependencies that a pipeline step always uses.
-
-    Parameters
-    ----------
-    using : str
-        The implementation used by the step.
-    expected : set of str
-        The expected dependencies (not the optional ones).
-
-    """
-    step = _Step(using=using)
-    assert get_ext_dependencies(step) == expected
-    # They are in the metadata of the step
-    input_ = {"meta": {"dependencies": {"numpy"}}}
-    step.update_meta(input_, "preprocess")
-    assert input_["meta"]["dependencies"] == {"numpy", *expected}
 
 
 def test_recording_ext_dependencies() -> None:
@@ -365,14 +300,9 @@ def test_register_ext_dependency_functions(mytool: str) -> None:
     assert check_ext_dependencies(mytool, commands=["a"])
     assert checked == [["a"]]
     assert get_ext_dependency_version(mytool) == "4.5"
-    # It can be used by the pipeline steps
-
-    class _MyStep(BaseModel, UpdateMetaMixin):
-        _EXT_DEPENDENCIES: ClassVar = [{"name": mytool, "commands": ["a"]}]
-
-    assert get_ext_dependencies(_MyStep()) == {mytool}
+    # Its commands record it
     with recording_ext_dependencies() as recorded:
-        record_ext_dependency(mytool)
+        run_ext_cmd(name="true", cmd=["true"], dependency=mytool)
     assert recorded == {mytool}
     # Only once
     with pytest.raises(ValueError, match="already registered"):
@@ -388,9 +318,42 @@ def test_unknown_ext_dependency() -> None:
     with recording_ext_dependencies():
         with pytest.raises(ValueError, match="Unknown external dependency"):
             record_ext_dependency("unknowntool")
+    with recording_ext_dependencies():
+        with pytest.raises(ValueError, match="Unknown external dependency"):
+            run_ext_cmd(name="true", cmd=["true"], dependency="unknowntool")
 
-    class _MyStep(BaseModel, UpdateMetaMixin):
-        _EXT_DEPENDENCIES: ClassVar = [{"name": "unknowntool"}]
 
-    with pytest.raises(ValueError, match="Unknown external dependency"):
-        get_ext_dependencies(_MyStep())
+def test_run_ext_cmd_records() -> None:
+    """Test running an external command records its dependency."""
+    with recording_ext_dependencies() as recorded:
+        run_ext_cmd(name="true", cmd=["true"], dependency=ExtDep.AFNI)
+        # Commands of no external dependency (e.g., to submit jobs)
+        run_ext_cmd(name="true", cmd=["true"])
+    assert recorded == {"afni"}
+
+
+def test_cache_with_ext_dependencies() -> None:
+    """Test the dependencies of cached results are recorded again."""
+    computed = []
+
+    @cache_with_ext_dependencies
+    def _compute(value: int) -> int:
+        computed.append(value)
+        record_ext_dependency(ExtDep.AFNI)
+        if value > 1:
+            record_ext_dependency(ExtDep.FSL)
+        return value * 2
+
+    with recording_ext_dependencies() as first:
+        assert _compute(1) == 2
+    # From the cache, recording AFNI again
+    with recording_ext_dependencies() as second:
+        assert _compute(1) == 2
+    with recording_ext_dependencies() as third:
+        assert _compute(2) == 4
+    assert computed == [1, 2]
+    assert first == second == {"afni"}
+    assert third == {"afni", "fsl"}
+    _compute.cache_clear()
+    assert _compute(1) == 2
+    assert computed == [1, 2, 1]

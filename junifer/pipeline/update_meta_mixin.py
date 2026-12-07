@@ -5,7 +5,6 @@
 # License: AGPL
 
 from .pipeline_component_registry import PipelineComponentRegistry
-from .utils import get_ext_dependencies
 
 
 __all__ = ["UpdateMetaMixin"]
@@ -73,6 +72,3 @@ class UpdateMetaMixin:
                 if not isinstance(dependencies, set | list):
                     dependencies = {dependencies}
                 entry["meta"]["dependencies"].update(dependencies)
-            # Add the external dependencies that the step always uses, to
-            # store their versions
-            entry["meta"]["dependencies"].update(get_ext_dependencies(self))

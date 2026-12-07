@@ -93,7 +93,7 @@ class FSLSmoothing:
             f"{susan_out_path.resolve()}",
         ]
         # Call susan
-        run_ext_cmd(name="susan", cmd=susan_cmd)
+        run_ext_cmd(name="susan", cmd=susan_cmd, dependency=ExtDep.FSL)
 
         logger.debug("Updating smoothed data")
         input.update(

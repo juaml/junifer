@@ -106,12 +106,13 @@ class FSLWarper:
                 f"-out {flirt_out_path.resolve()}",
             ]
             # Call flirt
-            run_ext_cmd(name="flirt", cmd=flirt_cmd)
+            run_ext_cmd(name="flirt", cmd=flirt_cmd, dependency=ExtDep.FSL)
 
             # Create a tempfile for warped output
             applywarp_out_path = element_tempdir / "warped_data.nii"
             # Call applywarp in chunks of volumes
             warp_in_chunks(
+                dependency=ExtDep.FSL,
                 name="applywarp",
                 input_path=input["path"].resolve(),
                 output_path=applywarp_out_path.resolve(),
@@ -160,7 +161,11 @@ class FSLWarper:
                     f"-o {applywarp_mask_out_path.resolve()}",
                 ]
                 # Call applywarp
-                run_ext_cmd(name="applywarp", cmd=applywarp_mask_cmd)
+                run_ext_cmd(
+                    name="applywarp",
+                    cmd=applywarp_mask_cmd,
+                    dependency=ExtDep.FSL,
+                )
 
                 logger.debug("Updating warped mask data")
                 input.update(
@@ -220,7 +225,7 @@ class FSLWarper:
                     f"-out {ref_path.resolve()}",
                 ]
                 # Call flirt
-                run_ext_cmd(name="flirt", cmd=flirt_cmd)
+                run_ext_cmd(name="flirt", cmd=flirt_cmd, dependency=ExtDep.FSL)
             else:
                 logger.debug("Reference resolution matches input resolution")
                 ref_path = input["reference"]["path"]
@@ -231,6 +236,7 @@ class FSLWarper:
             )
             # Call applywarp in chunks of volumes
             warp_in_chunks(
+                dependency=ExtDep.FSL,
                 name="applywarp",
                 input_path=input["path"].resolve(),
                 output_path=applywarp_out_path.resolve(),
@@ -283,7 +289,11 @@ class FSLWarper:
                     f"-o {applywarp_mask_out_path.resolve()}",
                 ]
                 # Call applywarp
-                run_ext_cmd(name="applywarp", cmd=applywarp_mask_cmd)
+                run_ext_cmd(
+                    name="applywarp",
+                    cmd=applywarp_mask_cmd,
+                    dependency=ExtDep.FSL,
+                )
 
                 logger.debug("Updating warped mask data")
                 input.update(

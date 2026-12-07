@@ -21,7 +21,12 @@ __all__ = [
 ]
 
 
-def run_ext_cmd(name: str, cmd: list[str], cwd: Path | None = None) -> None:
+def run_ext_cmd(
+    name: str,
+    cmd: list[str],
+    cwd: Path | None = None,
+    dependency: str | None = None,
+) -> None:
     """Run external command via subprocess.
 
     Parameters
@@ -34,6 +39,13 @@ def run_ext_cmd(name: str, cmd: list[str], cwd: Path | None = None) -> None:
         The directory to run the command in, e.g., for commands that write
         extra files in the current directory. If None, the current directory
         is used (default None).
+    dependency : str or None, optional
+        The external dependency the command is from (one of
+        :enum:`.ExtDep` or registered with
+        :func:`.register_ext_dependency`), recorded as used to store its
+        version in the metadata of the features computed with it (see
+        :func:`.recording_ext_dependencies`). If None, nothing is recorded
+        (default None).
 
     Raises
     ------
@@ -41,6 +53,11 @@ def run_ext_cmd(name: str, cmd: list[str], cwd: Path | None = None) -> None:
         If command fails.
 
     """
+    if dependency is not None:
+        # Imported here to avoid circular import
+        from ..pipeline.utils import record_ext_dependency
+
+        record_ext_dependency(dependency)
     # Convert list to str
     cmd_str = " ".join(cmd)
     logger.info(f"{name} command to be executed:\n{cmd_str}")

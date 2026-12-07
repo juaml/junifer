@@ -8,8 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 import nibabel as nib
 
-from ...pipeline import WorkDirManager
-from ...pipeline.utils import ExtDep, record_ext_dependency
+from ...pipeline import ExtDep, WorkDirManager
 from ...utils import run_ext_cmd
 
 
@@ -54,7 +53,6 @@ class FSLParcellationWarper:
             The transformed parcellation image.
 
         """
-        record_ext_dependency(ExtDep.FSL)
         # Imported here to avoid circular import
         from ._parcellations import logger
 
@@ -87,7 +85,7 @@ class FSLParcellationWarper:
             f"-o {warped_parcellation_path.resolve()}",
         ]
         # Call applywarp
-        run_ext_cmd(name="applywarp", cmd=applywarp_cmd)
+        run_ext_cmd(name="applywarp", cmd=applywarp_cmd, dependency=ExtDep.FSL)
 
         # Load nifti
         return nib.load(warped_parcellation_path)

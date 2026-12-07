@@ -12,7 +12,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from dataclasses import dataclass
 from enum import StrEnum
-from functools import cache
+from functools import cache, lru_cache, wraps
 from pathlib import Path
 from typing import Any
 
@@ -21,8 +21,8 @@ from ..utils import raise_error, warn_with_log
 
 __all__ = [
     "ExtDep",
+    "cache_with_ext_dependencies",
     "check_ext_dependencies",
-    "get_ext_dependencies",
     "get_ext_dependency_version",
     "record_ext_dependency",
     "recording_ext_dependencies",
@@ -560,11 +560,10 @@ def record_ext_dependency(name: str) -> None:
     """Record that an external dependency is used.
 
     The dependency is recorded for the pipeline step being run, to store its
-    version in the metadata of the features (see
-    :func:`.recording_ext_dependencies`). It is for the external dependencies
-    used depending on the data (e.g., to warp a parcellation to the space of
-    the data); the ones that a pipeline step always uses are in its
-    ``_EXT_DEPENDENCIES`` or ``_CONDITIONAL_DEPENDENCIES``.
+    version in the metadata of the features computed with it (see
+    :func:`.recording_ext_dependencies`). :func:`.run_ext_cmd` records the
+    dependency of the command it runs; call it to record a dependency used
+    in another way.
 
     Parameters
     ----------
@@ -603,42 +602,44 @@ def recording_ext_dependencies() -> Iterator[set[str]]:
             outer.update(recorded)
 
 
-def get_ext_dependencies(obj: Any) -> set[str]:
-    """Get the external dependencies that a pipeline step always uses.
+def cache_with_ext_dependencies(func: Callable) -> Callable:
+    """Cache the results of a function, with the external dependencies used.
 
-    They are the mandatory ones in its ``_EXT_DEPENDENCIES`` and in the ones
-    of the classes its ``_CONDITIONAL_DEPENDENCIES`` select with its
-    ``using``, as checked before running it.
+    As :func:`functools.lru_cache` (with no size limit), but the external
+    dependencies recorded when computing a result are recorded again each
+    time it is returned from the cache, so that they are stored in the
+    metadata of all the features computed with it (e.g., the ALFF and fALFF
+    maps computed once with AFNI for two markers). Use it instead of
+    :func:`functools.lru_cache` for the functions that run external
+    commands.
 
     Parameters
     ----------
-    obj : object
-        The pipeline step.
+    func : callable
+        The function to cache (its arguments must be hashable).
 
     Returns
     -------
-    set of str
-        The names of the external dependencies.
+    callable
+        The cached function, with ``cache_clear()`` to clear its cache.
 
     """
 
-    def _own(cls: Any) -> set[str]:
-        return {
-            _get_name(dependency["name"])
-            for dependency in getattr(cls, "_EXT_DEPENDENCIES", None) or []
-            if not dependency.get("optional", False)
-        }
+    @lru_cache(maxsize=None, typed=True)
+    def _cached(*args: Any, **kwargs: Any) -> tuple[Any, frozenset[str]]:
+        with recording_ext_dependencies() as recorded:
+            result = func(*args, **kwargs)
+        return result, frozenset(recorded)
 
-    names = _own(obj)
-    using = getattr(obj, "using", None)
-    for dependency in getattr(obj, "_CONDITIONAL_DEPENDENCIES", None) or []:
-        if using is not None and dependency["using"] == using:
-            depends_on = dependency["depends_on"]
-            if not isinstance(depends_on, list):
-                depends_on = [depends_on]
-            for entry in depends_on:
-                names |= _own(entry)
-    return names
+    @wraps(func)
+    def wrapper(*args: Any, **kwargs: Any) -> Any:
+        result, recorded = _cached(*args, **kwargs)
+        for name in recorded:
+            record_ext_dependency(name)
+        return result
+
+    wrapper.cache_clear = _cached.cache_clear  # type: ignore[attr-defined]
+    return wrapper
 
 
 def _get_name(name: str) -> str:

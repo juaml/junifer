@@ -10,6 +10,7 @@ __all__ = [
     "PipelineStepMixin",
     "UpdateMetaMixin",
     "WorkDirManager",
+    "cache_with_ext_dependencies",
     "record_ext_dependency",
     "recording_ext_dependencies",
     "register_ext_dependency",
@@ -28,6 +29,7 @@ from .pipeline_step_mixin import PipelineStepMixin
 from .update_meta_mixin import UpdateMetaMixin
 from .utils import (
     ExtDep,
+    cache_with_ext_dependencies,
     record_ext_dependency,
     recording_ext_dependencies,
     register_ext_dependency,

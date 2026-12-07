@@ -9,8 +9,7 @@ from typing import TYPE_CHECKING, Any
 import nibabel as nib
 import numpy as np
 
-from ...pipeline import WorkDirManager
-from ...pipeline.utils import ExtDep, record_ext_dependency
+from ...pipeline import ExtDep, WorkDirManager
 from ...typing import SpaceLike
 from ...utils import raise_error, run_ext_cmd
 from ..template_spaces import get_template, get_xfm
@@ -94,7 +93,6 @@ class ANTsMaskWarper:
             If ``warp_data`` is None when ``dst="T1w"``.
 
         """
-        record_ext_dependency(ExtDep.ANTs)
         # Imported here to avoid circular import
         from ._masks import logger
 
@@ -142,7 +140,11 @@ class ANTsMaskWarper:
                 f"-o {warped_mask_path.resolve()}",
             ]
             # Call antsApplyTransforms
-            run_ext_cmd(name="antsApplyTransforms", cmd=apply_transforms_cmd)
+            run_ext_cmd(
+                name="antsApplyTransforms",
+                cmd=apply_transforms_cmd,
+                dependency=ExtDep.ANTs,
+            )
 
         # Template space warping
         else:
@@ -179,7 +181,11 @@ class ANTsMaskWarper:
                 f"-o {warped_mask_path.resolve()}",
             ]
             # Call antsApplyTransforms
-            run_ext_cmd(name="antsApplyTransforms", cmd=apply_transforms_cmd)
+            run_ext_cmd(
+                name="antsApplyTransforms",
+                cmd=apply_transforms_cmd,
+                dependency=ExtDep.ANTs,
+            )
 
         # Load nifti
         return nib.load(warped_mask_path)
