@@ -144,6 +144,12 @@ def test_get_ext_dependency_version_fsldir(
     run = _mock_output(monkeypatch, {})
     assert get_ext_dependency_version("fsl") == "6.0.4"
     assert run == []
+    # Without the file, from flirt
+    get_ext_dependency_version.cache_clear()
+    (tmp_path / "etc" / "fslversion").unlink()
+    run = _mock_output(monkeypatch, {"flirt -version": "FLIRT version 6.0"})
+    assert get_ext_dependency_version("fsl") == "6.0"
+    assert run == ["flirt -version"]
 
 
 def test_get_ext_dependency_version_unknown(
@@ -266,7 +272,9 @@ def test_register_ext_dependency_commands(
         )
 
     monkeypatch.setattr(pipeline_utils.subprocess, "run", _run)
+    assert check_ext_dependencies(mytool)
     assert check_ext_dependencies(mytool, commands=["mytool_a"])
+    assert check_ext_dependencies(mytool, commands="mytool_a")
     # A missing command gives a warning
     with pytest.warns(RuntimeWarning, match="mytool_b"):
         assert check_ext_dependencies(
