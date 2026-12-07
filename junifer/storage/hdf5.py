@@ -75,7 +75,9 @@ def _has_hdf5(fname: str, title: str) -> bool:
         return title in fid
 
 
-def _read_hdf5(fname: str, title: str) -> Any:
+def _read_hdf5(
+    fname: str, title: str, keys: Sequence[str] | None = None
+) -> Any:
     """Read a title of an HDF5 file.
 
     Features collected with junifer's fork of h5io have their data stored with
@@ -88,6 +90,10 @@ def _read_hdf5(fname: str, title: str) -> Any:
         The HDF5 file.
     title : str
         The title.
+    keys : sequence of str or None, optional
+        The keys of the dictionary stored in the title to read, to read only
+        part of it (e.g., ``("data", "element")`` of a feature, without its
+        row and column headers). If None, all of it is read (default None).
 
     Returns
     -------
@@ -98,11 +104,21 @@ def _read_hdf5(fname: str, title: str) -> Any:
     with h5py.File(fname, mode="r") as fid:
         node = fid.get(title)
         data = node.get("key_data") if isinstance(node, h5py.Group) else None
-        if data is not None and _node_type(data) in _LEGACY_TYPES:
+        legacy = data is not None and _node_type(data) in _LEGACY_TYPES
+        if keys is not None or legacy:
             with h5py.File(io.BytesIO(), mode="w") as copy:
-                fid.copy(node, copy, name=title)
-                copy_data = copy[title]["key_data"]
-                copy_data.attrs["TITLE"] = _LEGACY_TYPES[_node_type(data)]
+                if keys is None:
+                    fid.copy(node, copy, name=title)
+                else:
+                    # h5io stores each item of a list (e.g., each header) as
+                    # a dataset, which is slow to read: copy only the keys
+                    copy_node = copy.create_group(title)
+                    copy_node.attrs.update(node.attrs)
+                    for key in keys:
+                        fid.copy(node[f"key_{key}"], copy_node)
+                if legacy:
+                    copy_data = copy[title]["key_data"]
+                    copy_data.attrs["TITLE"] = _LEGACY_TYPES[_node_type(data)]
                 return read_hdf5(copy, title=title, slash="ignore")
     return read_hdf5(fname, title=title, slash="ignore")
 
@@ -1240,8 +1256,14 @@ class HDF5FeatureStorage(BaseFeatureStorage):
                     f"from HDF5 file: {file_} ..."
                 )
 
-                # Read the data
-                t_data = _read_hdf5(fname=str(file_), title=feature_md5)
+                # Read the data; the "static" data is the same in all the
+                # files, so it is read only from the first one (reading the
+                # headers of large features takes most of the time)
+                t_data = _read_hdf5(
+                    fname=str(file_),
+                    title=feature_md5,
+                    keys=None if i_file == 0 else ("data", "element"),
+                )
                 if i_file == 0:
                     # Store the "static" data
                     static_data = {
