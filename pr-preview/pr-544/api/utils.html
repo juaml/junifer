@@ -519,7 +519,7 @@ interpreted as elements of logging. If None, it will be set as the
 
 <dl class="py function">
 <dt class="sig sig-object py" id="junifer.utils.run_ext_cmd">
-<span class="sig-prename descclassname"><span class="pre">junifer.utils.</span></span><span class="sig-name descname"><span class="pre">run_ext_cmd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.utils.run_ext_cmd" title="Link to this definition">¶</a></dt>
+<span class="sig-prename descclassname"><span class="pre">junifer.utils.</span></span><span class="sig-name descname"><span class="pre">run_ext_cmd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dependency</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.utils.run_ext_cmd" title="Link to this definition">¶</a></dt>
 <dd><p>Run external command via subprocess.</p>
 <dl class="field-list">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
@@ -531,6 +531,13 @@ interpreted as elements of logging. If None, it will be set as the
 <dt><strong>cwd</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">pathlib.Path</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, optional</span></dt><dd><p>The directory to run the command in, e.g., for commands that write
 extra files in the current directory. If None, the current directory
 is used (default None).</p>
+</dd>
+<dt><strong>dependency</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">None</span></code></a>, optional</span></dt><dd><p>The external dependency the command is from (one of
+<a class="reference internal" href="pipeline.html#junifer.pipeline.ExtDep" title="junifer.pipeline.ExtDep"><code class="xref py py-enum docutils literal notranslate"><span class="pre">ExtDep</span></code></a> or registered with
+<a class="reference internal" href="pipeline.html#junifer.pipeline.register_ext_dependency" title="junifer.pipeline.register_ext_dependency"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_ext_dependency()</span></code></a>), recorded as used to store its
+version in the metadata of the features computed with it (see
+<a class="reference internal" href="pipeline.html#junifer.pipeline.recording_ext_dependencies" title="junifer.pipeline.recording_ext_dependencies"><code class="xref py py-func docutils literal notranslate"><span class="pre">recording_ext_dependencies()</span></code></a>). If None, nothing is recorded
+(default None).</p>
 </dd>
 </dl>
 </dd>
@@ -643,7 +650,7 @@ is used (default None).</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=0d1b3794"></script>
+</div><script src="../_static/documentation_options.js?v=e5019456"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

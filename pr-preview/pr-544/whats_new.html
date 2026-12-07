@@ -330,7 +330,7 @@
           <section id="what-s-new">
 <span id="whats-new"></span><h1><span class="section-number">15. </span>What’s new<a class="headerlink" href="#what-s-new" title="Link to this heading">¶</a></h1>
 <section id="junifer-release-2026-12-07">
-<h2><span class="section-number">15.1. </span>junifer 0.0.10.dev7 (2026-12-07)<a class="headerlink" href="#junifer-release-2026-12-07" title="Link to this heading">¶</a></h2>
+<h2><span class="section-number">15.1. </span>junifer 0.0.10.dev8 (2026-12-07)<a class="headerlink" href="#junifer-release-2026-12-07" title="Link to this heading">¶</a></h2>
 <section id="api-changes">
 <h3><span class="section-number">15.1.1. </span>API Changes<a class="headerlink" href="#api-changes" title="Link to this heading">¶</a></h3>
 <ul class="simple">
@@ -345,9 +345,10 @@ their versions are part of the metadata, by <a class="reference external" href="
 headers of each feature only from the first element file, by <a class="reference external" href="https://fraimondo.github.io">Fede Raimondo</a>
 (<a class="extlink-gh reference external" href="https://github.com/juaml/junifer/issues/543">#543</a>)</p></li>
 <li><p>Store the versions of the external dependencies (AFNI, ANTs, FSL and
-FreeSurfer) in the dependencies of the metadata of the features, with
-<a class="reference internal" href="api/pipeline.html#junifer.pipeline.record_ext_dependency" title="junifer.pipeline.record_ext_dependency"><code class="xref py py-func docutils literal notranslate"><span class="pre">record_ext_dependency()</span></code></a> and <a class="reference internal" href="api/pipeline.html#junifer.pipeline.recording_ext_dependencies" title="junifer.pipeline.recording_ext_dependencies"><code class="xref py py-func docutils literal notranslate"><span class="pre">recording_ext_dependencies()</span></code></a> to
-record the ones used depending on the data, by <a class="reference external" href="https://fraimondo.github.io">Fede Raimondo</a> (<a class="extlink-gh reference external" href="https://github.com/juaml/junifer/issues/544">#544</a>)</p></li>
+FreeSurfer) used to compute the features in the dependencies of their
+metadata: <a class="reference internal" href="api/utils.html#junifer.utils.run_ext_cmd" title="junifer.utils.run_ext_cmd"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_ext_cmd()</span></code></a> records the <code class="docutils literal notranslate"><span class="pre">dependency</span></code> of the commands it
+runs, and <a class="reference internal" href="api/pipeline.html#junifer.pipeline.cache_with_ext_dependencies" title="junifer.pipeline.cache_with_ext_dependencies"><code class="xref py py-func docutils literal notranslate"><span class="pre">cache_with_ext_dependencies()</span></code></a> records them again for cached
+results, by <a class="reference external" href="https://fraimondo.github.io">Fede Raimondo</a> (<a class="extlink-gh reference external" href="https://github.com/juaml/junifer/issues/544">#544</a>)</p></li>
 </ul>
 </section>
 <section id="features">
@@ -1791,7 +1792,7 @@ juseless by <a class="reference external" href="https://github.com/LeSasse">Leon
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">15. What’s new</a><ul>
-<li><a class="reference internal" href="#junifer-release-2026-12-07">15.1. junifer 0.0.10.dev7 (2026-12-07)</a><ul>
+<li><a class="reference internal" href="#junifer-release-2026-12-07">15.1. junifer 0.0.10.dev8 (2026-12-07)</a><ul>
 <li><a class="reference internal" href="#api-changes">15.1.1. API Changes</a></li>
 <li><a class="reference internal" href="#enhancements">15.1.2. Enhancements</a></li>
 <li><a class="reference internal" href="#features">15.1.3. Features</a></li>
@@ -1890,7 +1891,7 @@ juseless by <a class="reference external" href="https://github.com/LeSasse">Leon
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=0d1b3794"></script>
+</div><script src="_static/documentation_options.js?v=e5019456"></script>
     <script src="_static/doctools.js?v=9bcbadda"></script>
     <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
