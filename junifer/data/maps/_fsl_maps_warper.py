@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 import nibabel as nib
 
 from ...pipeline import WorkDirManager
+from ...pipeline.utils import ExtDep, record_ext_dependency
 from ...utils import run_ext_cmd
 
 
@@ -53,6 +54,7 @@ class FSLMapsWarper:
             The transformed maps image.
 
         """
+        record_ext_dependency(ExtDep.FSL)
         # Imported here to avoid circular import
         from ._maps import logger
 

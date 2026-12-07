@@ -9,6 +9,7 @@ import numpy as np
 from numpy.typing import ArrayLike
 
 from ...pipeline import WorkDirManager
+from ...pipeline.utils import ExtDep, record_ext_dependency
 from ...utils import run_ext_cmd
 
 
@@ -46,6 +47,7 @@ class FSLCoordinatesWarper:
             The transformed coordinates.
 
         """
+        record_ext_dependency(ExtDep.FSL)
         # Imported here to avoid circular import
         from ._coordinates import logger
 

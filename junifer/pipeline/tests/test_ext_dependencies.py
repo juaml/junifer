@@ -1,0 +1,293 @@
+"""Provide tests for recording the versions of external dependencies."""
+
+# Authors: Federico Raimondo <f.raimondo@fz-juelich.de>
+# License: AGPL
+
+import subprocess
+from collections.abc import Iterator, Sequence
+from pathlib import Path
+from typing import Any, ClassVar
+
+import pytest
+from pydantic import BaseModel
+
+from junifer.datagrabber import DataType
+from junifer.markers import BaseMarker
+from junifer.pipeline import ExtDep, UpdateMetaMixin
+from junifer.pipeline import utils as pipeline_utils
+from junifer.pipeline.utils import (
+    get_ext_dependencies,
+    get_ext_dependency_version,
+    record_ext_dependency,
+    recording_ext_dependencies,
+)
+from junifer.preprocess import BasePreprocessor
+from junifer.storage import StorageType
+from junifer.storage.utils import get_dependency_version
+
+
+@pytest.fixture(autouse=True)
+def _clear_version_cache() -> Iterator[None]:
+    """Look up the versions again in each test."""
+    get_ext_dependency_version.cache_clear()
+    yield
+    get_ext_dependency_version.cache_clear()
+
+
+def _mock_output(
+    monkeypatch: pytest.MonkeyPatch, outputs: dict[str, str]
+) -> list[str]:
+    """Mock the output of the commands; return the commands run.
+
+    Parameters
+    ----------
+    monkeypatch : pytest.MonkeyPatch
+        The monkeypatch fixture.
+    outputs : dict
+        The output of each command.
+
+    Returns
+    -------
+    list of str
+        The commands run, filled as they are run.
+
+    """
+    run = []
+
+    def _run(command: str, **kwargs: Any) -> subprocess.CompletedProcess:
+        run.append(command)
+        return subprocess.CompletedProcess(
+            command, 0, stdout=outputs.get(command, "").encode()
+        )
+
+    monkeypatch.setattr(pipeline_utils.subprocess, "run", _run)
+    return run
+
+
+@pytest.mark.parametrize(
+    "name, command, output, expected",
+    [
+        (
+            "afni",
+            "afni -ver",
+            "Precompiled binary linux_ubuntu_16_64_glw_local_shared: Aug 25 "
+            "2026 (Version AFNI_26.2.05 'Gordian III')\n",
+            "26.2.05",
+        ),
+        ("fsl", "flirt -version", "FLIRT version 6.0\n", "6.0"),
+        (
+            "ants",
+            "antsRegistration --version",
+            "ANTs Version: 2.5.0.dev1-g592625b\nCompiled: Aug 28 2023\n",
+            "2.5.0.dev1-g592625b",
+        ),
+        (
+            "freesurfer",
+            "mri_binarize --version",
+            "mri_binarize freesurfer 7.4.1\n",
+            "7.4.1",
+        ),
+    ],
+)
+def test_get_ext_dependency_version(
+    monkeypatch: pytest.MonkeyPatch,
+    name: str,
+    command: str,
+    output: str,
+    expected: str,
+) -> None:
+    """Test getting the versions of the external dependencies.
+
+    Parameters
+    ----------
+    monkeypatch : pytest.MonkeyPatch
+        The monkeypatch fixture.
+    name : str
+        The name of the dependency.
+    command : str
+        The command run to get the version.
+    output : str
+        The output of the command.
+    expected : str
+        The expected version.
+
+    """
+    monkeypatch.delenv("FSLDIR", raising=False)
+    run = _mock_output(monkeypatch, {command: output})
+    assert get_ext_dependency_version(name) == expected
+    # The version is looked up once
+    assert get_ext_dependency_version(name) == expected
+    assert run == [command]
+    # As the versions of the Python packages
+    assert get_dependency_version(name) == expected
+
+
+def test_get_ext_dependency_version_fsldir(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """Test getting FSL's version from $FSLDIR.
+
+    Parameters
+    ----------
+    monkeypatch : pytest.MonkeyPatch
+        The monkeypatch fixture.
+    tmp_path : pathlib.Path
+        The path to the test directory.
+
+    """
+    (tmp_path / "etc").mkdir()
+    (tmp_path / "etc" / "fslversion").write_text("6.0.4:ddd0a010\n")
+    monkeypatch.setenv("FSLDIR", str(tmp_path))
+    run = _mock_output(monkeypatch, {})
+    assert get_ext_dependency_version("fsl") == "6.0.4"
+    assert run == []
+
+
+def test_get_ext_dependency_version_unknown(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Test the version of an external dependency that cannot be found.
+
+    Parameters
+    ----------
+    monkeypatch : pytest.MonkeyPatch
+        The monkeypatch fixture.
+
+    """
+    _mock_output(monkeypatch, {"afni -ver": "afni: command not found"})
+    with pytest.warns(RuntimeWarning, match="version of afni"):
+        assert get_ext_dependency_version("afni") == "unknown"
+
+
+class _AFNITool:
+    """A class using AFNI."""
+
+    _EXT_DEPENDENCIES: ClassVar = [
+        {"name": ExtDep.AFNI, "commands": ["3dReHo"]},
+    ]
+
+
+class _FSLTool:
+    """A class using FSL."""
+
+    _EXT_DEPENDENCIES: ClassVar = [
+        {"name": ExtDep.FSL, "commands": ["flirt"]},
+    ]
+
+
+class _Step(BaseModel, UpdateMetaMixin):
+    """A pipeline step with external dependencies."""
+
+    _EXT_DEPENDENCIES: ClassVar = [
+        {"name": ExtDep.ANTs, "commands": ["antsApplyTransforms"]},
+        {
+            "name": ExtDep.FreeSurfer,
+            "commands": ["mri_binarize"],
+            "optional": True,
+        },
+    ]
+    _CONDITIONAL_DEPENDENCIES: ClassVar = [
+        {"using": "afni", "depends_on": _AFNITool},
+        {"using": "fsl", "depends_on": [_FSLTool]},
+        {"using": "auto", "depends_on": [_AFNITool, _FSLTool]},
+        {"using": "junifer", "depends_on": []},
+    ]
+
+    using: str
+
+
+@pytest.mark.parametrize(
+    "using, expected",
+    [
+        ("afni", {"ants", "afni"}),
+        ("fsl", {"ants", "fsl"}),
+        ("auto", {"ants", "afni", "fsl"}),
+        ("junifer", {"ants"}),
+    ],
+)
+def test_get_ext_dependencies(using: str, expected: set[str]) -> None:
+    """Test the external dependencies that a pipeline step always uses.
+
+    Parameters
+    ----------
+    using : str
+        The implementation used by the step.
+    expected : set of str
+        The expected dependencies (not the optional ones).
+
+    """
+    step = _Step(using=using)
+    assert get_ext_dependencies(step) == expected
+    # They are in the metadata of the step
+    input_ = {"meta": {"dependencies": {"numpy"}}}
+    step.update_meta(input_, "preprocess")
+    assert input_["meta"]["dependencies"] == {"numpy", *expected}
+
+
+def test_recording_ext_dependencies() -> None:
+    """Test recording the external dependencies used."""
+    # Not recorded outside of a context
+    record_ext_dependency(ExtDep.AFNI)
+    with recording_ext_dependencies() as outer:
+        record_ext_dependency(ExtDep.ANTs)
+        with recording_ext_dependencies() as inner:
+            record_ext_dependency("fsl")
+        # Also recorded in the outer context
+        assert inner == {"fsl"}
+    assert outer == {"ants", "fsl"}
+    with recording_ext_dependencies() as other:
+        pass
+    assert other == set()
+
+
+def test_marker_ext_dependencies(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Test the external dependencies used by a marker are in its metadata.
+
+    Parameters
+    ----------
+    monkeypatch : pytest.MonkeyPatch
+        The monkeypatch fixture.
+
+    """
+
+    class _Marker(BaseMarker):
+        _MARKER_INOUT_MAPPINGS: ClassVar = {
+            DataType.BOLD: {"feat": StorageType.Vector},
+        }
+
+        def compute(self, input, extra_input):
+            # E.g., warping a parcellation to the space of the data
+            record_ext_dependency(ExtDep.ANTs)
+            return {"feat": {"data": [[1.0]], "col_names": ["a"]}}
+
+    input_ = {
+        "BOLD": {
+            "data": "data",
+            "meta": {"element": {"subject": "sub-01"}},
+        },
+    }
+    output = _Marker(on=["BOLD"]).fit_transform(input=input_)
+    assert output["BOLD"]["feat"]["meta"]["dependencies"] == {"ants"}
+    # The input is not changed
+    assert "dependencies" not in input_["BOLD"]["meta"]
+
+
+def test_preprocessor_ext_dependencies() -> None:
+    """Test the external dependencies used by a preprocessor are recorded."""
+
+    class _Preprocessor(BasePreprocessor):
+        _VALID_DATA_TYPES: ClassVar[Sequence[str]] = ["BOLD"]
+
+        def preprocess(self, input, extra_input=None):
+            # E.g., warping a mask to the space of the data
+            record_ext_dependency(ExtDep.FSL)
+            return input
+
+    input_ = {
+        "BOLD": {
+            "data": "data",
+            "meta": {"element": {"subject": "sub-01"}},
+        },
+    }
+    output = _Preprocessor(on=["BOLD"]).fit_transform(input=input_)
+    assert output["BOLD"]["meta"]["dependencies"] == {"fsl"}

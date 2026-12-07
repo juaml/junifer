@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 import nibabel as nib
 
 from ...pipeline import WorkDirManager
+from ...pipeline.utils import ExtDep, record_ext_dependency
 from ...typing import SpaceLike
 from ...utils import raise_error, run_ext_cmd
 from ..template_spaces import get_template, get_xfm
@@ -72,6 +73,7 @@ class ANTsMapsWarper:
             If ``warp_data`` is None when ``dst="T1w"``.
 
         """
+        record_ext_dependency(ExtDep.ANTs)
         # Imported here to avoid circular import
         from ._maps import logger
 

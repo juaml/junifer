@@ -60,6 +60,24 @@ The above example is taken from the class which computes regional homogeneity
 
 This is simple but powerful as we will see in the following sub-sections.
 
+The versions of the external dependencies are stored in the metadata of the
+features, with the versions of the Python packages, so that the features
+computed with different versions have different MD5 hashes: ``junifer`` gets
+them from the toolboxes (e.g., ``afni -ver``), once per process, and stores
+``"unknown"`` with a warning if it cannot. If your component uses an external
+toolbox only depending on the data (e.g., to warp a parcellation to the space
+of the data), do not list it in ``_EXT_DEPENDENCIES``, but call
+:func:`.record_ext_dependency` when you use it, so that its version is stored
+only for the features computed with it:
+
+.. code-block:: python
+
+    from junifer.pipeline import ExtDep, record_ext_dependency
+
+    record_ext_dependency(ExtDep.ANTs)
+
+The warpers of the parcellations, masks, coordinates and maps already do it.
+
 .. _component_conditional_dependencies:
 
 Handling conditional dependencies
