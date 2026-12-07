@@ -33,7 +33,8 @@ def get_dependency_version(dependency: str) -> str:
     ----------
     dependency : str
          The dependency to fetch version for: a Python package or an external
-         dependency (one of :enum:`.ExtDep`).
+         dependency (one of :enum:`.ExtDep` or registered with
+         :func:`.register_ext_dependency`).
 
     Returns
     -------
@@ -47,9 +48,12 @@ def get_dependency_version(dependency: str) -> str:
 
     """
     # External dependencies (e.g., AFNI) are not Python packages
-    from ..pipeline.utils import ExtDep, get_ext_dependency_version
+    from ..pipeline.utils import (
+        _EXT_DEPENDENCY_REGISTRY,
+        get_ext_dependency_version,
+    )
 
-    if dependency in ExtDep.__members__.values():
+    if dependency in _EXT_DEPENDENCY_REGISTRY:
         return get_ext_dependency_version(dependency)
     dep_version = ""
     try:

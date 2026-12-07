@@ -16,10 +16,13 @@ from junifer.markers import BaseMarker
 from junifer.pipeline import ExtDep, UpdateMetaMixin
 from junifer.pipeline import utils as pipeline_utils
 from junifer.pipeline.utils import (
+    _EXT_DEPENDENCY_REGISTRY,
+    check_ext_dependencies,
     get_ext_dependencies,
     get_ext_dependency_version,
     record_ext_dependency,
     recording_ext_dependencies,
+    register_ext_dependency,
 )
 from junifer.preprocess import BasePreprocessor
 from junifer.storage import StorageType
@@ -291,3 +294,103 @@ def test_preprocessor_ext_dependencies() -> None:
     }
     output = _Preprocessor(on=["BOLD"]).fit_transform(input=input_)
     assert output["BOLD"]["meta"]["dependencies"] == {"fsl"}
+
+
+@pytest.fixture
+def mytool() -> Iterator[str]:
+    """Unregister the external dependency "mytool" after the test."""
+    yield "mytool"
+    _EXT_DEPENDENCY_REGISTRY.pop("mytool", None)
+
+
+def test_register_ext_dependency_commands(
+    monkeypatch: pytest.MonkeyPatch, mytool: str
+) -> None:
+    """Test registering an external dependency checked with commands.
+
+    Parameters
+    ----------
+    monkeypatch : pytest.MonkeyPatch
+        The monkeypatch fixture.
+    mytool : str
+        The name of the dependency.
+
+    """
+    register_ext_dependency(
+        mytool,
+        check="mytool --help",
+        version=("mytool --version", r"mytool v(\S+)"),
+    )
+    found = {"mytool --help", "mytool --version", "mytool_a"}
+
+    def _run(command: str, **kwargs: Any) -> subprocess.CompletedProcess:
+        return subprocess.CompletedProcess(
+            command,
+            0 if command in found else 127,
+            stdout=b"mytool v1.2.3\n" if "stdout" in kwargs else None,
+        )
+
+    monkeypatch.setattr(pipeline_utils.subprocess, "run", _run)
+    assert check_ext_dependencies(mytool, commands=["mytool_a"])
+    # A missing command gives a warning
+    with pytest.warns(RuntimeWarning, match="mytool_b"):
+        assert check_ext_dependencies(
+            mytool, commands=["mytool_a", "mytool_b"]
+        )
+    assert get_ext_dependency_version(mytool) == "1.2.3"
+    assert get_dependency_version(mytool) == "1.2.3"
+    # Not installed
+    found.clear()
+    assert not check_ext_dependencies(mytool, optional=True)
+    with pytest.raises(RuntimeError, match="mytool is not installed"):
+        check_ext_dependencies(mytool)
+
+
+def test_register_ext_dependency_functions(mytool: str) -> None:
+    """Test registering an external dependency with functions.
+
+    Parameters
+    ----------
+    mytool : str
+        The name of the dependency.
+
+    """
+    checked = []
+
+    def _check(commands: list[str] | None = None) -> bool:
+        checked.append(commands)
+        return True
+
+    register_ext_dependency(mytool, check=_check, version=lambda: "4.5")
+    assert check_ext_dependencies(mytool, commands=["a"])
+    assert checked == [["a"]]
+    assert get_ext_dependency_version(mytool) == "4.5"
+    # It can be used by the pipeline steps
+
+    class _MyStep(BaseModel, UpdateMetaMixin):
+        _EXT_DEPENDENCIES: ClassVar = [{"name": mytool, "commands": ["a"]}]
+
+    assert get_ext_dependencies(_MyStep()) == {mytool}
+    with recording_ext_dependencies() as recorded:
+        record_ext_dependency(mytool)
+    assert recorded == {mytool}
+    # Only once
+    with pytest.raises(ValueError, match="already registered"):
+        register_ext_dependency(mytool, check=_check, version=lambda: "4.6")
+
+
+def test_unknown_ext_dependency() -> None:
+    """Test using an external dependency that is not registered."""
+    with pytest.raises(ValueError, match="Unknown external dependency"):
+        check_ext_dependencies("unknowntool")
+    with pytest.raises(ValueError, match="Unknown external dependency"):
+        get_ext_dependency_version("unknowntool")
+    with recording_ext_dependencies():
+        with pytest.raises(ValueError, match="Unknown external dependency"):
+            record_ext_dependency("unknowntool")
+
+    class _MyStep(BaseModel, UpdateMetaMixin):
+        _EXT_DEPENDENCIES: ClassVar = [{"name": "unknowntool"}]
+
+    with pytest.raises(ValueError, match="Unknown external dependency"):
+        get_ext_dependencies(_MyStep())

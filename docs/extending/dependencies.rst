@@ -55,7 +55,8 @@ The above example is taken from the class which computes regional homogeneity
 (ReHo) using AFNI. The general pattern is that you need to have the value of
 ``_EXT_DEPENDENCIES`` as a list of dictionary with two keys:
 
-* ``name`` (:enum:`.ExtDep`) : name of the toolbox
+* ``name`` (:enum:`.ExtDep` or str) : name of the toolbox, one of
+  :enum:`.ExtDep` or registered (see :ref:`registering_external_dependencies`)
 * ``commands`` (list of str) : actual names of the commands you need to use
 
 This is simple but powerful as we will see in the following sub-sections.
@@ -77,6 +78,35 @@ only for the features computed with it:
     record_ext_dependency(ExtDep.ANTs)
 
 The warpers of the parcellations, masks, coordinates and maps already do it.
+
+.. _registering_external_dependencies:
+
+Registering external dependencies
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``junifer`` knows how to check and get the version of AFNI, FSL, ANTs and
+FreeSurfer (:enum:`.ExtDep`). If your components use another toolbox, register
+it with :func:`.register_ext_dependency` in your package, so that it is
+registered when your package is imported (e.g., with ``with`` in the YAML):
+
+.. code-block:: python
+
+    from junifer.pipeline import register_ext_dependency
+
+    register_ext_dependency(
+        "mrtrix",
+        # Found if the command is found
+        check="mrconvert -version",
+        # The command and the regular expression to find the version in its
+        # output
+        version=("mrconvert -version", r"== mrconvert (\S+)"),
+    )
+
+``check`` and ``version`` can also be functions, to check the toolbox and get
+its version in other ways. Your components can then use ``"mrtrix"`` as the
+``name`` in ``_EXT_DEPENDENCIES`` and in :func:`.record_ext_dependency`. The
+name must not be the name of a Python package, as the versions of both are
+stored together in the metadata.
 
 .. _component_conditional_dependencies:
 

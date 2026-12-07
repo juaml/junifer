@@ -7,15 +7,14 @@
 import os
 import re
 import subprocess
-from collections.abc import Iterator
+from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from contextvars import ContextVar
+from dataclasses import dataclass
 from enum import StrEnum
 from functools import cache
 from pathlib import Path
 from typing import Any
-
-from pydantic import validate_call
 
 from ..utils import raise_error, warn_with_log
 
@@ -27,11 +26,17 @@ __all__ = [
     "get_ext_dependency_version",
     "record_ext_dependency",
     "recording_ext_dependencies",
+    "register_ext_dependency",
 ]
 
 
 class ExtDep(StrEnum):
-    """Accepted external dependencies."""
+    """External dependencies registered by junifer.
+
+    Other external dependencies can be registered with
+    :func:`.register_ext_dependency`.
+
+    """
 
     AFNI = "afni"
     FSL = "fsl"
@@ -39,16 +44,193 @@ class ExtDep(StrEnum):
     FreeSurfer = "freesurfer"
 
 
-@validate_call
+@dataclass(frozen=True)
+class _ExtDependency:
+    """How to check an external dependency and get its version."""
+
+    check: Callable[..., bool]
+    version: Callable[[], str]
+
+
+# The registered external dependencies (name -> how to check it and get its
+# version); filled with the ones of junifer at the end of the module
+_EXT_DEPENDENCY_REGISTRY: dict[str, _ExtDependency] = {}
+
+
+def _command_found(command: str) -> bool:
+    """Check whether a command is found (it does not fail as not found).
+
+    Parameters
+    ----------
+    command : str
+        The command to run.
+
+    Returns
+    -------
+    bool
+        Whether the command is found.
+
+    """
+    process = subprocess.run(
+        command,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.STDOUT,
+        shell=True,  # is unsafe but kept for resolution via PATH
+        check=False,
+    )
+    # 127 is the exit status of the shell if the command is not found
+    return process.returncode != 127
+
+
+def _version_from_command(name: str, command: str, pattern: str) -> str:
+    """Get the version of an external dependency from a command's output.
+
+    Parameters
+    ----------
+    name : str
+        The name of the dependency.
+    command : str
+        The command to run.
+    pattern : str
+        The regular expression to find the version in the output of the
+        command (stdout and stderr), with the version as its first group.
+
+    Returns
+    -------
+    str
+        The version, or ``"unknown"`` if it is not in the output.
+
+    """
+    process = subprocess.run(
+        command,
+        stdin=subprocess.DEVNULL,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.STDOUT,
+        shell=True,  # is unsafe but kept for resolution via PATH
+        check=False,
+    )
+    output = process.stdout.decode(errors="replace")
+    match = re.search(pattern, output)
+    if match is None:
+        warn_with_log(
+            f"Could not get the version of {name} from the output of "
+            f"`{command}`, it is recorded as unknown: {output}"
+        )
+        return "unknown"
+    return match.group(1)
+
+
+def register_ext_dependency(
+    name: str,
+    check: str | Callable[..., bool],
+    version: tuple[str, str] | Callable[[], str],
+) -> None:
+    """Register an external dependency.
+
+    Pipeline steps can then list it in their ``_EXT_DEPENDENCIES`` (to check
+    it before running and store its version in the metadata of the features)
+    and :func:`.record_ext_dependency` can record its use. Extensions (e.g.,
+    loaded with ``with`` in the YAML) register theirs when imported.
+
+    Parameters
+    ----------
+    name : str
+        The name of the dependency. It must not be the name of a Python
+        package, as it is stored with them in the dependencies of the
+        metadata.
+    check : str or callable
+        How to check that the dependency is installed: a command that is
+        found if the dependency is installed (e.g., ``"mrconvert -version"``),
+        or a function returning whether it is installed, called with the
+        keys of the ``_EXT_DEPENDENCIES`` entry other than ``name`` and
+        ``optional`` (e.g., ``commands``). With a command, the ``commands``
+        of the entry are also checked to be found.
+    version : tuple of (str, str) or callable
+        How to get the version of the dependency: a command and a regular
+        expression finding the version in its output, as its first group
+        (e.g., ``("mrconvert -version", r"== mrconvert (\\S+)")``), or a
+        function returning the version.
+
+    Raises
+    ------
+    ValueError
+        If ``name`` is already registered.
+
+    """
+    if name in _EXT_DEPENDENCY_REGISTRY:
+        raise_error(
+            f"The external dependency {name} is already registered",
+            klass=ValueError,
+        )
+    if isinstance(check, str):
+        check_command = check
+
+        def check(commands: list[str] | str | None = None) -> bool:
+            if not _command_found(check_command):
+                return False
+            if commands is None:
+                return True
+            if not isinstance(commands, list):
+                commands = [commands]
+            not_found = [c for c in commands if not _command_found(c)]
+            if not_found:
+                warn_with_log(
+                    f"{name} is installed but some of the required "
+                    f"commands were not found: {not_found}"
+                )
+            return True
+
+    if not callable(version):
+        version_command, pattern = version
+
+        def version() -> str:
+            return _version_from_command(name, version_command, pattern)
+
+    _EXT_DEPENDENCY_REGISTRY[name] = _ExtDependency(
+        check=check, version=version
+    )
+
+
+def _get_registered(name: str) -> _ExtDependency:
+    """Get a registered external dependency.
+
+    Parameters
+    ----------
+    name : str
+        The name of the dependency.
+
+    Returns
+    -------
+    _ExtDependency
+        How to check the dependency and get its version.
+
+    Raises
+    ------
+    ValueError
+        If ``name`` is not registered.
+
+    """
+    if name not in _EXT_DEPENDENCY_REGISTRY:
+        raise_error(
+            f"Unknown external dependency: {name}. The registered ones are "
+            f"{sorted(_EXT_DEPENDENCY_REGISTRY)}; others can be registered "
+            "with `register_ext_dependency`",
+            klass=ValueError,
+        )
+    return _EXT_DEPENDENCY_REGISTRY[name]
+
+
 def check_ext_dependencies(
-    name: ExtDep, optional: bool = False, **kwargs: Any
+    name: str, optional: bool = False, **kwargs: Any
 ) -> bool:
     """Check if external dependency `name` is found if mandatory.
 
     Parameters
     ----------
-    name : :enum:`.ExtDep`
-        The name of the dependency.
+    name : str
+        The name of the dependency (one of :enum:`.ExtDep` or registered
+        with :func:`.register_ext_dependency`).
     optional : bool, optional
         Whether the dependency is optional (default False).
     **kwargs : dict
@@ -65,19 +247,7 @@ def check_ext_dependencies(
         If ``name`` is mandatory and is not found.
 
     """
-    # Check for afni
-    if name == "afni":
-        found = _check_afni(**kwargs)
-    # Check for fsl
-    elif name == "fsl":
-        found = _check_fsl(**kwargs)
-    # Check for ants
-    elif name == "ants":
-        found = _check_ants(**kwargs)
-    # Check for freesurfer
-    elif name == "freesurfer":
-        found = _check_freesurfer(**kwargs)
-
+    found = _get_registered(str(name)).check(**kwargs)
     # Check if the dependency is mandatory in case it's not found
     if not found and not optional:
         raise_error(
@@ -334,29 +504,17 @@ def _check_freesurfer(commands: list[str] | None = None) -> bool:
     return fs_found
 
 
-# The command to get the version of each external dependency and the regular
-# expression to find the version in its output
-_EXT_VERSION_COMMANDS = {
-    "afni": ("afni -ver", r"AFNI_(\d[^\s')]*)"),
-    "fsl": ("flirt -version", r"FLIRT version (\S+)"),
-    "ants": ("antsRegistration --version", r"ANTs Version: (\S+)"),
-    "freesurfer": ("mri_binarize --version", r"freesurfer (\S+)"),
-}
-
-
 @cache
 def get_ext_dependency_version(name: str) -> str:
     """Get the version of an external dependency.
 
-    FSL's version is read from ``$FSLDIR/etc/fslversion`` if it exists, and
-    else from ``flirt -version``; the versions of the other dependencies from
-    the output of one of their commands. The version is looked up once per
-    process.
+    The version is looked up once per process.
 
     Parameters
     ----------
     name : str
-        The name of the dependency (one of :enum:`.ExtDep`).
+        The name of the dependency (one of :enum:`.ExtDep` or registered
+        with :func:`.register_ext_dependency`).
 
     Returns
     -------
@@ -365,32 +523,30 @@ def get_ext_dependency_version(name: str) -> str:
         found.
 
     """
-    name = ExtDep(name).value
-    if name == ExtDep.FSL:
-        fsldir = os.environ.get("FSLDIR")
-        if fsldir:
-            version_file = Path(fsldir) / "etc" / "fslversion"
-            if version_file.is_file():
-                # E.g., "6.0.4:ddd0a010"
-                return version_file.read_text().strip().split(":")[0]
-    command, pattern = _EXT_VERSION_COMMANDS[name]
-    process = subprocess.run(
-        command,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
-        shell=True,  # is unsafe but kept for resolution via PATH
-        check=False,
+    return _get_registered(str(name)).version()
+
+
+def _fsl_version() -> str:
+    """Get FSL's version.
+
+    It is read from ``$FSLDIR/etc/fslversion`` if it exists (e.g.,
+    ``"6.0.4"``), and else from ``flirt -version`` (e.g., ``"6.0"``).
+
+    Returns
+    -------
+    str
+        The version, or ``"unknown"`` if it cannot be found.
+
+    """
+    fsldir = os.environ.get("FSLDIR")
+    if fsldir:
+        version_file = Path(fsldir) / "etc" / "fslversion"
+        if version_file.is_file():
+            # E.g., "6.0.4:ddd0a010"
+            return version_file.read_text().strip().split(":")[0]
+    return _version_from_command(
+        "fsl", "flirt -version", r"FLIRT version (\S+)"
     )
-    output = process.stdout.decode(errors="replace")
-    match = re.search(pattern, output)
-    if match is None:
-        warn_with_log(
-            f"Could not get the version of {name} from the output of "
-            f"`{command}`, it is recorded as unknown: {output}"
-        )
-        return "unknown"
-    return match.group(1)
 
 
 # The external dependencies used by the pipeline step being run (see
@@ -413,12 +569,13 @@ def record_ext_dependency(name: str) -> None:
     Parameters
     ----------
     name : str
-        The name of the dependency (one of :enum:`.ExtDep`).
+        The name of the dependency (one of :enum:`.ExtDep` or registered
+        with :func:`.register_ext_dependency`).
 
     """
     recorded = _RECORDED_EXT_DEPENDENCIES.get()
     if recorded is not None:
-        recorded.add(ExtDep(name).value)
+        recorded.add(str(_get_name(name)))
 
 
 @contextmanager
@@ -467,7 +624,7 @@ def get_ext_dependencies(obj: Any) -> set[str]:
 
     def _own(cls: Any) -> set[str]:
         return {
-            ExtDep(dependency["name"]).value
+            _get_name(dependency["name"])
             for dependency in getattr(cls, "_EXT_DEPENDENCIES", None) or []
             if not dependency.get("optional", False)
         }
@@ -482,3 +639,50 @@ def get_ext_dependencies(obj: Any) -> set[str]:
             for entry in depends_on:
                 names |= _own(entry)
     return names
+
+
+def _get_name(name: str) -> str:
+    """Get the name of a registered external dependency, as a string.
+
+    Parameters
+    ----------
+    name : str
+        The name of the dependency.
+
+    Returns
+    -------
+    str
+        The name.
+
+    Raises
+    ------
+    ValueError
+        If ``name`` is not registered.
+
+    """
+    name = str(name)
+    _get_registered(name)
+    return name
+
+
+# The external dependencies of junifer
+register_ext_dependency(
+    ExtDep.AFNI,
+    check=_check_afni,
+    version=("afni -ver", r"AFNI_(\d[^\s')]*)"),
+)
+register_ext_dependency(
+    ExtDep.FSL,
+    check=_check_fsl,
+    version=_fsl_version,
+)
+register_ext_dependency(
+    ExtDep.ANTs,
+    check=_check_ants,
+    version=("antsRegistration --version", r"ANTs Version: (\S+)"),
+)
+register_ext_dependency(
+    ExtDep.FreeSurfer,
+    check=_check_freesurfer,
+    version=("mri_binarize --version", r"freesurfer (\S+)"),
+)

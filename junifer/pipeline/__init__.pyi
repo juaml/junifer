@@ -12,6 +12,7 @@ __all__ = [
     "WorkDirManager",
     "record_ext_dependency",
     "recording_ext_dependencies",
+    "register_ext_dependency",
 ]
 
 from ._data_object_dumper import (
@@ -29,5 +30,6 @@ from .utils import (
     ExtDep,
     record_ext_dependency,
     recording_ext_dependencies,
+    register_ext_dependency,
 )
 from .workdir_manager import WorkDirManager
