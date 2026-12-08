@@ -10,6 +10,37 @@ What's new
 
 .. towncrier release notes start
 
+junifer 0.0.10 (2026-12-08)
+---------------------------
+
+API Changes
+^^^^^^^^^^^
+
+- The MD5 hashes of the features computed with external dependencies change, as
+  their versions are part of the metadata, by `Fede Raimondo`_ (:gh:`544`)
+
+
+Enhancements
+^^^^^^^^^^^^
+
+- Speed up :meth:`.HDF5FeatureStorage.collect` by reading the row and column
+  headers of each feature only from the first element file, by `Fede Raimondo`_
+  (:gh:`543`)
+- Store the versions of the external dependencies (AFNI, ANTs, FSL and
+  FreeSurfer) used to compute the features in the dependencies of their
+  metadata: :func:`.run_ext_cmd` records the ``dependency`` of the commands it
+  runs, and :func:`.cache_with_ext_dependencies` records them again for cached
+  results, by `Fede Raimondo`_ (:gh:`544`)
+
+
+Features
+^^^^^^^^
+
+- Add :func:`.register_ext_dependency` to register external dependencies other
+  than the ones of junifer, to check them and store their versions in the
+  metadata of the features, by `Fede Raimondo`_ (:gh:`544`)
+
+
 junifer 0.0.9 (2026-12-03)
 --------------------------
 
