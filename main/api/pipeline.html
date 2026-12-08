@@ -472,7 +472,9 @@ The subclass should add the extension when saving.</p>
 <dl class="py class enum">
 <dt class="sig sig-object py" id="junifer.pipeline.ExtDep">
 <em class="property"><span class="k"><span class="pre">enum</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">junifer.pipeline.</span></span><span class="sig-name descname"><span class="pre">ExtDep</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.pipeline.ExtDep" title="Link to this definition">¶</a></dt>
-<dd><p>Accepted external dependencies.</p>
+<dd><p>External dependencies registered by junifer.</p>
+<p>Other external dependencies can be registered with
+<a class="reference internal" href="#junifer.pipeline.register_ext_dependency" title="junifer.pipeline.register_ext_dependency"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_ext_dependency()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Member Type<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a></p>
@@ -1072,6 +1074,104 @@ like a preprocessor or marker.</p>
 <dd><p>Get working directory.</p>
 </dd></dl>
 </dd></dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="junifer.pipeline.cache_with_ext_dependencies">
+<span class="sig-prename descclassname"><span class="pre">junifer.pipeline.</span></span><span class="sig-name descname"><span class="pre">cache_with_ext_dependencies</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.pipeline.cache_with_ext_dependencies" title="Link to this definition">¶</a></dt>
+<dd><p>Cache the results of a function, with the external dependencies used.</p>
+<p>As <a class="reference external" href="https://docs.python.org/3/library/functools.html#functools.lru_cache" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">functools.lru_cache()</span></code></a> (with no size limit), but the external
+dependencies recorded when computing a result are recorded again each
+time it is returned from the cache, so that they are stored in the
+metadata of all the features computed with it (e.g., the ALFF and fALFF
+maps computed once with AFNI for two markers). Use it instead of
+<a class="reference external" href="https://docs.python.org/3/library/functools.html#functools.lru_cache" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">functools.lru_cache()</span></code></a> for the functions that run external
+commands.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>func</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#callable" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">callable()</span></code></a></span></dt><dd><p>The function to cache (its arguments must be hashable).</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#callable" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">callable()</span></code></a></dt><dd><p>The cached function, with <code class="docutils literal notranslate"><span class="pre">cache_clear()</span></code> to clear its cache.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="junifer.pipeline.record_ext_dependency">
+<span class="sig-prename descclassname"><span class="pre">junifer.pipeline.</span></span><span class="sig-name descname"><span class="pre">record_ext_dependency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.pipeline.record_ext_dependency" title="Link to this definition">¶</a></dt>
+<dd><p>Record that an external dependency is used.</p>
+<p>The dependency is recorded for the pipeline step being run, to store its
+version in the metadata of the features computed with it (see
+<a class="reference internal" href="#junifer.pipeline.recording_ext_dependencies" title="junifer.pipeline.recording_ext_dependencies"><code class="xref py py-func docutils literal notranslate"><span class="pre">recording_ext_dependencies()</span></code></a>). <a class="reference internal" href="utils.html#junifer.utils.run_ext_cmd" title="junifer.utils.run_ext_cmd"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_ext_cmd()</span></code></a> records the
+dependency of the command it runs; call it to record a dependency used
+in another way.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>name</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>The name of the dependency (one of <a class="reference internal" href="#junifer.pipeline.ExtDep" title="junifer.pipeline.ExtDep"><code class="xref py py-enum docutils literal notranslate"><span class="pre">ExtDep</span></code></a> or registered
+with <a class="reference internal" href="#junifer.pipeline.register_ext_dependency" title="junifer.pipeline.register_ext_dependency"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_ext_dependency()</span></code></a>).</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="junifer.pipeline.recording_ext_dependencies">
+<span class="sig-prename descclassname"><span class="pre">junifer.pipeline.</span></span><span class="sig-name descname"><span class="pre">recording_ext_dependencies</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#junifer.pipeline.recording_ext_dependencies" title="Link to this definition">¶</a></dt>
+<dd><p>Record the external dependencies used in the context.</p>
+<p>The dependencies recorded in a nested context are also recorded in the
+outer one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Yields<span class="colon">:</span></dt>
+<dd class="field-odd"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set</span></code></a> of <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></dt><dd><p>The names of the external dependencies used, filled while the context
+runs.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
+<dl class="py function">
+<dt class="sig sig-object py" id="junifer.pipeline.register_ext_dependency">
+<span class="sig-prename descclassname"><span class="pre">junifer.pipeline.</span></span><span class="sig-name descname"><span class="pre">register_ext_dependency</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">version</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#junifer.pipeline.register_ext_dependency" title="Link to this definition">¶</a></dt>
+<dd><p>Register an external dependency.</p>
+<p>Pipeline steps can then list it in their <code class="docutils literal notranslate"><span class="pre">_EXT_DEPENDENCIES</span></code> (to check
+it before running and store its version in the metadata of the features)
+and <a class="reference internal" href="#junifer.pipeline.record_ext_dependency" title="junifer.pipeline.record_ext_dependency"><code class="xref py py-func docutils literal notranslate"><span class="pre">record_ext_dependency()</span></code></a> can record its use. Extensions (e.g.,
+loaded with <code class="docutils literal notranslate"><span class="pre">with</span></code> in the YAML) register theirs when imported.</p>
+<dl class="field-list">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><dl>
+<dt><strong>name</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a></span></dt><dd><p>The name of the dependency. It must not be the name of a Python
+package, as it is stored with them in the dependencies of the
+metadata.</p>
+</dd>
+<dt><strong>check</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a> or <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#callable" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">callable()</span></code></a></span></dt><dd><p>How to check that the dependency is installed: a command that is
+found if the dependency is installed (e.g., <code class="docutils literal notranslate"><span class="pre">"mrconvert</span> <span class="pre">-version"</span></code>),
+or a function returning whether it is installed, called with the
+keys of the <code class="docutils literal notranslate"><span class="pre">_EXT_DEPENDENCIES</span></code> entry other than <code class="docutils literal notranslate"><span class="pre">name</span></code> and
+<code class="docutils literal notranslate"><span class="pre">optional</span></code> (e.g., <code class="docutils literal notranslate"><span class="pre">commands</span></code>). With a command, the <code class="docutils literal notranslate"><span class="pre">commands</span></code>
+of the entry are also checked to be found.</p>
+</dd>
+<dt><strong>version</strong><span class="classifier"><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">tuple</span></code></a> of (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">str</span></code></a>) or <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#callable" title="(in Python v3.15)"><code class="docutils literal notranslate"><span class="pre">callable()</span></code></a></span></dt><dd><p>How to get the version of the dependency: a command and a regular
+expression finding the version in its output, as its first group
+(e.g., <code class="docutils literal notranslate"><span class="pre">("mrconvert</span> <span class="pre">-version",</span> <span class="pre">r"==</span> <span class="pre">mrconvert</span> <span class="pre">(\S+)")</span></code>), or a
+function returning the version.</p>
+</dd>
+</dl>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><dl class="simple">
+<dt><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ValueError</span></code></a></dt><dd><p>If <code class="docutils literal notranslate"><span class="pre">name</span></code> is already registered.</p>
+</dd>
+</dl>
+</dd>
+</dl>
+</dd></dl>
 </section>
 </article>
 </div>
@@ -1199,6 +1299,10 @@ like a preprocessor or marker.</p>
 <li><a class="reference internal" href="#junifer.pipeline.WorkDirManager.workdir"><code class="docutils literal notranslate"><span class="pre">WorkDirManager.workdir</span></code></a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#junifer.pipeline.cache_with_ext_dependencies"><code class="docutils literal notranslate"><span class="pre">cache_with_ext_dependencies()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.pipeline.record_ext_dependency"><code class="docutils literal notranslate"><span class="pre">record_ext_dependency()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.pipeline.recording_ext_dependencies"><code class="docutils literal notranslate"><span class="pre">recording_ext_dependencies()</span></code></a></li>
+<li><a class="reference internal" href="#junifer.pipeline.register_ext_dependency"><code class="docutils literal notranslate"><span class="pre">register_ext_dependency()</span></code></a></li>
 </ul>
 </li>
 </ul>
@@ -1207,7 +1311,7 @@ like a preprocessor or marker.</p>
 </div>
 </aside>
 </div>
-</div><script src="../_static/documentation_options.js?v=f16a2d33"></script>
+</div><script src="../_static/documentation_options.js?v=4179104f"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
 <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

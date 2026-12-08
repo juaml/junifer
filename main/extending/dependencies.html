@@ -389,10 +389,56 @@ by having a class attribute like so:</p>
 (ReHo) using AFNI. The general pattern is that you need to have the value of
 <code class="docutils literal notranslate"><span class="pre">_EXT_DEPENDENCIES</span></code> as a list of dictionary with two keys:</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> (<a class="reference internal" href="../api/pipeline.html#junifer.pipeline.ExtDep" title="junifer.pipeline.ExtDep"><code class="xref py py-enum docutils literal notranslate"><span class="pre">ExtDep</span></code></a>) : name of the toolbox</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code> (<a class="reference internal" href="../api/pipeline.html#junifer.pipeline.ExtDep" title="junifer.pipeline.ExtDep"><code class="xref py py-enum docutils literal notranslate"><span class="pre">ExtDep</span></code></a> or str) : name of the toolbox, one of
+<a class="reference internal" href="../api/pipeline.html#junifer.pipeline.ExtDep" title="junifer.pipeline.ExtDep"><code class="xref py py-enum docutils literal notranslate"><span class="pre">ExtDep</span></code></a> or registered (see <a class="reference internal" href="#registering-external-dependencies"><span class="std std-ref">Registering external dependencies</span></a>)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">commands</span></code> (list of str) : actual names of the commands you need to use</p></li>
 </ul>
-<p>This is simple but powerful as we will see in the following sub-sections.</p>
+<p><code class="docutils literal notranslate"><span class="pre">junifer</span></code> uses it to check that the toolboxes are installed before running.
+This is simple but powerful as we will see in the following sub-sections.</p>
+<p>The versions of the toolboxes used to compute the features are stored in the
+metadata of the features, with the versions of the Python packages, so that
+the features computed with different versions have different MD5 hashes.
+<code class="docutils literal notranslate"><span class="pre">junifer</span></code> gets them from the toolboxes (e.g., <code class="docutils literal notranslate"><span class="pre">afni</span> <span class="pre">-ver</span></code>), once per
+process, and stores <code class="docutils literal notranslate"><span class="pre">"unknown"</span></code> with a warning if it cannot. Only the
+toolboxes actually used are stored: run their commands with
+<a class="reference internal" href="../api/utils.html#junifer.utils.run_ext_cmd" title="junifer.utils.run_ext_cmd"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_ext_cmd()</span></code></a>, giving the toolbox as <code class="docutils literal notranslate"><span class="pre">dependency</span></code>, and it records
+that the toolbox was used for the features being computed:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">junifer.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExtDep</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">junifer.utils</span><span class="w"> </span><span class="kn">import</span> <span class="n">run_ext_cmd</span>
+
+<span class="n">run_ext_cmd</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"3dReHo"</span><span class="p">,</span> <span class="n">cmd</span><span class="o">=</span><span class="n">reho_cmd</span><span class="p">,</span> <span class="n">dependency</span><span class="o">=</span><span class="n">ExtDep</span><span class="o">.</span><span class="n">AFNI</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>If you use a toolbox in another way, call <a class="reference internal" href="../api/pipeline.html#junifer.pipeline.record_ext_dependency" title="junifer.pipeline.record_ext_dependency"><code class="xref py py-func docutils literal notranslate"><span class="pre">record_ext_dependency()</span></code></a>
+(e.g., <code class="docutils literal notranslate"><span class="pre">record_ext_dependency(ExtDep.AFNI)</span></code>). If you cache results computed
+with a toolbox (e.g., to compute them once for several markers), use
+<a class="reference internal" href="../api/pipeline.html#junifer.pipeline.cache_with_ext_dependencies" title="junifer.pipeline.cache_with_ext_dependencies"><code class="xref py py-func docutils literal notranslate"><span class="pre">cache_with_ext_dependencies()</span></code></a> instead of <a class="reference external" href="https://docs.python.org/3/library/functools.html#functools.lru_cache" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">functools.lru_cache()</span></code></a>,
+so that the toolbox is also recorded for the features computed from the
+cached results.</p>
+<section id="registering-external-dependencies">
+<span id="id2"></span><h3>Registering external dependencies<a class="headerlink" href="#registering-external-dependencies" title="Link to this heading">¶</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">junifer</span></code> knows how to check and get the version of AFNI, FSL, ANTs and
+FreeSurfer (<a class="reference internal" href="../api/pipeline.html#junifer.pipeline.ExtDep" title="junifer.pipeline.ExtDep"><code class="xref py py-enum docutils literal notranslate"><span class="pre">ExtDep</span></code></a>). If your components use another toolbox, register
+it with <a class="reference internal" href="../api/pipeline.html#junifer.pipeline.register_ext_dependency" title="junifer.pipeline.register_ext_dependency"><code class="xref py py-func docutils literal notranslate"><span class="pre">register_ext_dependency()</span></code></a> in your package, so that it is
+registered when your package is imported (e.g., with <code class="docutils literal notranslate"><span class="pre">with</span></code> in the YAML):</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">junifer.pipeline</span><span class="w"> </span><span class="kn">import</span> <span class="n">register_ext_dependency</span>
+
+<span class="n">register_ext_dependency</span><span class="p">(</span>
+    <span class="s2">"mrtrix"</span><span class="p">,</span>
+    <span class="c1"># Found if the command is found</span>
+    <span class="n">check</span><span class="o">=</span><span class="s2">"mrconvert -version"</span><span class="p">,</span>
+    <span class="c1"># The command and the regular expression to find the version in its</span>
+    <span class="c1"># output</span>
+    <span class="n">version</span><span class="o">=</span><span class="p">(</span><span class="s2">"mrconvert -version"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"== mrconvert (\S+)"</span><span class="p">),</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">check</span></code> and <code class="docutils literal notranslate"><span class="pre">version</span></code> can also be functions, to check the toolbox and get
+its version in other ways. Your components can then use <code class="docutils literal notranslate"><span class="pre">"mrtrix"</span></code> as the
+<code class="docutils literal notranslate"><span class="pre">name</span></code> in <code class="docutils literal notranslate"><span class="pre">_EXT_DEPENDENCIES</span></code> and as the <code class="docutils literal notranslate"><span class="pre">dependency</span></code> of
+<a class="reference internal" href="../api/utils.html#junifer.utils.run_ext_cmd" title="junifer.utils.run_ext_cmd"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_ext_cmd()</span></code></a>. The name must not be the name of a Python package, as
+the versions of both are stored together in the metadata.</p>
+</section>
 </section>
 <section id="handling-conditional-dependencies">
 <span id="component-conditional-dependencies"></span><h2><span class="section-number">7.6.3. </span>Handling conditional dependencies<a class="headerlink" href="#handling-conditional-dependencies" title="Link to this heading">¶</a></h2>
@@ -528,7 +574,10 @@ having this pattern.</p>
 <ul>
 <li><a class="reference internal" href="#">7.6. Specifying Dependencies</a><ul>
 <li><a class="reference internal" href="#handling-dependencies-that-come-as-python-packages">7.6.1. Handling dependencies that come as Python packages</a></li>
-<li><a class="reference internal" href="#handling-external-dependencies-from-toolboxes">7.6.2. Handling external dependencies from toolboxes</a></li>
+<li><a class="reference internal" href="#handling-external-dependencies-from-toolboxes">7.6.2. Handling external dependencies from toolboxes</a><ul>
+<li><a class="reference internal" href="#registering-external-dependencies">Registering external dependencies</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#handling-conditional-dependencies">7.6.3. Handling conditional dependencies</a></li>
 </ul>
 </li>
@@ -538,7 +587,7 @@ having this pattern.</p>
 </div>
 </aside>
 </div>
-</div><script src="../_static/documentation_options.js?v=f16a2d33"></script>
+</div><script src="../_static/documentation_options.js?v=4179104f"></script>
 <script src="../_static/doctools.js?v=9bcbadda"></script>
 <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
 <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
