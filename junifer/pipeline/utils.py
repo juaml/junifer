@@ -94,7 +94,10 @@ def _version_from_command(name: str, command: str, pattern: str) -> str:
         The command to run.
     pattern : str
         The regular expression to find the version in the output of the
-        command (stdout and stderr), with the version as its first group.
+        command, with the version as its first group. It is searched in
+        stdout first and then in stderr, as the wrappers running a command
+        (e.g., in a container) print their messages to stderr, which could
+        match too (e.g., the path of the container image).
 
     Returns
     -------
@@ -105,20 +108,24 @@ def _version_from_command(name: str, command: str, pattern: str) -> str:
     process = subprocess.run(
         command,
         stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.STDOUT,
+        capture_output=True,
         shell=True,  # is unsafe but kept for resolution via PATH
         check=False,
     )
-    output = process.stdout.decode(errors="replace")
-    match = re.search(pattern, output)
-    if match is None:
-        warn_with_log(
-            f"Could not get the version of {name} from the output of "
-            f"`{command}`, it is recorded as unknown: {output}"
-        )
-        return "unknown"
-    return match.group(1)
+    outputs = [
+        stream.decode(errors="replace")
+        for stream in (process.stdout, process.stderr)
+        if stream
+    ]
+    for output in outputs:
+        match = re.search(pattern, output)
+        if match is not None:
+            return match.group(1)
+    warn_with_log(
+        f"Could not get the version of {name} from the output of "
+        f"`{command}`, it is recorded as unknown: {''.join(outputs)}"
+    )
+    return "unknown"
 
 
 def register_ext_dependency(

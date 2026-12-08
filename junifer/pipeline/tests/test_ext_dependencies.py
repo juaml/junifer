@@ -38,7 +38,8 @@ def _clear_version_cache() -> Iterator[None]:
 
 
 def _mock_output(
-    monkeypatch: pytest.MonkeyPatch, outputs: dict[str, str]
+    monkeypatch: pytest.MonkeyPatch,
+    outputs: dict[str, str | tuple[str, str]],
 ) -> list[str]:
     """Mock the output of the commands; return the commands run.
 
@@ -47,7 +48,7 @@ def _mock_output(
     monkeypatch : pytest.MonkeyPatch
         The monkeypatch fixture.
     outputs : dict
-        The output of each command.
+        The output of each command: its stdout, or its stdout and stderr.
 
     Returns
     -------
@@ -59,8 +60,10 @@ def _mock_output(
 
     def _run(command: str, **kwargs: Any) -> subprocess.CompletedProcess:
         run.append(command)
+        output = outputs.get(command, "")
+        stdout, stderr = output if isinstance(output, tuple) else (output, "")
         return subprocess.CompletedProcess(
-            command, 0, stdout=outputs.get(command, "").encode()
+            command, 0, stdout=stdout.encode(), stderr=stderr.encode()
         )
 
     monkeypatch.setattr(pipeline_utils.subprocess, "run", _run)
@@ -166,6 +169,55 @@ def test_get_ext_dependency_version_unknown(
     _mock_output(monkeypatch, {"afni -ver": "afni: command not found"})
     with pytest.warns(RuntimeWarning, match="version of afni"):
         assert get_ext_dependency_version("afni") == "unknown"
+    # Both outputs are shown
+    get_ext_dependency_version.cache_clear()
+    _mock_output(monkeypatch, {"afni -ver": ("Usage: afni", "Error: -ver")})
+    with pytest.warns(RuntimeWarning, match="Usage: afniError: -ver"):
+        assert get_ext_dependency_version("afni") == "unknown"
+
+
+# The output of AFNI run in a container by a wrapper (on juseless), which
+# prints its messages, including the path of the image, to stderr
+_AFNI_VERSION = (
+    "Precompiled binary linux_ubuntu_16_64_glw_local_shared: Aug 25 2026 "
+    "(Version AFNI_26.2.05 'Gordian III')\n"
+)
+_WRAPPER_STDERR = (
+    "Singularity args: \n"
+    "Corrected args for AFNI: afni -ver\n"
+    "Running command: /tools/afni_26.2.05/singularity_cmd exec  "
+    "/tools/afni_26.2.05/afni_make_build_AFNI_26.2.05.sif afni -ver\n"
+    "WARNING: While bind mounting '/tmp:/tmp': destination is already in "
+    "the mount point list\n"
+)
+
+
+@pytest.mark.parametrize(
+    "stdout, stderr",
+    [
+        # The version in stdout, the messages of the wrapper in stderr
+        (_AFNI_VERSION, _WRAPPER_STDERR),
+        # Only in stderr, as some commands print their version
+        ("", _AFNI_VERSION),
+    ],
+)
+def test_get_ext_dependency_version_stderr(
+    monkeypatch: pytest.MonkeyPatch, stdout: str, stderr: str
+) -> None:
+    """Test getting the version from stdout first and then stderr.
+
+    Parameters
+    ----------
+    monkeypatch : pytest.MonkeyPatch
+        The monkeypatch fixture.
+    stdout : str
+        The stdout of the command.
+    stderr : str
+        The stderr of the command.
+
+    """
+    _mock_output(monkeypatch, {"afni -ver": (stdout, stderr)})
+    assert get_ext_dependency_version("afni") == "26.2.05"
 
 
 def test_recording_ext_dependencies() -> None:
@@ -268,7 +320,7 @@ def test_register_ext_dependency_commands(
         return subprocess.CompletedProcess(
             command,
             0 if command in found else 127,
-            stdout=b"mytool v1.2.3\n" if "stdout" in kwargs else None,
+            stdout=b"mytool v1.2.3\n",
         )
 
     monkeypatch.setattr(pipeline_utils.subprocess, "run", _run)
