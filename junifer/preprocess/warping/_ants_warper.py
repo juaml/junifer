@@ -107,13 +107,18 @@ class ANTsWarper:
                 "3 3",  # Lanczos windowed sinc
             ]
             # Call ResampleImage
-            run_ext_cmd(name="ResampleImage", cmd=resample_image_cmd)
+            run_ext_cmd(
+                name="ResampleImage",
+                cmd=resample_image_cmd,
+                dependency=ExtDep.ANTs,
+            )
 
             # Create a tempfile for warped output
             apply_transforms_out_path = element_tempdir / "warped_data.nii"
             # Call antsApplyTransforms in single precision, in chunks of
             # volumes
             warp_in_chunks(
+                dependency=ExtDep.ANTs,
                 name="antsApplyTransforms",
                 input_path=input["path"].resolve(),
                 output_path=apply_transforms_out_path.resolve(),
@@ -169,7 +174,9 @@ class ANTsWarper:
                 ]
                 # Call antsApplyTransforms
                 run_ext_cmd(
-                    name="antsApplyTransforms", cmd=apply_transforms_mask_cmd
+                    name="antsApplyTransforms",
+                    cmd=apply_transforms_mask_cmd,
+                    dependency=ExtDep.ANTs,
                 )
 
                 logger.debug("Updating warped mask data")
@@ -233,7 +240,11 @@ class ANTsWarper:
                         "3 3",  # Lanczos windowed sinc
                     ]
                     # Call ResampleImage
-                    run_ext_cmd(name="ResampleImage", cmd=resample_image_cmd)
+                    run_ext_cmd(
+                        name="ResampleImage",
+                        cmd=resample_image_cmd,
+                        dependency=ExtDep.ANTs,
+                    )
                 else:
                     logger.debug(
                         "Reference resolution matches input resolution"
@@ -262,6 +273,7 @@ class ANTsWarper:
             # Call antsApplyTransforms in single precision, in chunks of
             # volumes
             warp_in_chunks(
+                dependency=ExtDep.ANTs,
                 name="antsApplyTransforms",
                 input_path=input["path"].resolve(),
                 output_path=warped_output_path.resolve(),
@@ -318,7 +330,9 @@ class ANTsWarper:
                 ]
                 # Call antsApplyTransforms
                 run_ext_cmd(
-                    name="antsApplyTransforms", cmd=apply_transforms_mask_cmd
+                    name="antsApplyTransforms",
+                    cmd=apply_transforms_mask_cmd,
+                    dependency=ExtDep.ANTs,
                 )
 
                 logger.debug("Updating warped mask data")

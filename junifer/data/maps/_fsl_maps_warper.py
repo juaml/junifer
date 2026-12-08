@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 import nibabel as nib
 
-from ...pipeline import WorkDirManager
+from ...pipeline import ExtDep, WorkDirManager
 from ...utils import run_ext_cmd
 
 
@@ -83,7 +83,7 @@ class FSLMapsWarper:
             f"-o {warped_maps_path.resolve()}",
         ]
         # Call applywarp
-        run_ext_cmd(name="applywarp", cmd=applywarp_cmd)
+        run_ext_cmd(name="applywarp", cmd=applywarp_cmd, dependency=ExtDep.FSL)
 
         # Load nifti
         return nib.load(warped_maps_path)

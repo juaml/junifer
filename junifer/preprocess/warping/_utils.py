@@ -23,6 +23,7 @@ def warp_in_chunks(
     output_path: Path,
     cmd: Callable[[Path, Path], list[str]],
     tempdir: Path,
+    dependency: str | None = None,
 ) -> None:
     """Warp an image, in chunks of volumes if it is 4D.
 
@@ -45,6 +46,9 @@ def warp_in_chunks(
         of the image to warp and of the warped image.
     tempdir : pathlib.Path
         The directory for the chunks.
+    dependency : str or None, optional
+        The external dependency of the warping command (e.g., ``"ants"``),
+        recorded as used (see :func:`.run_ext_cmd`) (default None).
 
     Raises
     ------
@@ -64,7 +68,9 @@ def warp_in_chunks(
         )
     img = nib.load(input_path)
     if img.ndim != 4 or img.shape[3] <= chunk_size:
-        run_ext_cmd(name=name, cmd=cmd(input_path, output_path))
+        run_ext_cmd(
+            name=name, cmd=cmd(input_path, output_path), dependency=dependency
+        )
         return
 
     n_volumes = img.shape[3]
@@ -84,7 +90,11 @@ def warp_in_chunks(
         if img.dataobj.slope != 1 or img.dataobj.inter != 0:
             chunk.set_data_dtype(np.float32)
         nib.save(chunk, chunk_path)
-        run_ext_cmd(name=name, cmd=cmd(chunk_path, warped_chunk_path))
+        run_ext_cmd(
+            name=name,
+            cmd=cmd(chunk_path, warped_chunk_path),
+            dependency=dependency,
+        )
         chunk_path.unlink()
         warped_chunks.append(warped_chunk_path)
 

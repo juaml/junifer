@@ -24,7 +24,7 @@ if TYPE_CHECKING:
     from ..datagrabber import BaseDataGrabber, DataType
     from ..datareader import DefaultDataReader
     from ..markers import BaseMarker
-    from ..pipeline import BaseDataDumpAsset, ExtDep
+    from ..pipeline import BaseDataDumpAsset
     from ..preprocess import BasePreprocessor
     from ..storage import BaseFeatureStorage, StorageType
 
@@ -50,7 +50,7 @@ __all__ = [
 
 
 class ExternalDependency(TypedDict):
-    name: "ExtDep"
+    name: str
     commands: list[str]
 
 

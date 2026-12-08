@@ -85,7 +85,12 @@ class AFNISmoothing:
         ]
         # Call 3dBlurToFWHM, in the tempdir as it writes 3dFWHMx.1D and
         # 3dFWHMx.1D.png in the current directory
-        run_ext_cmd(name="3dBlurToFWHM", cmd=blur_cmd, cwd=element_tempdir)
+        run_ext_cmd(
+            name="3dBlurToFWHM",
+            cmd=blur_cmd,
+            cwd=element_tempdir,
+            dependency=ExtDep.AFNI,
+        )
 
         # Read header to get output suffix
         header = input["data"].header
@@ -105,7 +110,9 @@ class AFNISmoothing:
             f"{blur_out_path_prefix}+{output_suffix}.BRIK",
         ]
         # Call 3dAFNItoNIFTI
-        run_ext_cmd(name="3dAFNItoNIFTI", cmd=convert_cmd)
+        run_ext_cmd(
+            name="3dAFNItoNIFTI", cmd=convert_cmd, dependency=ExtDep.AFNI
+        )
 
         logger.debug("Updating smoothed data")
         input.update(

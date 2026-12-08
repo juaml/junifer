@@ -8,7 +8,7 @@ from typing import TYPE_CHECKING, Any
 
 import nibabel as nib
 
-from ...pipeline import WorkDirManager
+from ...pipeline import ExtDep, WorkDirManager
 from ...typing import SpaceLike
 from ...utils import raise_error, run_ext_cmd
 from ..template_spaces import get_template, get_xfm
@@ -123,7 +123,11 @@ class ANTsParcellationWarper:
                 f"-o {warped_parcellation_path.resolve()}",
             ]
             # Call antsApplyTransforms
-            run_ext_cmd(name="antsApplyTransforms", cmd=apply_transforms_cmd)
+            run_ext_cmd(
+                name="antsApplyTransforms",
+                cmd=apply_transforms_cmd,
+                dependency=ExtDep.ANTs,
+            )
 
         # Template space warping
         else:
@@ -166,7 +170,11 @@ class ANTsParcellationWarper:
                 f"-o {warped_parcellation_path.resolve()}",
             ]
             # Call antsApplyTransforms
-            run_ext_cmd(name="antsApplyTransforms", cmd=apply_transforms_cmd)
+            run_ext_cmd(
+                name="antsApplyTransforms",
+                cmd=apply_transforms_cmd,
+                dependency=ExtDep.ANTs,
+            )
 
         # Load nifti
         return nib.load(warped_parcellation_path)

@@ -13,6 +13,7 @@ from pydantic import BeforeValidator
 
 from ..datagrabber import DataType
 from ..pipeline import PipelineComponentModel, PipelineStepMixin
+from ..pipeline.utils import recording_ext_dependencies
 from ..utils import ensure_list_or_none, raise_error
 
 
@@ -218,12 +219,17 @@ class BasePreprocessor(PipelineComponentModel, ABC, PipelineStepMixin):
                 logger.debug(
                     f"Extra data type for preprocess: {extra_input.keys()}"
                 )
-                # Preprocess data
-                t_out = self.preprocess(input=t_input, extra_input=extra_input)
+                # Preprocess data, recording the external dependencies used
+                # depending on the data
+                with recording_ext_dependencies() as ext_dependencies:
+                    t_out = self.preprocess(
+                        input=t_input, extra_input=extra_input
+                    )
                 # Set output to the Junifer Data object
                 logger.debug(f"Adding {type_} to output")
                 out[type_] = t_out
                 # Update metadata for step, after the ones of the previous
                 # preprocessors
                 self.update_meta(out[type_], "preprocess", append=True)
+                out[type_]["meta"]["dependencies"].update(ext_dependencies)
         return out

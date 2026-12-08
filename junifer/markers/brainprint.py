@@ -136,7 +136,11 @@ class BrainPrint(BaseMarker):
             f"--o {mri_binarize_output_path.resolve()}",
         ]
         # Call mri_binarize command
-        run_ext_cmd(name="mri_binarize", cmd=mri_binarize_cmd)
+        run_ext_cmd(
+            name="mri_binarize",
+            cmd=mri_binarize_cmd,
+            dependency=ExtDep.FreeSurfer,
+        )
 
         label_value = "1"
         # Fix label (pretess)
@@ -149,7 +153,11 @@ class BrainPrint(BaseMarker):
             f"{mri_binarize_output_path.resolve()}",
         ]
         # Call mri_pretess command
-        run_ext_cmd(name="mri_pretess", cmd=mri_pretess_cmd)
+        run_ext_cmd(
+            name="mri_pretess",
+            cmd=mri_pretess_cmd,
+            dependency=ExtDep.FreeSurfer,
+        )
 
         # Run marching cube to extract surface
         # Set mri_mc command
@@ -161,7 +169,9 @@ class BrainPrint(BaseMarker):
             f"{mri_mc_output_path.resolve()}",
         ]
         # Run mri_mc command
-        run_ext_cmd(name="mri_mc", cmd=mri_mc_cmd)
+        run_ext_cmd(
+            name="mri_mc", cmd=mri_mc_cmd, dependency=ExtDep.FreeSurfer
+        )
 
         # Convert to vtk
         # Set mris_convert command
@@ -174,7 +184,11 @@ class BrainPrint(BaseMarker):
             f"{surface_path.resolve()}",
         ]
         # Run mris_convert command
-        run_ext_cmd(name="mris_convert", cmd=mris_convert_cmd)
+        run_ext_cmd(
+            name="mris_convert",
+            cmd=mris_convert_cmd,
+            dependency=ExtDep.FreeSurfer,
+        )
 
         return surface_path
 

@@ -55,10 +55,64 @@ The above example is taken from the class which computes regional homogeneity
 (ReHo) using AFNI. The general pattern is that you need to have the value of
 ``_EXT_DEPENDENCIES`` as a list of dictionary with two keys:
 
-* ``name`` (:enum:`.ExtDep`) : name of the toolbox
+* ``name`` (:enum:`.ExtDep` or str) : name of the toolbox, one of
+  :enum:`.ExtDep` or registered (see :ref:`registering_external_dependencies`)
 * ``commands`` (list of str) : actual names of the commands you need to use
 
+``junifer`` uses it to check that the toolboxes are installed before running.
 This is simple but powerful as we will see in the following sub-sections.
+
+The versions of the toolboxes used to compute the features are stored in the
+metadata of the features, with the versions of the Python packages, so that
+the features computed with different versions have different MD5 hashes.
+``junifer`` gets them from the toolboxes (e.g., ``afni -ver``), once per
+process, and stores ``"unknown"`` with a warning if it cannot. Only the
+toolboxes actually used are stored: run their commands with
+:func:`.run_ext_cmd`, giving the toolbox as ``dependency``, and it records
+that the toolbox was used for the features being computed:
+
+.. code-block:: python
+
+    from junifer.pipeline import ExtDep
+    from junifer.utils import run_ext_cmd
+
+    run_ext_cmd(name="3dReHo", cmd=reho_cmd, dependency=ExtDep.AFNI)
+
+If you use a toolbox in another way, call :func:`.record_ext_dependency`
+(e.g., ``record_ext_dependency(ExtDep.AFNI)``). If you cache results computed
+with a toolbox (e.g., to compute them once for several markers), use
+:func:`.cache_with_ext_dependencies` instead of :func:`functools.lru_cache`,
+so that the toolbox is also recorded for the features computed from the
+cached results.
+
+.. _registering_external_dependencies:
+
+Registering external dependencies
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+``junifer`` knows how to check and get the version of AFNI, FSL, ANTs and
+FreeSurfer (:enum:`.ExtDep`). If your components use another toolbox, register
+it with :func:`.register_ext_dependency` in your package, so that it is
+registered when your package is imported (e.g., with ``with`` in the YAML):
+
+.. code-block:: python
+
+    from junifer.pipeline import register_ext_dependency
+
+    register_ext_dependency(
+        "mrtrix",
+        # Found if the command is found
+        check="mrconvert -version",
+        # The command and the regular expression to find the version in its
+        # output
+        version=("mrconvert -version", r"== mrconvert (\S+)"),
+    )
+
+``check`` and ``version`` can also be functions, to check the toolbox and get
+its version in other ways. Your components can then use ``"mrtrix"`` as the
+``name`` in ``_EXT_DEPENDENCIES`` and as the ``dependency`` of
+:func:`.run_ext_cmd`. The name must not be the name of a Python package, as
+the versions of both are stored together in the metadata.
 
 .. _component_conditional_dependencies:
 

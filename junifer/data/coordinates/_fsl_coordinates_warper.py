@@ -8,7 +8,7 @@ from typing import Any
 import numpy as np
 from numpy.typing import ArrayLike
 
-from ...pipeline import WorkDirManager
+from ...pipeline import ExtDep, WorkDirManager
 from ...utils import run_ext_cmd
 
 
@@ -78,7 +78,9 @@ class FSLCoordinatesWarper:
             f"sed -i 1d {transformed_coords_path.resolve()}",
         ]
         # Call img2imgcoord
-        run_ext_cmd(name="img2imgcoord", cmd=img2imgcoord_cmd)
+        run_ext_cmd(
+            name="img2imgcoord", cmd=img2imgcoord_cmd, dependency=ExtDep.FSL
+        )
 
         # Load coordinates
         return np.loadtxt(transformed_coords_path)

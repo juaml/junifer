@@ -4,7 +4,6 @@
 # License: AGPL
 
 import atexit
-from functools import lru_cache
 from pathlib import Path
 from typing import (
     TYPE_CHECKING,
@@ -13,7 +12,7 @@ from typing import (
 
 import nibabel as nib
 
-from ...pipeline import ExtDep, WorkDirManager
+from ...pipeline import ExtDep, WorkDirManager, cache_with_ext_dependencies
 from ...typing import ExternalDependencies
 from ...utils import run_ext_cmd
 from ...utils.singleton import Singleton
@@ -50,7 +49,7 @@ class AFNIALFF(metaclass=Singleton):
         logger.debug("Clearing cache for ALFF computation via AFNI")
         self.compute.cache_clear()
 
-    @lru_cache(maxsize=None, typed=True)
+    @cache_with_ext_dependencies
     def compute(
         self,
         input_path: Path,
@@ -113,7 +112,7 @@ class AFNIALFF(metaclass=Singleton):
         if mask_path is not None:
             bp_cmd.append(f"-mask {mask_path.resolve()}")
         # Call 3dRSFC
-        run_ext_cmd(name="3dRSFC", cmd=bp_cmd)
+        run_ext_cmd(name="3dRSFC", cmd=bp_cmd, dependency=ExtDep.AFNI)
 
         # Read header to get output suffix
         niimg = nib.load(input_path)
@@ -136,7 +135,9 @@ class AFNIALFF(metaclass=Singleton):
             f"{lff_out_path_prefix}_ALFF+{output_suffix}.BRIK",
         ]
         # Call 3dAFNItoNIFTI
-        run_ext_cmd(name="3dAFNItoNIFTI", cmd=convert_alff_cmd)
+        run_ext_cmd(
+            name="3dAFNItoNIFTI", cmd=convert_alff_cmd, dependency=ExtDep.AFNI
+        )
 
         # Convert falff afni to nifti
         falff_nifti_out_path = (
@@ -148,7 +149,9 @@ class AFNIALFF(metaclass=Singleton):
             f"{lff_out_path_prefix}_fALFF+{output_suffix}.BRIK",
         ]
         # Call 3dAFNItoNIFTI
-        run_ext_cmd(name="3dAFNItoNIFTI", cmd=convert_falff_cmd)
+        run_ext_cmd(
+            name="3dAFNItoNIFTI", cmd=convert_falff_cmd, dependency=ExtDep.AFNI
+        )
 
         # Load nifti
         alff_data = nib.load(alff_nifti_out_path)

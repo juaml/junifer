@@ -4,7 +4,6 @@
 # License: AGPL
 
 import atexit
-from functools import lru_cache
 from pathlib import Path
 from typing import (
     TYPE_CHECKING,
@@ -13,7 +12,7 @@ from typing import (
 
 import nibabel as nib
 
-from ...pipeline import ExtDep, WorkDirManager
+from ...pipeline import ExtDep, WorkDirManager, cache_with_ext_dependencies
 from ...typing import ExternalDependencies
 from ...utils import run_ext_cmd
 from ...utils.singleton import Singleton
@@ -50,7 +49,7 @@ class AFNIReHo(metaclass=Singleton):
         logger.debug("Clearing cache for ReHo computation via AFNI")
         self.compute.cache_clear()
 
-    @lru_cache(maxsize=None, typed=True)
+    @cache_with_ext_dependencies
     def compute(
         self,
         input_path: Path,
@@ -169,7 +168,7 @@ class AFNIReHo(metaclass=Singleton):
         else:
             reho_cmd.append(f"-nneigh {nneigh}")
         # Call 3dReHo
-        run_ext_cmd(name="3dReHo", cmd=reho_cmd)
+        run_ext_cmd(name="3dReHo", cmd=reho_cmd, dependency=ExtDep.AFNI)
 
         # Read header to get output suffix
         niimg = nib.load(input_path)
@@ -190,7 +189,9 @@ class AFNIReHo(metaclass=Singleton):
             f"{reho_out_path_prefix}+{output_suffix}.BRIK",
         ]
         # Call 3dAFNItoNIFTI
-        run_ext_cmd(name="3dAFNItoNIFTI", cmd=convert_cmd)
+        run_ext_cmd(
+            name="3dAFNItoNIFTI", cmd=convert_cmd, dependency=ExtDep.AFNI
+        )
 
         # Load nifti
         output_data = nib.load(reho_nifti_out_path)

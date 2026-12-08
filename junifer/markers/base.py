@@ -13,6 +13,7 @@ from pydantic import BeforeValidator
 
 from ..datagrabber import DataType
 from ..pipeline import PipelineComponentModel, PipelineStepMixin
+from ..pipeline.utils import recording_ext_dependencies
 from ..storage import StorageType
 from ..typing import MarkerInOutMappings, StorageLike
 from ..utils import ensure_list_or_none, raise_error
@@ -260,7 +261,11 @@ class BaseMarker(PipelineComponentModel, ABC, PipelineStepMixin):
                 # Compute marker, checking it does not change the data, as
                 # it is shared with the markers computed afterwards
                 fingerprint = _fingerprint(input)
-                t_out = self.compute(input=t_input, extra_input=extra_input)
+                # Record the external dependencies used depending on the data
+                with recording_ext_dependencies() as ext_dependencies:
+                    t_out = self.compute(
+                        input=t_input, extra_input=extra_input
+                    )
                 changed = _changed_paths(fingerprint, _fingerprint(input))
                 if changed:
                     raise_error(
@@ -280,6 +285,9 @@ class BaseMarker(PipelineComponentModel, ABC, PipelineStepMixin):
                     # Update metadata for the feature,
                     # feature data is not manipulated, only meta
                     self.update_meta(f_data_copy, "marker")
+                    f_data_copy["meta"]["dependencies"].update(
+                        ext_dependencies
+                    )
                     # Update marker feature's metadata name, keeping the name
                     # of the marker to generate the YAML
                     f_data_copy["meta"]["marker"]["_name"] = self.name
