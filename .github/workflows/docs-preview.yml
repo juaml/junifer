@@ -46,6 +46,11 @@ jobs:
         # the files checked out (not of the whole history of gh-pages)
         filter: blob:none
         submodules: true
+    - name: Keep the partial clone usable by the preview deploy
+      # The deploy action re-creates the origin remote, which drops its
+      # partial clone settings, so the file contents missing from the clone
+      # can no longer be fetched; this setting survives it
+      run: git config extensions.partialClone origin
     - name: Set up Python
       if: github.event.action != 'closed' # The build is not needed when the preview is removed
       uses: actions/setup-python@v7
