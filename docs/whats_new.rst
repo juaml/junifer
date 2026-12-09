@@ -10,6 +10,37 @@ What's new
 
 .. towncrier release notes start
 
+junifer 0.0.11 (2026-12-09)
+---------------------------
+
+Bugfixes
+^^^^^^^^
+
+- Fix the versions of the external dependencies stored in the metadata when the
+  commands run through a wrapper printing its messages to stderr (e.g., AFNI in
+  a container, whose version was ``26.2.05.sif`` from the path of the image
+  instead of ``26.2.05``), by looking for the version in the standard output of
+  the command first, by `Fede Raimondo`_ (:gh:`547`)
+
+
+Miscellaneous
+^^^^^^^^^^^^^
+
+- Update ``filelock`` to 4.3.3 in ``uv.lock``, fixing its security alerts by
+  `Fede Raimondo`_ (:gh:`548`)
+- Run fewer CI workflows: build and publish the docs one at a time (replacing a
+  pending build with a newer one), build the docs preview only when the docs
+  can change, and lint the branches only through their pull requests by `Fede
+  Raimondo`_ (:gh:`549`)
+- Check out the repository in the docs workflows without the contents of its
+  history (e.g., of the past docs builds in ``gh-pages``), which took up to 20
+  minutes, by `Fede Raimondo`_ (:gh:`551`)
+- Fix the deployment of the docs previews of pull requests on the partial clone
+  of the repository by `Fede Raimondo`_ (:gh:`552`)
+- Run all the tests on the release PRs, whose title starts with ``[RELEASE]``,
+  even if only the changelog changed, by `Fede Raimondo`_ (:gh:`553`)
+
+
 junifer 0.0.10 (2026-12-08)
 ---------------------------
 
