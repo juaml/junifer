@@ -8,6 +8,14 @@ on:
       - reopened
       - synchronize
       - closed
+    # Only when the docs can change
+    paths:
+      - 'junifer/**'
+      - 'docs/**'
+      - 'examples/**'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - '.github/workflows/docs-preview.yml'
 
 concurrency:
   group: preview-${{ github.ref }}

@@ -10,6 +10,12 @@ on:
       - v*
   workflow_dispatch: {}
 
+# One build at a time, as they all push to gh-pages; a pending build is
+# replaced by a newer one, which builds all the versions missing in gh-pages
+concurrency:
+  group: docs-publish
+  cancel-in-progress: false
+
 jobs:
   build-docs:
     runs-on: [self-hosted, linux, x64, data-v8]

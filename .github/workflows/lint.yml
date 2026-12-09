@@ -1,8 +1,11 @@
 name: Lint
 
 on:
-  - push
-  - pull_request
+  push:
+    # Branches are linted through their pull requests
+    branches:
+      - main
+  pull_request:
 
 # Cancel superseded runs of the same branch / PR, except on main
 concurrency:
