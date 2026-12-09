@@ -50,7 +50,10 @@ before proceeding.
    to generate the proper changelog that should be reflected in
    ``docs/whats_new.rst``.
 
-#. Commit the changes, make a PR and merge via a merge commit.
+#. Commit the changes, make a PR titled ``[RELEASE] X.Y.Z`` and merge via a
+   merge commit. The ``[RELEASE]`` prefix runs all the tests on the PR, even if
+   only the changelog changed; it must be in the title when the PR is opened
+   (or before a later push), as renaming the PR does not run the tests.
 
 #. Make sure you are in sync with the main branch.
 

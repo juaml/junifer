@@ -15,14 +15,20 @@ concurrency:
 
 jobs:
   # Check whether the library changed, to skip the tests otherwise
-  # (e.g. on docs-only changes)
+  # (e.g. on docs-only changes); they always run when started by hand and on
+  # release PRs, whose title starts with "[RELEASE]" (e.g. "[RELEASE] 0.0.11")
   changes:
     runs-on: ubuntu-latest
     permissions:
       contents: read
       pull-requests: read
     outputs:
-      code: ${{ steps.filter.outputs.code }}
+      run: >-
+        ${{
+          steps.filter.outputs.code == 'true' ||
+          github.event_name == 'workflow_dispatch' ||
+          startsWith(github.event.pull_request.title, '[RELEASE]')
+        }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
@@ -43,7 +49,7 @@ jobs:
   # Tests that need testing datasets, junifer-data or AFNI / ANTs / FSL
   run-tests-external:
     needs: changes
-    if: needs.changes.outputs.code == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.changes.outputs.run == 'true'
     runs-on: [self-hosted, linux, x64, data-v8]
     strategy:
       fail-fast: false
@@ -100,7 +106,7 @@ jobs:
   # All the other tests
   run-tests:
     needs: changes
-    if: needs.changes.outputs.code == 'true' || github.event_name == 'workflow_dispatch'
+    if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
