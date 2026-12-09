@@ -42,6 +42,9 @@ jobs:
       uses: actions/checkout@v7
       with:
         fetch-depth: 0
+        # All the history for the tags (the version), but only the content of
+        # the files checked out (not of the whole history of gh-pages)
+        filter: blob:none
         submodules: true
     - name: Set up Python
       if: github.event.action != 'closed' # The build is not needed when the preview is removed
