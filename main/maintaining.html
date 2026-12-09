@@ -394,7 +394,10 @@ git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w"> 
 <p>to generate the proper changelog that should be reflected in
 <code class="docutils literal notranslate"><span class="pre">docs/whats_new.rst</span></code>.</p>
 </li>
-<li><p>Commit the changes, make a PR and merge via a merge commit.</p></li>
+<li><p>Commit the changes, make a PR titled <code class="docutils literal notranslate"><span class="pre">[RELEASE]</span> <span class="pre">X.Y.Z</span></code> and merge via a
+merge commit. The <code class="docutils literal notranslate"><span class="pre">[RELEASE]</span></code> prefix runs all the tests on the PR, even if
+only the changelog changed; it must be in the title when the PR is opened
+(or before a later push), as renaming the PR does not run the tests.</p></li>
 <li><p>Make sure you are in sync with the main branch.</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>checkout<span class="w"> </span>main
 git<span class="w"> </span>pull<span class="w"> </span>--rebase<span class="w"> </span>origin<span class="w"> </span>main
@@ -491,7 +494,7 @@ git<span class="w"> </span>push<span class="w"> </span>origin<span class="w"> </
 </div>
 </aside>
 </div>
-</div><script src="_static/documentation_options.js?v=7234cff4"></script>
+</div><script src="_static/documentation_options.js?v=9a2e6c36"></script>
 <script src="_static/doctools.js?v=9bcbadda"></script>
 <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
 <script src="_static/scripts/furo.js?v=46bd48cc"></script>
