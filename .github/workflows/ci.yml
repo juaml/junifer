@@ -46,67 +46,10 @@ jobs:
               - 'uv.lock'
               - 'codecov.yml'
 
-  # Tests that need testing datasets, junifer-data or AFNI / ANTs / FSL
+  # The tests that need external tools (AFNI, ANTs, FSL) or data, in a container
+  # with the tools and all the test data (Dockerfile-ci-hosted), so no data is
+  # downloaded at run time
   run-tests-external:
-    needs: changes
-    if: needs.changes.outputs.run == 'true'
-    runs-on: [self-hosted, linux, x64, data-v8]
-    strategy:
-      fail-fast: false
-      matrix:
-        # Only the version used for coverage; all versions run on the rest
-        python-version: ['3.13']
-        # https://github.com/actions/setup-python/issues/1013#issuecomment-2642078401
-    steps:
-      - name: Check ANTs
-        run: |
-          echo "Using ANTs : $(antsRegistration --version)"
-      - name: Check AFNI
-        run: |
-          echo "Using AFNI : $(afni --version)"
-      - name: Check FSL
-        run: |
-          echo "Using FSL : $(flirt -version)"
-      - name: Check tooling
-        run: |
-          echo "HOME=$HOME"
-          which git-annex && git annex version | head -1
-          ls -d "$HOME"/junifer_data/* && cat "$HOME/junifer-data-version"
-      - name: Checkout repository
-        uses: actions/checkout@v7
-        with:
-          submodules: true
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v7
-        with:
-          python-version: ${{ matrix.python-version }}
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v10.4.2
-      - name: Install tox
-        # tox-uv makes tox create the test environments with uv
-        run: |
-          uv tool install tox --with tox-uv --with tox-gh-actions
-      - name: Configure Git for DataLad
-        run: |
-          git config --global user.email "junifer-runner@github.com"
-          git config --global user.name "GitHub Runner"
-      - name: Test with tox
-        # https://github.com/actions/checkout/issues/1169#issuecomment-2291682583
-        run: |
-          git config --global --add safe.directory $(pwd)
-          tox -- -m external
-      - name: Upload coverage to Codecov
-        uses: codecov/codecov-action@v7
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          fail_ci_if_error: true
-          flags: junifer
-        if: success() && matrix.python-version == '3.13'
-
-  # Experimental: the external tests on a GitHub-hosted runner, in a container
-  # with the external tools and all the test data (Dockerfile-ci-hosted), so
-  # no data is downloaded at run time; not part of the required checks yet
-  run-tests-external-hosted:
     needs: changes
     if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
@@ -116,14 +59,6 @@ jobs:
     env:
       IMAGE: ghcr.io/${{ github.repository_owner }}/junifer-ci-hosted:latest
     steps:
-      - name: Free disk space
-        # Pulled by hand (not as a job container) to make room for it first
-        run: |
-          df -h /
-          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
-                      /opt/hostedtoolcache /usr/local/share/boost
-          sudo docker image prune --all --force
-          df -h /
       - name: Log into ghcr.io
         uses: docker/login-action@v4.8.0
         with:
@@ -148,8 +83,9 @@ jobs:
         uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
-          fail_ci_if_error: false
-          flags: junifer-hosted
+          fail_ci_if_error: true
+          flags: junifer
+        if: success()
 
   # All the other tests
   run-tests:
