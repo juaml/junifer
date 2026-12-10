@@ -3,7 +3,6 @@
 # Authors: Synchon Mandal <s.mandal@fz-juelich.de>
 # License: AGPL
 
-import socket
 from pathlib import Path
 
 import nibabel as nib
@@ -20,23 +19,11 @@ from junifer.testing.datagrabbers import (
 pytestmark = pytest.mark.external
 
 
-@pytest.mark.skipif(
-    socket.gethostname() != "juseless",
-    reason="only for juseless",
-)
-def test_get_xfm(tmp_path: Path) -> None:
-    """Test warp file fetching.
-
-    Parameters
-    ----------
-    tmp_path : pathlib.Path
-        The path to the test directory.
-
-    """
-    xfm_path = get_xfm(
-        src="MNI152NLin6Asym", dst="MNI152NLin2009cAsym", xfms_dir=tmp_path
-    )
+def test_get_xfm() -> None:
+    """Test warp file fetching."""
+    xfm_path = get_xfm(src="MNI152NLin6Asym", dst="MNI152NLin2009cAsym")
     assert isinstance(xfm_path, Path)
+    assert xfm_path.is_file()
 
 
 @pytest.mark.parametrize(
