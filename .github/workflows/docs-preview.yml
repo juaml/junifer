@@ -22,22 +22,30 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Built in the CI image (Dockerfile-ci-hosted), which has the external tools
+  # and the data the examples use; uv and Python come from the job
   build-docs:
-    runs-on: [self-hosted, linux, x64, data-v8]
+    runs-on: ubuntu-latest
     permissions:
       # Needed for preview deploy
       pull-requests: write
       contents: write
+      # Needed to pull the CI image
+      packages: read
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/junifer-ci-hosted:latest
     steps:
-    - name: Check ANTs
+    - name: Log into ghcr.io
+      if: github.event.action != 'closed' # The build is not needed when the preview is removed
+      uses: docker/login-action@v4.8.0
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    - name: Pull the CI image
       if: github.event.action != 'closed' # The build is not needed when the preview is removed
       run: |
-        echo "Using ANTs : $(antsRegistration --version)"
-    - name: Check tooling
-      if: github.event.action != 'closed' # The build is not needed when the preview is removed
-      run: |
-        which make git-annex jq
-        ls -d "$HOME"/junifer_data/* && cat "$HOME/junifer-data-version"
+        time docker pull --quiet "$IMAGE"
     - name: Checkout repository
       uses: actions/checkout@v7
       with:
@@ -51,27 +59,24 @@ jobs:
       # partial clone settings, so the file contents missing from the clone
       # can no longer be fetched; this setting survives it
       run: git config extensions.partialClone origin
-    - name: Set up Python
-      if: github.event.action != 'closed' # The build is not needed when the preview is removed
-      uses: actions/setup-python@v7
-      with:
-        python-version: "3.12"
     - name: Set up uv
       if: github.event.action != 'closed' # The build is not needed when the preview is removed
       uses: astral-sh/setup-uv@v10.4.2
-    - name: Install Python dependencies
-      if: github.event.action != 'closed' # The build is not needed when the preview is removed
-      run: |
-        uv sync --locked --extra docs
-    - name: Configure Git for DataLad
-      if: github.event.action != 'closed' # The build is not needed when the preview is removed
-      run: |
-        git config --global user.email "junifer-runner@github.com"
-        git config --global user.name "GitHub Runner"
+      with:
+        # Its cache would be written by the container's root user
+        enable-cache: false
     - name: Test build docs
       if: github.event.action != 'closed' # The build is not needed when the preview is removed
+      # The files written in the container (as root) are given back to the
+      # runner's user, for the deploy
       run: |
-        BUILDDIR=_build/main uv run make -C docs/ local
+        docker run --rm -v "$PWD":/src -w /src \
+          -v "$(command -v uv)":/usr/local/bin/uv:ro \
+          -e UV_PYTHON=3.13 -e OWNER="$(id -u):$(id -g)" \
+          "$IMAGE" \
+          sh -c 'set -e; trap "chown -R $OWNER /src" EXIT
+            uv sync --locked --extra docs
+            BUILDDIR=_build/main uv run make -C docs/ local'
     - name: Deploy preview
       if: github.event_name == 'pull_request'
       uses: rossjrw/pr-preview-action@v1

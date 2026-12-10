@@ -17,16 +17,27 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Built in the CI image (Dockerfile-ci-hosted), which has the external tools
+  # and the data the examples use; uv and Python come from the job
   build-docs:
-    runs-on: [self-hosted, linux, x64, data-v8]
+    runs-on: ubuntu-latest
+    permissions:
+      # Needed to publish to gh-pages
+      contents: write
+      # Needed to pull the CI image
+      packages: read
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/junifer-ci-hosted:latest
     steps:
-    - name: Check ANTs
+    - name: Log into ghcr.io
+      uses: docker/login-action@v4.8.0
+      with:
+        registry: ghcr.io
+        username: ${{ github.actor }}
+        password: ${{ secrets.GITHUB_TOKEN }}
+    - name: Pull the CI image
       run: |
-        echo "Using ANTs : $(antsRegistration --version)"
-    - name: Check tooling
-      run: |
-        which make git-annex jq
-        ls -d "$HOME"/junifer_data/* && cat "$HOME/junifer-data-version"
+        time docker pull --quiet "$IMAGE"
     - name: Checkout repository
       uses: actions/checkout@v7
       with:
@@ -36,19 +47,11 @@ jobs:
         # history of gh-pages); the others are fetched when needed
         filter: blob:none
         submodules: true
-    - name: Set up Python
-      uses: actions/setup-python@v7
-      with:
-        python-version: "3.12"
     - name: Set up uv
       uses: astral-sh/setup-uv@v10.4.2
-    - name: Install Python dependencies
-      run: |
-        uv sync --locked --extra docs
-    - name: Configure Git for DataLad
-      run: |
-        git config --global user.email "junifer-runner@github.com"
-        git config --global user.name "GitHub Runner"
+      with:
+        # Its cache would be written by the container's root user
+        enable-cache: false
     - name: Checkout gh-pages
       # As we already did a deploy of gh-pages above, it is guaranteed to be there
       # so check it out so we can selectively build docs below
@@ -58,11 +61,17 @@ jobs:
           path: docs/_build
     - name: Build docs
       # Build all the versions with sphinx-polyversion; the versions already
-      # in gh-pages are kept and only the missing ones are built
-      # https://github.com/actions/checkout/issues/1169#issuecomment-2291682583
+      # in gh-pages are kept and only the missing ones are built. The files
+      # written in the container (as root) are given back to the runner's
+      # user, for the publish
       run: |
-        git config --global --add safe.directory $(pwd)
-        uv run make -C docs/ html
+        docker run --rm -v "$PWD":/src -w /src \
+          -v "$(command -v uv)":/usr/local/bin/uv:ro \
+          -e UV_PYTHON=3.13 -e OWNER="$(id -u):$(id -g)" \
+          "$IMAGE" \
+          sh -c 'set -e; trap "chown -R $OWNER /src" EXIT
+            uv sync --locked --extra docs
+            uv run make -C docs/ html'
         touch docs/_build/.nojekyll
     - name: Publish docs to gh-pages
       uses: peaceiris/actions-gh-pages@v4
