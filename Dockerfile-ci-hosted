@@ -1,0 +1,246 @@
+# syntax=docker/dockerfile:1
+#
+# Container for the external tests on GitHub-hosted runners: the external tools
+# junifer calls, Python, tox and all the test data, so that the tests download
+# no data at run time.
+#
+# The data lives in /opt/data (not in $HOME, which differs between runners and
+# container jobs) and is found through JUNIFER_DATA_LOCATION, NILEARN_DATA and
+# TEMPLATEFLOW_HOME; the DataLad datasets the tests clone are mirrored there too.
+
+# FSL: only the tools junifer calls, from the FSL conda channel:
+# flirt and img2imgcoord (fsl-flirt), applywarp (fsl-fugue), susan (fsl-susan)
+FROM mambaorg/micromamba:latest AS fsl
+USER root
+RUN micromamba create -q -y -p /opt/fsl \
+      -c https://fsl.fmrib.ox.ac.uk/fsldownloads/fslconda/public/ \
+      -c conda-forge fsl-flirt fsl-fugue fsl-susan \
+    && micromamba clean -q -a -y \
+    && rm -rf /opt/fsl/include /opt/fsl/src /opt/fsl/pkgs
+
+FROM ubuntu:24.04
+
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8 LC_ALL=C.UTF-8
+
+LABEL org.opencontainers.image.source=https://github.com/juaml/junifer \
+      org.opencontainers.image.description="Junifer CI container for GitHub-hosted runners" \
+      org.opencontainers.image.licenses=AGPL-3.0-only
+
+RUN printf 'Acquire::Retries "3";\nAcquire::http::Timeout "30";\n' \
+      > /etc/apt/apt.conf.d/80-retries \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+    ca-certificates curl git git-annex jq make \
+    # AFNI runtime (non-GUI)
+    tcsh libgsl27 libglu1-mesa libglw1-mesa libxm4 libjpeg62 libxmu6 \
+    libxpm4 libxi6 libxext6 libglib2.0-0t64 libgomp1 \
+    # ANTs runtime
+    bc \
+    && rm -rf /var/lib/apt/lists/*
+
+# Git identity for DataLad, and the data and checkout belong to other users
+RUN git config --system user.name "junifer-ci" \
+    && git config --system user.email "junifer-ci@localhost" \
+    && git config --system --add safe.directory '*'
+
+# --- External tools (rarely change) ---
+
+# ANTs
+COPY --from=antsx/ants:latest /opt/ants /opt/ants
+ENV PATH="/opt/ants/bin:$PATH" \
+    LD_LIBRARY_PATH="/opt/ants/lib"
+
+# AFNI
+RUN mkdir -p /opt/afni \
+    && curl -fsSL https://afni.nimh.nih.gov/pub/dist/tgz/linux_ubuntu_24_64.tgz \
+       | tar -xz -C /opt/afni --strip-components=1
+ENV PATH="/opt/afni:$PATH"
+
+# FSL
+COPY --from=fsl /opt/fsl /opt/fsl
+ENV FSLDIR=/opt/fsl \
+    FSLOUTPUTTYPE=NIFTI_GZ \
+    PATH="$PATH:/opt/fsl/bin"
+
+# --- Python, uv and tox ---
+ARG PYTHON_VERSION=3.13
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python \
+    UV_TOOL_DIR=/opt/uv/tools \
+    UV_TOOL_BIN_DIR=/usr/local/bin \
+    UV_PYTHON=${PYTHON_VERSION}
+RUN uv python install "${PYTHON_VERSION}" \
+    && uv tool install tox --with tox-uv --with tox-gh-actions \
+    && uv cache clean \
+    && tox --version
+
+# --- Test data (changes most often → last) ---
+ENV JUNIFER_DATA_LOCATION=/opt/data/junifer_data \
+    NILEARN_DATA=/opt/data/nilearn_data \
+    TEMPLATEFLOW_HOME=/opt/data/templateflow
+
+# junifer-data, all of it
+ARG DATA_VERSION=8
+RUN set -eux; \
+    dir="${JUNIFER_DATA_LOCATION}/v${DATA_VERSION}"; \
+    uvx -q datalad clone https://cerebra.fz-juelich.de/junifer/junifer-data.git "$dir"; \
+    cd "$dir"; \
+    git checkout -q "v${DATA_VERSION}"; \
+    uvx -q datalad get -r -J 4 .; \
+    test -z "$(git status --porcelain)"; \
+    git log -1 --format='junifer-data %D @ %H'; \
+    uv cache clean
+
+# The nilearn datasets, the files derived from them by junifer.testing, the
+# UCLA CNP VBM maps (OpenNeuro ds000030), the templateflow templates and the
+# DataLad datasets used by the tests, fetched with junifer itself (from the
+# build context)
+COPY pyproject.toml setup.py README.md uv.lock /tmp/junifer-src/
+COPY junifer /tmp/junifer-src/junifer
+COPY --chmod=755 <<'EOF' /tmp/fetch-test-data.py
+import subprocess
+from pathlib import Path
+
+from nilearn import datasets
+from templateflow import api as tflow
+
+from junifer.datagrabber import (
+    DataType,
+    DMCC13Benchmark,
+    DMCCPhaseEncoding,
+    DMCCRun,
+    DMCCSession,
+    DMCCTask,
+)
+from junifer.testing.datagrabbers import (
+    ADHDTestingDataGrabber,
+    PartlyCloudyTestingDataGrabber,
+    UCLACNPVBMTestingDataGrabber,
+)
+
+datasets.fetch_oasis_vbm(n_subjects=10)
+datasets.fetch_development_fmri(
+    n_subjects=10, reduce_confounds=True, age_group="both"
+)
+datasets.fetch_spm_auditory()
+datasets.fetch_adhd(n_subjects=10)
+
+# Shortened BOLD (and confounds) used by the tests
+with ADHDTestingDataGrabber() as dg:
+    dg["sub-01"]
+with PartlyCloudyTestingDataGrabber(n_timepoints=50) as dg:
+    dg["sub-01"]
+
+# VBM maps (downloaded from OpenNeuro) resampled to the 2mm grid
+with UCLACNPVBMTestingDataGrabber() as dg:
+    for element in dg.get_elements():
+        dg[element]
+
+# Templates used by the tests
+for space, res in [
+    ("MNI152Lin", 1),
+    ("MNI152Lin", 2),
+    ("MNI152NLin2009aAsym", 1),
+    ("MNI152NLin2009cAsym", 1),
+    ("MNI152NLin2009cAsym", 2),
+    ("MNI152NLin6Asym", 1),
+    ("MNI152NLin6Asym", 2),
+]:
+    tflow.get(space, resolution=res, suffix="T1w", desc=None, extension="nii.gz")
+for space in ("MNI152Lin", "MNI152NLin2009cAsym", "MNI152NLin6Asym"):
+    tflow.get(space, resolution=2, desc="brain", suffix="mask", extension="nii.gz")
+for label in ("CSF", "GM", "WM"):
+    tflow.get(
+        "MNI152NLin2009cAsym",
+        resolution=2,
+        label=label,
+        suffix="probseg",
+        extension="nii.gz",
+    )
+
+# DataLad datasets cloned by the tests: a local mirror of each, with the files
+# the tests get; git's url.<mirror>.insteadOf (set below) makes the clones in
+# the tests use the mirrors
+mirrors = Path("/opt/data/datalad")
+mirrors.mkdir(parents=True, exist_ok=True)
+
+# junifer/api/tests/test_functions.py (small, so all of it)
+bids_ses = mirrors / "datalad-example-bids-ses"
+if not bids_ses.exists():
+    subprocess.run(
+        [
+            "datalad", "clone",
+            "https://cerebra.fz-juelich.de/junifer/datalad-example-bids-ses.git",
+            str(bids_ses),
+        ],
+        check=True,
+    )
+subprocess.run(["datalad", "get", "-r", "."], cwd=bids_ses, check=True)
+
+
+def paths(obj):
+    """Yield the paths in a datagrabber's output."""
+    if isinstance(obj, dict):
+        for value in obj.values():
+            yield from paths(value)
+    elif isinstance(obj, (list, tuple)):
+        for value in obj:
+            yield from paths(value)
+    elif isinstance(obj, Path):
+        yield obj
+
+
+# junifer/preprocess/warping/tests/test_space_warper.py; the datagrabber drops
+# the files it got when done, so it only lists them, to get them afterwards
+dmcc = mirrors / "ds003452"
+if not dmcc.exists():
+    subprocess.run(
+        [
+            "datalad", "clone",
+            "https://github.com/OpenNeuroDatasets/ds003452.git", str(dmcc),
+        ],
+        check=True,
+    )
+with DMCC13Benchmark(
+    datadir=dmcc,
+    types=DataType.T1w,
+    sessions=DMCCSession.Wave1Bas,
+    tasks=DMCCTask.Rest,
+    phase_encodings=DMCCPhaseEncoding.AP,
+    runs=DMCCRun.One,
+    native_t1w=False,
+) as dg:
+    out = dg[("sub-f9057kp", "ses-wave1bas", "Rest", "AP", "1")]
+    to_get = sorted(
+        str(p.relative_to(dmcc)) for p in paths(out) if p.is_relative_to(dmcc)
+    )
+print("DMCC13Benchmark files:", to_get)
+# Without paths, datalad get would get the whole dataset
+assert to_get, "No DMCC13Benchmark files to get"
+subprocess.run(["datalad", "get", *to_get], cwd=dmcc, check=True)
+EOF
+RUN set -eux; \
+    cd /tmp/junifer-src; \
+    # Without .git, setuptools-scm cannot find the version
+    export SETUPTOOLS_SCM_PRETEND_VERSION=0.0.0 UV_PROJECT_ENVIRONMENT=/tmp/junifer-venv; \
+    # Some servers (e.g. NITRC) drop connections; files already fetched are
+    # kept, so a retry only fetches the rest
+    for i in 1 2 3 4 5; do \
+        uv run -q --locked python /tmp/fetch-test-data.py && break; \
+        [ "$i" -lt 5 ] || exit 1; \
+        echo "Fetching failed, retrying ($i)"; sleep 30; \
+    done; \
+    # Clone the DataLad datasets (and their sub-datasets) from the mirrors
+    find /opt/data/datalad -name .git -printf '%h\n' | while read -r ds; do \
+        url="$(git -C "$ds" config remote.origin.url)"; \
+        case "$url" in http*|git*) ;; *) continue ;; esac; \
+        # One rule (without ".git"; DataLad applies it as a prefix, also to
+        # the URL with ".git") and a link for that one
+        git config --system --add "url.${ds}.insteadOf" "${url%.git}"; \
+        ln -s "$(basename "$ds")" "${ds}.git"; \
+    done; \
+    git config --system --get-regexp '^url\.'; \
+    cd /; rm -rf /tmp/junifer-venv /tmp/junifer-src /tmp/fetch-test-data.py; \
+    uv cache clean; \
+    du -sh /opt/data/*

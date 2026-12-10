@@ -103,6 +103,45 @@ jobs:
           flags: junifer
         if: success() && matrix.python-version == '3.13'
 
+  # Experimental: the external tests on a GitHub-hosted runner, in a container
+  # with the external tools and all the test data (Dockerfile-ci-hosted), so
+  # no data is downloaded at run time; not part of the required checks yet
+  run-tests-external-hosted:
+    needs: changes
+    if: needs.changes.outputs.run == 'true'
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/junifer-ci-hosted:latest
+    steps:
+      - name: Free disk space
+        # Pulled by hand (not as a job container) to make room for it first
+        run: |
+          df -h /
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc \
+                      /opt/hostedtoolcache /usr/local/share/boost
+          sudo docker image prune --all --force
+          df -h /
+      - name: Pull the CI image
+        run: |
+          time docker pull --quiet "$IMAGE"
+          docker image ls "$IMAGE"
+          df -h /
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          submodules: true
+      - name: Test with tox
+        run: |
+          docker run --rm -v "$PWD":/src -w /src \
+            -e GITHUB_ACTIONS \
+            "$IMAGE" tox -e coverage -- -m external
+      - name: Upload coverage to Codecov
+        uses: codecov/codecov-action@v7
+        with:
+          token: ${{ secrets.CODECOV_TOKEN }}
+          fail_ci_if_error: false
+          flags: junifer-hosted
+
   # All the other tests
   run-tests:
     needs: changes
