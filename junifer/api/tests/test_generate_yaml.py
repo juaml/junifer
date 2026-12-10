@@ -690,6 +690,8 @@ def _features(storage: HDF5FeatureStorage | SQLiteFeatureStorage) -> dict:
     }
 
 
+# Needs the nilearn development fMRI data and a junifer-data parcellation
+@pytest.mark.external
 @pytest.mark.parametrize(
     "storage_kind, suffix",
     [("HDF5FeatureStorage", "hdf5"), ("SQLiteFeatureStorage", "sqlite")],

@@ -40,7 +40,7 @@ def _get_templateflow_templates() -> frozenset[str]:
     return frozenset(tflow.templates())
 
 
-def get_xfm(src: SpaceLike, dst: SpaceLike) -> Path:  # pragma: no cover
+def get_xfm(src: SpaceLike, dst: SpaceLike) -> Path:
     """Fetch warp files to convert from ``src`` to ``dst``.
 
     Parameters
