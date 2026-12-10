@@ -67,7 +67,7 @@ jobs:
       run: |
         docker run --rm -v "$PWD":/src -w /src \
           -v "$(command -v uv)":/usr/local/bin/uv:ro \
-          -e UV_PYTHON=3.12 -e OWNER="$(id -u):$(id -g)" \
+          -e UV_PYTHON=3.13 -e OWNER="$(id -u):$(id -g)" \
           "$IMAGE" \
           sh -c 'set -e; trap "chown -R $OWNER /src" EXIT
             uv sync --locked --extra docs

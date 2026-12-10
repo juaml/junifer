@@ -181,7 +181,7 @@ ENVIRONMENT = {
     None: PipSetupToolsSCM.factory(
         venv=Path(".venv"),
         args=PIP_ARGS.split(),
-        creator=NewVenvUVEnvCreator(python_version="3.12"),
+        creator=NewVenvUVEnvCreator(python_version="3.13"),
         temporary=True,
     ),  # default
     # Releases needing other dependencies or Python versions can be added
