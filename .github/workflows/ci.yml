@@ -110,6 +110,9 @@ jobs:
     needs: changes
     if: needs.changes.outputs.run == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: read
     env:
       IMAGE: ghcr.io/${{ github.repository_owner }}/junifer-ci-hosted:latest
     steps:
@@ -121,6 +124,12 @@ jobs:
                       /opt/hostedtoolcache /usr/local/share/boost
           sudo docker image prune --all --force
           df -h /
+      - name: Log into ghcr.io
+        uses: docker/login-action@v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
       - name: Pull the CI image
         run: |
           time docker pull --quiet "$IMAGE"
