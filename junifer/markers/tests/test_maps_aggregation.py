@@ -314,9 +314,11 @@ def test_MapsAggregation_4D_agg_time() -> None:
         nifti_maps_masked_bold = masker.fit_transform(
             element_data["BOLD"]["data"]
         )
-        nifti_maps_masked_bold_mean = nifti_maps_masked_bold.mean(axis=0)
+        nifti_maps_masked_bold_mean = nifti_maps_masked_bold.mean(
+            axis=0, keepdims=True
+        )
 
-        assert maps_agg_bold_data.ndim == 1
+        assert maps_agg_bold_data.ndim == 2
         assert_array_equal(
             nifti_maps_masked_bold_mean.shape, maps_agg_bold_data.shape
         )
