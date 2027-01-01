@@ -10,3 +10,4 @@
 .. _Nicolas Nieto: https://github.com/N-Nieto
 .. _Felix Hoffstaedter: https://github.com/FeHoff
 .. _Tobias Muganga: https://github.com/tomug
+.. _Asadullah Maliyawala: https://github.com/AsadullahMaliyawala

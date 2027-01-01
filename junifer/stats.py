@@ -116,9 +116,31 @@ def get_aggfunc_by_name(
             raise_error("Either pick or drop must be specified, not both.")
         func = partial(select, **func_params)
     elif name == "mode":
-        func = partial(mode, **func_params)
+        func = partial(_mode, **func_params)
 
     return func
+
+
+def _mode(data: np.ndarray, axis: int = 0, **mode_params) -> np.ndarray:
+    """Compute the mode along the given axis, without the counts.
+
+    Parameters
+    ----------
+    data : numpy.ndarray
+        Data to compute the mode on.
+    axis : int, optional
+        The axis to compute the mode on (default 0).
+    **mode_params : dict
+        Dictionary containing the keyword arguments for
+        :func:`scipy.stats.mode`.
+
+    Returns
+    -------
+    numpy.ndarray
+        The modal value(s) of the data.
+
+    """
+    return mode(data, axis=axis, **mode_params).mode
 
 
 def count(data: np.ndarray, axis: int = 0) -> np.ndarray:

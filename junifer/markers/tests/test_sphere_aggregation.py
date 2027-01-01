@@ -269,9 +269,11 @@ def test_SphereAggregation_4D_agg_time() -> None:
         nifti_spheres_masked_bold = nifti_spheres_masker.fit_transform(
             element_data["BOLD"]["data"]
         )
-        nifti_spheres_masked_bold_mean = nifti_spheres_masked_bold.mean(axis=0)
+        nifti_spheres_masked_bold_mean = nifti_spheres_masked_bold.mean(
+            axis=0, keepdims=True
+        )
 
-        assert sphere_agg_bold_data.ndim == 1
+        assert sphere_agg_bold_data.ndim == 2
         assert_array_equal(
             nifti_spheres_masked_bold_mean.shape, sphere_agg_bold_data.shape
         )

@@ -232,7 +232,8 @@ class SphereAggregation(BaseMarker):
                 time_agg_func = get_aggfunc_by_name(
                     self.time_method, func_params=self.time_method_params
                 )
-                out_values = time_agg_func(out_values, axis=0)
+                # Keep the time dimension, as the data is stored as timeseries
+                out_values = np.atleast_2d(time_agg_func(out_values, axis=0))
             else:
                 warn_with_log(
                     "No time dimension to aggregate as only one time point is "

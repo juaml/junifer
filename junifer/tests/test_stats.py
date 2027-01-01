@@ -84,6 +84,17 @@ def test_winsorized_mean() -> None:
     assert output == 5.5
 
 
+def test_mode() -> None:
+    """Test that mode returns only the modal values, not their counts."""
+    input = np.array([[3, 3, 1, 2], [5, 4, 5, 5]])
+    func = get_aggfunc_by_name(name="mode")
+    assert_array_equal(func(input, axis=-1), [3, 5])
+    assert_array_equal(func(input.T, axis=0), [3, 5])
+
+    func = get_aggfunc_by_name(name="mode", func_params={"keepdims": True})
+    assert_array_equal(func(input, axis=-1), [[3], [5]])
+
+
 def test_count() -> None:
     """Test count."""
     input = np.zeros((10, 3))

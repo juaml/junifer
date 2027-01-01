@@ -208,7 +208,8 @@ class MapsAggregation(BaseMarker):
                 time_agg_func = get_aggfunc_by_name(
                     self.time_method, func_params=self.time_method_params
                 )
-                data = time_agg_func(data, axis=0)
+                # Keep the time dimension, as the data is stored as timeseries
+                data = np.atleast_2d(time_agg_func(data, axis=0))
             else:
                 warn_with_log(
                     "No time dimension to aggregate as only one time point is "
